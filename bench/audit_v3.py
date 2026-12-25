@@ -3,11 +3,11 @@
 
 Validates:
 1. Full raw JSONL Pydantic v2 schema compliance & 64-hex SHA-256 hashes (prompt & warm shared prefix).
-2. Zero duplicate non-warmup rows.
+2. Zero duplicate non-warmup rows and fail-closed non-zero request error checking (opt-in --allow-request-errors).
 3. Disjoint Warm RAG proof (0 prompt_id / prompt_sha256 overlap across warmups, tiers, replicates).
-4. Actual resolved HF snapshot SHAs against model_registry.json + worker lockfile match.
-5. Reconciliation across raw JSONL, status/*.json, status/replicates/*.json, checkpoints, and manifest.
-6. Explicit outcome separation (COMPLETED, UNSUPPORTED, FAILED/OOM, SKIPPED_HARDWARE_UNAVAILABLE, request timeouts).
+4. Actual resolved HF snapshot SHAs against model_registry.json + worker lockfile match (including flashinfer-python).
+5. Reconciliation across raw JSONL, status/*.json, status/replicates/*.json, checkpoints, and execution manifest.
+6. Direct SHA-256 verification against SHA256SUMS (missing files or hash mismatches fail closed; --skip-sha256 forbidden under --require-live).
 7. Live CUDA kernel profile trace validation (non-dry-run, real backend, non-empty kernels).
 8. Explicit k=3 (27 ordered / 10 distinct multiset resamples) vs k=5 (3,125 / 126) power disclosures.
 """
@@ -15,6 +15,7 @@ Validates:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -27,6 +28,17 @@ from bench.schemas import CellStatusRecord, RequestMeasurement, utc_now_iso
 from bench.worker_cell import atomic_write_json
 
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+SHA256SUM_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+[* ]?(.+)$")
+
+CRITICAL_WORKER_PACKAGES: tuple[str, ...] = (
+    "vllm",
+    "torch",
+    "triton",
+    "flashinfer-python",
+    "transformers",
+    "compressed-tensors",
+    "nvidia-ml-py",
+)
 
 
 def _parse_pin_map(path: Path) -> dict[str, str]:
@@ -40,6 +52,58 @@ def _parse_pin_map(path: Path) -> dict[str, str]:
         pkg, ver = s.split("==", 1)
         pins[pkg.strip().lower().replace("_", "-")] = ver.strip()
     return pins
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _verify_sha256sums(checksum_path: Path) -> dict[str, Any]:
+    base_dir = checksum_path.parent
+    entries_total = 0
+    entries_verified = 0
+    missing_files: list[str] = []
+    mismatched_files: list[dict[str, str]] = []
+    malformed_lines: list[int] = []
+
+    for lineno, raw_line in enumerate(checksum_path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        match = SHA256SUM_LINE_RE.match(line)
+        if not match:
+            malformed_lines.append(lineno)
+            continue
+        entries_total += 1
+        expected_hex = match.group(1).lower()
+        rel_path = match.group(2).strip()
+        target = base_dir / rel_path
+        if not target.is_file():
+            missing_files.append(rel_path)
+            continue
+        actual_hex = _file_sha256(target)
+        if actual_hex != expected_hex:
+            mismatched_files.append(
+                {"path": rel_path, "expected": expected_hex, "actual": actual_hex}
+            )
+            continue
+        entries_verified += 1
+
+    return {
+        "checked": True,
+        "skipped": False,
+        "present": True,
+        "path": str(checksum_path),
+        "entries_total": entries_total,
+        "entries_verified": entries_verified,
+        "missing_files": missing_files,
+        "mismatched_files": mismatched_files,
+        "malformed_lines": malformed_lines,
+    }
 
 
 def _cluster_resample_counts(k: int) -> dict[str, int]:
@@ -59,6 +123,9 @@ def run_integrity_audit(
     kernel_profile_paths: list[Path] | None = None,
     model_registry_path: Path | None = None,
     worker_lock_path: Path | None = None,
+    sha256sums_path: Path | None = None,
+    skip_sha256: bool = False,
+    allow_request_errors: bool = False,
     audit_out: Path | None = None,
     require_live: bool = False,
 ) -> dict[str, Any]:
@@ -117,6 +184,14 @@ def run_integrity_audit(
         errors.append(f"missing_or_invalid_shared_prefix_sha256={missing_prefix_sha}")
     if require_live and dry_run_rows > 0:
         errors.append(f"dry_run_rows_found_in_live_audit={dry_run_rows}")
+
+    total_request_errors = sum(request_errors.values())
+    if total_request_errors > 0:
+        err_summary = f"total={total_request_errors}:{dict(sorted(request_errors.items()))}"
+        if allow_request_errors:
+            warnings.append(f"nonzero_request_errors_allowed:{err_summary}")
+        else:
+            errors.append(f"nonzero_request_errors:{err_summary}")
 
     # Duplicate non-warmup check
     seen_req_keys: set[tuple[Any, ...]] = set()
@@ -205,27 +280,65 @@ def run_integrity_audit(
                     f"hf_snapshot_unverified:{st.experiment_id}:r{st.run_index}:{mode_name}:resolved={resolved}"
                 )
 
-    # Worker lockfile check
-    lock_check: dict[str, Any] = {"checked": False}
+    # Worker lockfile check (fail-closed on missing actual lockfile under --require-live and critical pin mismatches)
     actual_lock = results_dir / "requirements-worker-lock-actual.txt"
-    if worker_lock_path and worker_lock_path.is_file() and actual_lock.is_file():
+    actual_lock_present = actual_lock.is_file()
+    expected_lock_present = bool(worker_lock_path and worker_lock_path.is_file())
+    lock_check: dict[str, Any] = {
+        "checked": False,
+        "actual_lock_present": actual_lock_present,
+        "expected_lock_present": expected_lock_present,
+        "critical_packages_checked": list(CRITICAL_WORKER_PACKAGES),
+    }
+    if require_live and not actual_lock_present:
+        errors.append("missing_actual_worker_lockfile:requirements-worker-lock-actual.txt")
+    if require_live and worker_lock_path is not None and not expected_lock_present:
+        errors.append(f"missing_expected_worker_lockfile:{worker_lock_path}")
+
+    if expected_lock_present and actual_lock_present and worker_lock_path is not None:
         expected_pins = _parse_pin_map(worker_lock_path)
         actual_pins = _parse_pin_map(actual_lock)
-        critical_pkgs = ("vllm", "torch", "triton", "transformers", "compressed-tensors", "nvidia-ml-py")
         mismatches: dict[str, dict[str, str | None]] = {}
-        for pkg in critical_pkgs:
+        for pkg in CRITICAL_WORKER_PACKAGES:
             if pkg in expected_pins and actual_pins.get(pkg) != expected_pins.get(pkg):
                 mismatches[pkg] = {"expected": expected_pins.get(pkg), "actual": actual_pins.get(pkg)}
         lock_check = {
             "checked": True,
+            "actual_lock_present": True,
+            "expected_lock_present": True,
+            "critical_packages_checked": list(CRITICAL_WORKER_PACKAGES),
             "expected_count": len(expected_pins),
             "actual_count": len(actual_pins),
             "critical_mismatches": mismatches,
         }
         if mismatches:
-            warnings.append(f"worker_lock_mismatches:{list(mismatches.keys())}")
-            if require_live and "vllm" in mismatches:
-                errors.append(f"critical_vllm_pin_mismatch:{mismatches['vllm']}")
+            warnings.append(f"worker_lock_mismatches:{sorted(mismatches.keys())}")
+            for pkg in sorted(mismatches):
+                errors.append(f"critical_pin_mismatch:{pkg}:{mismatches[pkg]}")
+
+    # Direct SHA-256 checksum registry verification
+    checksum_file = sha256sums_path if sha256sums_path is not None else (results_dir / "SHA256SUMS")
+    sha256_check: dict[str, Any]
+    if skip_sha256:
+        sha256_check = {"checked": False, "skipped": True, "present": checksum_file.is_file(), "path": str(checksum_file)}
+        if require_live:
+            errors.append("sha256_skip_forbidden_in_live_audit")
+        else:
+            warnings.append("sha256_verification_skipped")
+    elif checksum_file.is_file():
+        sha256_check = _verify_sha256sums(checksum_file)
+        for rel in sha256_check["missing_files"]:
+            errors.append(f"sha256_missing_file:{rel}")
+        for mm in sha256_check["mismatched_files"]:
+            errors.append(f"sha256_mismatch:{mm['path']}:expected={mm['expected']}:actual={mm['actual']}")
+        for lineno in sha256_check["malformed_lines"]:
+            errors.append(f"sha256_malformed_line:{lineno}")
+    else:
+        sha256_check = {"checked": False, "skipped": False, "present": False, "path": str(checksum_file)}
+        if require_live or sha256sums_path is not None:
+            errors.append(f"sha256sums_missing:{checksum_file}")
+        else:
+            warnings.append("sha256sums_not_present")
 
     # Structured-output validation rates
     ok_val_rows = [m.validation for m in measurements if not m.is_warmup and m.error is None and m.validation is not None]
@@ -245,11 +358,13 @@ def run_integrity_audit(
         else None
     )
 
-    # Checkpoint & manifest count reconciliation
+    # Checkpoint & manifest count reconciliation (fail-closed under --require-live)
     raw_by_exp = Counter(m.experiment_id for m in measurements if not m.is_warmup)
     ckpt_count = len(list(ckpt_dir.glob("*.json"))) if ckpt_dir.is_dir() else 0
     manifest_path = results_dir / "v3_execution_manifest.json"
     manifest_present = manifest_path.is_file()
+    if require_live and not manifest_present:
+        errors.append("missing_execution_manifest:v3_execution_manifest.json")
 
     # Statistical power & resampling disclosure per experiment
     summaries = summarize_tiers(measurements, n_bootstrap=500, seed=42)
@@ -418,6 +533,7 @@ def run_integrity_audit(
         "audited_at_utc": utc_now_iso(),
         "results_dir": str(results_dir),
         "require_live": require_live,
+        "allow_request_errors": allow_request_errors,
         "passed": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
@@ -437,6 +553,7 @@ def run_integrity_audit(
         "warm_rag_disjointness": warm_overlap_report,
         "hf_snapshot_checks": snapshot_checks,
         "worker_lock_check": lock_check,
+        "sha256_check": sha256_check,
         "validation_rates": validation_rates,
         "kernel_profile_check": kp_check,
         "external_validity_checks": ext_checks,
@@ -465,6 +582,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kernel-profile", action="append", type=Path, default=None, help="Path(s) to kernel_profile_*.json (repeatable).")
     p.add_argument("--model-registry", type=Path, default=Path("reports/model_registry.json"))
     p.add_argument("--worker-lock", type=Path, default=Path("requirements-worker-lock.txt"))
+    p.add_argument("--sha256sums", type=Path, default=None, help="Path to SHA256SUMS file (defaults to <results-dir>/SHA256SUMS).")
+    p.add_argument("--skip-sha256", action="store_true", help="Skip SHA-256 verification (records warning; disallowed under --require-live).")
+    p.add_argument(
+        "--allow-request-errors",
+        action="store_true",
+        help="Downgrade non-zero request errors from hard audit errors to warnings.",
+    )
     p.add_argument("--audit-out", type=Path, default=Path("reports/v3_integrity_audit.json"))
     p.add_argument("--require-live", action="store_true")
     args = p.parse_args(argv)
@@ -474,6 +598,9 @@ def main(argv: list[str] | None = None) -> int:
         kernel_profile_paths=args.kernel_profile,
         model_registry_path=args.model_registry,
         worker_lock_path=args.worker_lock,
+        sha256sums_path=args.sha256sums,
+        skip_sha256=args.skip_sha256,
+        allow_request_errors=args.allow_request_errors,
         audit_out=args.audit_out,
         require_live=args.require_live,
     )

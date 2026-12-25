@@ -8,7 +8,7 @@ Empirical investigation of **vLLM (`0.35.0`) quantization performance, hybrid Ma
 Pinned Zero-Confound Stack : vllm==0.35.0 | torch==2.14.0+cu130 | triton==3.8.0 | flashinfer==0.7.6.post1 | Driver 620.70.10
 Total Empirical Scope      : 9,523 closed-loop (V1: 3,107 | V2: 1,440 | V3: 4,976) / 11,003 total validated live completions (6,456 in V3)
 Pinned Model Provenance    : 5 Hugging Face checkpoints verified to exact 40-char commit SHAs (reports/model_registry.json)
-Integrity & Checksum Gate  : audit_v3 --require-live PASS (rc=0, 0 errors, 0 warnings) | 287/287 SHA-256 checksums verified
+Integrity & Checksum Gate  : Offline artifact audit PASS (287/287 SHA-256 verified, 0 req errors); archived pre-hardening audit_v3 --require-live snapshot in reports/v3_modal_integrity_audit.json (historical Modal run predates v3_execution_manifest.json)
 Canonical V3 Data Source   : reports/analysis_summary_v3_modal_20261225.json (direct wall-time goodput; pooled request p50)
 ```
 
@@ -58,7 +58,8 @@ All 5 checkpoints were verified via `huggingface_hub.HfApi` in [`reports/model_r
 
 > **Canonical Definitions ([`reports/analysis_summary_v3_modal_20261225.json`](reports/analysis_summary_v3_modal_20261225.json)):**
 > - **Direct Goodput (`tok/s`):** `sum(successful_output_tokens across k replicates) / sum(tier_wall_time_sec across k replicates)`. All speedup multipliers and TCO ratios are computed directly from unrounded goodputs.
-> - **TTFT `p50` (`ms`):** Pooled request-level median across all `64 × k` non-warmup completions in the tier. On `k=3` (`B200 FP8 kv=auto`), cluster-bootstrap 95% CI on Warm `8k c=64` goodput is `[2,301.4, 2,337.5] tok/s` (`CV = 0.80%`; `3^3=27` ordered / `C(5,3)=10` distinct resamples disclosed).
+> - **TTFT `p50` (`ms`):** Pooled request-level median across all `64 × k` non-warmup completions in the tier.
+> - **Replication Scope (`k=1` vs `k=3`):** Cells with `k=1` (including `RTX PRO 6000`, single-run `A100`/`B200` cells, and the `C1` causal ablation) report **request-level statistics only** (`n=64` disjoint requests from a single server run; no independent multi-run replication). On `k=3` (`B200 FP8 kv=auto`), both request-level medians and replicate-level cluster-bootstrap 95% CIs are reported (`[2,301.4, 2,337.5] tok/s`, `CV = 0.80%`; `3^3=27` ordered / `C(5,3)=10` distinct multiset resamples disclosed).
 > - **Density (`tok/s/GiB`):** `warm_c64_goodput_tok_s / nvml_peak_used_gib`. **Hourly Capacity (`M tok/GPU-hr`):** `warm_c64_goodput_tok_s × 3,600 / 1e6`.
 
 | Hardware Tier | Model & Quantization | KV | Bucket | `k` | VRAM (`W+KV` / NVML Peak) | Warm `c=1` (tok/s) | Cold `c=64` (tok/s) | Warm `c=64` (tok/s) | Warm `c=64` TTFT p50 | Density (`tok/s/GiB`) | Hourly Capacity (`M tok/GPU-hr`) | Speedup vs A100 Marlin (`Cold / Warm`) |
@@ -246,7 +247,8 @@ Comparing 400 W `A100-SXM4-80GB` (`2.0 TB/s` HBM2e, V2) against 300 W `A100 80GB
 - **Token Calibration (`CHARS_PER_TOKEN=2.45`):** Initial V1 pre-calibration runs used `4.0` chars/token, overflowing `16k` prompts above `max_model_len=20480` (`576` HTTP 400s). Calibrating to `2.45` against the real Qwen3.8 and Gemma 4 tokenizers produced V1 calibrated baselines of `1,871 / 7,626 / 15,449` tokens on Qwen3.8 (and V3 `8k` byte-0 nonce prompt medians of `7,714` Cold / `7,726` Warm tokens) with `0` context overflows across all subsequent V1, V2, and V3 runs. Context buckets are never pooled.
 - **Per-Suite Generation Budgets (`max_tokens`):** `256` (Level 3 closed-loop), `128` (Open-Loop Poisson QPS & `C1` causal ablation), `384` (72-prompt Hard Eval), `64` (Level 4 kernel profiling), `32` (Level 2 strict smoke).
 - **Direct Wall-Time Goodput & Telemetry:** Every closed-loop tier records `tier_start_ts`, `tier_end_ts`, and `tier_wall_time_sec` (first dispatch to last completion) alongside a `100 ms` background `pynvml` sampler (`nvml_peak_used_mib`, `nvml_mean_used_mib`) and parsed vLLM startup weight/KV telemetry.
-- **Statistics & Non-Determinism Honesty:** Latency percentiles report `p50 / p95 / p99` with `p99` suppressed (`null`/`N/A`) whenever `n < 50` (enforced across both closed-loop `bench/analyze.py` and open-loop `bench/open_loop_bench.py`). Request-level 95% bootstrap CIs use `n=2000` SHA-256-seeded resamples; replicate-level cluster-bootstrap CIs are emitted only when `k >= 3` and suppressed for `k < 3`. Generation uses `temperature=0.0`, `top_p=1.0`, `seed=42`, `enable_thinking=False`; we explicitly do not claim bit-exact GPU determinism from `temperature=0.0` alone.
+- **Statistics & Non-Determinism Honesty:** Latency percentiles report `p50 / p95 / p99` with `p99` suppressed (`null`/`N/A`) whenever `n < 50` (enforced across both closed-loop `bench/analyze.py` and open-loop `bench/open_loop_bench.py`). Request-level 95% bootstrap CIs use `n=2000` SHA-256-seeded resamples and quantify within-run request variance only (for `k=1` cells such as `RTX PRO 6000` and `C1` causal ablation, these are not independent multi-run replications). Replicate-level cluster-bootstrap CIs are emitted only when `k >= 3` (such as `B200 FP8 kv=auto`, `k=3`, with `27` ordered / `10` distinct multiset resamples) and suppressed for `k < 3`. Generation uses `temperature=0.0`, `top_p=1.0`, `seed=42`, `enable_thinking=False`; we explicitly do not claim bit-exact GPU determinism from `temperature=0.0` alone.
+- **Offline Historical Verification vs Strict `--require-live` Gate:** `bench/audit_v3.py` enforces fail-closed integrity checks across schema validation, direct `SHA256SUMS` hash verification, critical worker package pins (including `flashinfer-python`), and zero request errors by default (use `--allow-request-errors` to explicitly downgrade request errors to warnings). Under `--require-live`, `audit_v3.py` additionally fails closed if `v3_execution_manifest.json` or `requirements-worker-lock-actual.txt` is missing, or if `--skip-sha256` is passed. The archived [`reports/v3_modal_integrity_audit.json`](reports/v3_modal_integrity_audit.json) captures the historical v3.2.0 Modal run prior to manifest-gate hardening (`manifest_present: false` because those runs used per-step Modal runner specs rather than `colab_v3_run_all.py`). We preserve raw JSONL and historical provenance unmodified without fabricating manifests: run `audit_v3` without `--require-live` for offline historical artifact verification (including 287/287 SHA-256 checks), and pass `--require-live` when gating new end-to-end live runs.
 
 ---
 
@@ -286,16 +288,15 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/python -m bench.secret_scan --all
 (cd data/results_v3_modal_20261225 && sha256sum -c SHA256SUMS)
 
-# 2. Strict V3 live-data integrity audit, regeneration & cross-doc consistency check (CPU-only)
+# 2. Offline historical V3 artifact verification (includes 287/287 SHA-256 + flashinfer-python pin check) & cross-doc consistency (CPU-only)
+#    Note: append --require-live when gating newly executed runs that emit v3_execution_manifest.json.
 .venv/bin/python -m bench.audit_v3 \
   --results-dir data/results_v3_modal_20261225 \
   --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_a100_80g.json \
   --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_b200.json \
   --model-registry reports/model_registry.json \
   --worker-lock requirements-worker-lock.txt \
-  --audit-out reports/v3_modal_integrity_audit.json \
-  --require-live
-.venv/bin/python scripts/generate_v3_modal_phase4.py
+  --audit-out /tmp/v3_offline_audit.json
 .venv/bin/python scripts/verify_v3_doc_consistency.py
 
 # 3. Single-GPU live reproduction entrypoints (requires CUDA GPU + pinned vllm==0.35.0)

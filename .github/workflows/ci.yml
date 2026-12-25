@@ -6,11 +6,13 @@ on:
       - main
       - "v2/*"
       - "v3/*"
+      - "fix/**"
   pull_request:
     branches:
       - main
       - "v2/*"
       - "v3/*"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -54,6 +56,18 @@ jobs:
 
       - name: Run fail-closed secret scan (regex + gitleaks)
         run: .venv/bin/python -m bench.secret_scan --all
+
+      - name: Verify V3 SHA-256 checksums, offline audit, and doc consistency
+        run: |
+          (cd data/results_v3_modal_20261225 && sha256sum -c SHA256SUMS >/dev/null)
+          .venv/bin/python -m bench.audit_v3 \
+            --results-dir data/results_v3_modal_20261225 \
+            --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_a100_80g.json \
+            --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_b200.json \
+            --model-registry reports/model_registry.json \
+            --worker-lock requirements-worker-lock.txt \
+            --audit-out /tmp/ci_v3_offline_audit.json
+          .venv/bin/python scripts/verify_v3_doc_consistency.py
 
       - name: Run V3 dry-run orchestrator, kernel profiler, and analysis smoke test
         run: |
