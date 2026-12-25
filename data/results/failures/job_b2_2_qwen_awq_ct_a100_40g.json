@@ -1,0 +1,5 @@
+{
+  "job_id": "job_b2_2_qwen_awq_ct_a100_40g",
+  "timestamp_utc": "2026-12-20T03:18:08.444720+00:00",
+  "error": "RuntimeError: colab new failed after 8 attempt(s) (1): [colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.\n"
+}

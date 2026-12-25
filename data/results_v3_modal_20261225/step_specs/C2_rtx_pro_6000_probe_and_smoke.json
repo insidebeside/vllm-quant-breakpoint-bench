@@ -1,0 +1,10 @@
+{
+  "out_prefix": "rtx_pro_6000",
+  "smoke_prefix": "rtx_pro_6000",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "kv_dtypes": [
+    "auto",
+    "fp8"
+  ]
+}

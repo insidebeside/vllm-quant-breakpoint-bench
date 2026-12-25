@@ -1,0 +1,379 @@
+{
+  "evidence_level": "LEVEL_2_MODEL_SMOKE_TEST",
+  "smoke_id": "a100_sm80_sw_fp8_marlin_smoke",
+  "gpu": "A100-80GB",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "kv_cache_dtype": "auto",
+  "strict_quant_enabled": false,
+  "classification": "SM80_SW_FP8_W8A16_MARLIN",
+  "server_healthy": true,
+  "startup_error": null,
+  "snapshot_provenance": {
+    "model_repo": "Qwen/Qwen3.8-27B-FP8",
+    "expected_revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "resolved_snapshot_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "refs_main_sha": null,
+    "snapshot_dir": "/hf_cache/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "snapshot_has_config": true,
+    "snapshot_has_weights": true,
+    "cache_verified": true,
+    "verification_method": "hf_cache_snapshot_inspection"
+  },
+  "requests": [
+    {
+      "req_index": 1,
+      "ok": true,
+      "http_status": 200,
+      "latency_ms": 325.74,
+      "content": "{\"status\": \"ok\", \"step\": 1}",
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 43,
+        "completion_tokens": 13,
+        "completion_tokens_details": null
+      }
+    },
+    {
+      "req_index": 2,
+      "ok": true,
+      "http_status": 200,
+      "latency_ms": 334.48,
+      "content": "{\"status\": \"ok\", \"step\": 2}",
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 43,
+        "completion_tokens": 13,
+        "completion_tokens_details": null
+      }
+    }
+  ],
+  "both_requests_succeeded": true,
+  "dispatch_evidence": {
+    "worker_pids_seen": [
+      37,
+      93
+    ],
+    "marlin_fallback_detected": true,
+    "strict_rejected_in_log": false,
+    "native_fp8_dispatch_hint": false,
+    "dispatch_log_excerpts": [
+      "(APIServer pid=37) INFO 12-25 09:35:37 [entrypoints/common/startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen3.8-27B-FP8",
+      "(APIServer pid=37) INFO 12-25 09:35:37 [entrypoints/common/startup.py:96] non-default args: {'host': '127.0.0.1', 'model': 'Qwen/Qwen3.8-27B-FP8', 'seed': 42, 'revision': 'c3a462cc3d38cf351f3b26cbd763469eeb74ef81', 'max_model_len': 20480, 'gpu_memory_utilizati",
+      "(APIServer pid=37) INFO 12-25 09:35:53 [config/model.py:1097] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.",
+      "(EngineCore pid=93) INFO 12-25 09:36:13 [v1/engine/core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen3.8-27B-FP8', speculative_config=None, tokenizer='Qwen/Qwen3.8-27B-FP8', skip_tokenizer_init=False, tokenizer_mode=auto, revisio",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [platforms/cuda.py:609] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [model_executor/.../attention/mm_encoder_attention.py:412] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.",
+      "(EngineCore pid=93) WARNING 12-25 09:36:16 [model_executor/.../utils/quant_utils.py:388] MarlinFP8ScaledMMLinearKernel runs QuantKey(f8e4m3fn,scale(f32,dynamic,GroupShape(row=1, col=128)),symmetric) activations as unquantized. Set VLLM_STRICT_QUANT_SCHEME=1 to",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [model_executor/.../linear/__init__.py:889] Selected MarlinFP8ScaledMMLinearKernel for Fp8LinearMethod",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.0.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.1.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:16 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.2.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [platforms/cuda.py:509] Some attention backends are not valid for cuda with AttentionSelectorConfig(head_size=256, dtype=torch.bfloat16, kv_cache_dtype=auto, block_size=None, use_mla=False, has_sink=False, use_sparse=Fa",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [platforms/cuda.py:550] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+      "(EngineCore pid=93) INFO 12-25 09:36:17 [v1/attention/backends/flash_attn.py:1201] Using FlashAttention version 2",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.4.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.5.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.6.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.8.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.9.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.10.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.12.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.13.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.14.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.16.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.17.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.18.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.20.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.21.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.22.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.24.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.25.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.26.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.28.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.29.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.30.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.32.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.33.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.34.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.36.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.37.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.38.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.40.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.41.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.42.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.44.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.45.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.46.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.48.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.49.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.50.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.52.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.53.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.54.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.56.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.57.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.58.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.60.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.61.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [model_executor/layers/linear.py:593] Allowing FP8 block shape mismatch for language_model.model.layers.62.linear_attn.in_proj_ba (block_n=128, partitions=[48, 48])",
+      "(EngineCore pid=93) DEBUG 12-25 09:36:17 [config/compilation.py:1502] enabled custom ops: Counter({'quant_fp8': 256, 'silu_and_mul': 64, 'rms_norm_gated': 48, 'chunk_gated_delta_rule': 48, 'gemma_rms_norm': 32, 'apply_rotary_emb': 29, 'mm_encoder_attn': 27, 'r",
+      "(EngineCore pid=93) WARNING 12-25 09:36:29 [model_executor/.../utils/marlin_utils_fp8.py:98] Your GPU does not have native support for FP8 computation but FP8 quantization is being used. Weight-only FP8 compression will be used leveraging the Marlin kernel. Th",
+      "(EngineCore pid=93) INFO 12-25 09:36:29 [model_executor/model_loader/utils.py:415] Backends selected for Qwen3_5ForConditionalGeneration (Qwen/Qwen3.8-27B-FP8):",
+      "(EngineCore pid=93) INFO 12-25 09:36:29 [model_executor/model_loader/utils.py:415]   attention |    16 | FLASH_ATTN                    | language_model.model.layers.[3-63 (16)].self_attn.attn",
+      "(EngineCore pid=93) INFO 12-25 09:36:29 [model_executor/model_loader/utils.py:415]   linear    |   256 | MarlinFP8ScaledMMLinearKernel | language_model.model.layers.[0-62 (48)].linear_attn.{in_proj_qkvz,out_proj}, language_model.model.layers.[0-63].mlp.{gate_u",
+      "(EngineCore pid=93) INFO 12-25 09:36:29 [v1/sample/ops/topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.",
+      "(EngineCore pid=93) INFO 12-25 09:36:29 [v1/attention/backends/utils.py:428] Using LBNHC KV cache layout.",
+      "2026-12-25 09:37:44,100 - INFO - core.py:638 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:00 [v1/worker/gpu_worker.py:865] Memory profiling takes 150.84 seconds. Total non KV cache memory: 30.67GiB; torch peak memory increase: 0.4GiB; total consumed (from mem_get_info): 30.29GiB; weights memory: 27.9GiB.",
+      "(EngineCore pid=93) INFO 12-25 09:39:00 [v1/worker/gpu_worker.py:866] Available KV cache memory: 40.67 GiB",
+      "(EngineCore pid=93) INFO 12-25 09:39:00 [v1/core/kv_cache_utils.py:908] kv cache group sizes (20480, 20480, 20480, 832)",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:00 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 800 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:02 [v1/worker/extensible_kv_cache.py:218] Committed 257 of 800 KV cache blocks (13.06 GiB physical).",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:05 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 800 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:05 [v1/worker/extensible_kv_cache.py:218] Committed 11 of 800 KV cache blocks (0.56 GiB physical).",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:06 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 800 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=93) INFO 12-25 09:39:12 [v1/worker/gpu_worker.py:1237] Free memory on device (78.75/79.28 GiB) on startup. Desired GPU memory utilization is (0.9, 71.35 GiB). Actual usage is 30.29 GiB for consumed memory (weights + non-torch), 0.39 GiB for pea",
+      "(EngineCore pid=93) WARNING 12-25 09:39:17 [v1/worker/extensible_kv_cache.py:679] gpu_memory_utilization=0.9 caps this instance at 71.35 GiB, keeping 6.41 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured ",
+      "(EngineCore pid=93) INFO 12-25 09:39:17 [v1/worker/extensible_kv_cache.py:710] Memory after warmup: 47.89 GiB free, 0.06 GiB committed to the KV cache, 1.04 GiB kept for transient activations (0.5 GiB allocated at peak, 1.04 GiB of torch reservation growth); 7",
+      "(EngineCore pid=93) INFO 12-25 09:39:17 [v1/core/kv_cache_utils.py:1218] GPU KV cache size: 568,320 tokens, Maximum concurrency for 20,480 tokens per request: 27.75x",
+      "(EngineCore pid=93) DEBUG 12-25 09:39:17 [v1/worker/extensible_kv_cache.py:218] Committed 777 of 800 KV cache blocks (39.47 GiB physical)."
+    ]
+  },
+  "profile_endpoints": {
+    "start_profile_status": 200,
+    "stop_profile_status": 200
+  },
+  "worker_kernel_evidence_verified": true,
+  "kernel_has_marlin": true,
+  "kernel_has_native_fp8": false,
+  "worker_kernel_summary": {
+    "backend": "torch_profiler",
+    "trace_file": "/results/v3_modal_20261225/level2_smoke/a100_sm80_sw_fp8_marlin_smoke/torch_traces/rank0.1798191560568678944.pt.trace.json.gz",
+    "total_cuda_kernel_ms": 612.519,
+    "n_unique_kernels": 61,
+    "category_breakdown_pct": {
+      "bf16_gemm_tensorcore": 9.38,
+      "marlin_dequant_gemm": 79.45,
+      "fp8_kv_cache_dequant_attn": 0.22,
+      "attention_kv_auto": 4.23,
+      "mamba_linear_attn": 2.39,
+      "elementwise_norm_rope": 2.97,
+      "other_cuda": 1.35
+    },
+    "category_breakdown_ms": {
+      "bf16_gemm_tensorcore": 57.4667,
+      "marlin_dequant_gemm": 486.6425,
+      "fp8_kv_cache_dequant_attn": 1.3445,
+      "attention_kv_auto": 25.938,
+      "mamba_linear_attn": 14.6634,
+      "elementwise_norm_rope": 18.1894,
+      "other_cuda": 8.2745
+    },
+    "top_kernels": [
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 2814749767172868l, 1125899906909960l, 1125899906909960l, 256, 1, 8, 8, true, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 73.288,
+        "total_time_ms": 448.9001,
+        "instances": 6656,
+        "avg_us": 67.443
+      },
+      {
+        "kernel_name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 6.806,
+        "total_time_ms": 41.6898,
+        "instances": 28,
+        "avg_us": 1488.921
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 2814749767172868l, 1125899906909960l, 1125899906909960l, 256, 2, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 3.979,
+        "total_time_ms": 24.3703,
+        "instances": 256,
+        "avg_us": 95.196
+      },
+      {
+        "kernel_name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gme_0",
+        "category": "attention_kv_auto",
+        "time_pct": 2.46,
+        "total_time_ms": 15.0653,
+        "instances": 3584,
+        "avg_us": 4.203
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 2814749767172868l, 1125899906909960l, 1125899906909960l, 128, 2, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 2.183,
+        "total_time_ms": 13.3721,
+        "instances": 256,
+        "avg_us": 52.235
+      },
+      {
+        "kernel_name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)",
+        "category": "elementwise_norm_rope",
+        "time_pct": 2.099,
+        "total_time_ms": 12.8581,
+        "instances": 1792,
+        "avg_us": 7.175
+      },
+      {
+        "kernel_name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 1.606,
+        "total_time_ms": 9.8355,
+        "instances": 1248,
+        "avg_us": 7.881
+      },
+      {
+        "kernel_name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 1.588,
+        "total_time_ms": 9.7239,
+        "instances": 1344,
+        "avg_us": 7.235
+      },
+      {
+        "kernel_name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<256, 64, 64, 4, cutlass::bfloat16_t> >, 4, 6, true>(flash::Flash_fwd_params)",
+        "category": "attention_kv_auto",
+        "time_pct": 1.033,
+        "total_time_ms": 6.3262,
+        "instances": 416,
+        "avg_us": 15.207
+      },
+      {
+        "kernel_name": "void gemv2T_kernel_val<int, int, __nv_bfloat16, float, float, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<float const>, cublasGemvTensorStridedBatched<float>, float>, float, float)",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.907,
+        "total_time_ms": 5.5577,
+        "instances": 1248,
+        "avg_us": 4.453
+      },
+      {
+        "kernel_name": "_causal_conv1d_update_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.659,
+        "total_time_ms": 4.0391,
+        "instances": 1248,
+        "avg_us": 3.236
+      },
+      {
+        "kernel_name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<256, 64, 64, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params)",
+        "category": "attention_kv_auto",
+        "time_pct": 0.659,
+        "total_time_ms": 4.0341,
+        "instances": 416,
+        "avg_us": 9.697
+      },
+      {
+        "kernel_name": "_fused_gdn_gated_rms_norm_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.453,
+        "total_time_ms": 2.7754,
+        "instances": 1344,
+        "avg_us": 2.065
+      },
+      {
+        "kernel_name": "_fused_qk_rmsnorm_rope_gate_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.252,
+        "total_time_ms": 1.5455,
+        "instances": 448,
+        "avg_us": 3.45
+      },
+      {
+        "kernel_name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+        "category": "fp8_kv_cache_dequant_attn",
+        "time_pct": 0.22,
+        "total_time_ms": 1.3445,
+        "instances": 448,
+        "avg_us": 3.001
+      },
+      {
+        "kernel_name": "void gdn_conv::gdn_prefill_conv_kernel<16>(gdn_conv::Ptrs)",
+        "category": "other_cuda",
+        "time_pct": 0.163,
+        "total_time_ms": 1.0002,
+        "instances": 96,
+        "avg_us": 10.418
+      },
+      {
+        "kernel_name": "merge_16x16_to_64x64_inverse_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.16,
+        "total_time_ms": 0.9813,
+        "instances": 96,
+        "avg_us": 10.222
+      },
+      {
+        "kernel_name": "_fused_sigmoid_gate_mul_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.136,
+        "total_time_ms": 0.8349,
+        "instances": 448,
+        "avg_us": 1.864
+      },
+      {
+        "kernel_name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.129,
+        "total_time_ms": 0.7889,
+        "instances": 96,
+        "avg_us": 8.217
+      },
+      {
+        "kernel_name": "chunk_fwd_kernel_o",
+        "category": "other_cuda",
+        "time_pct": 0.116,
+        "total_time_ms": 0.7096,
+        "instances": 96,
+        "avg_us": 7.391
+      },
+      {
+        "kernel_name": "memcpy32_post",
+        "category": "other_cuda",
+        "time_pct": 0.113,
+        "total_time_ms": 0.6897,
+        "instances": 442,
+        "avg_us": 1.56
+      },
+      {
+        "kernel_name": "recompute_w_u_fwd_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.104,
+        "total_time_ms": 0.6343,
+        "instances": 96,
+        "avg_us": 6.607
+      },
+      {
+        "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8::Params)",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.081,
+        "total_time_ms": 0.4953,
+        "instances": 96,
+        "avg_us": 5.159
+      },
+      {
+        "kernel_name": "chunk_scaled_dot_kkt_fwd_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.074,
+        "total_time_ms": 0.4529,
+        "instances": 96,
+        "avg_us": 4.717
+      },
+      {
+        "kernel_name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<256, 64, 64, 4, cutlass::bfloat16_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params)",
+        "category": "attention_kv_auto",
+        "time_pct": 0.066,
+        "total_time_ms": 0.4013,
+        "instances": 32,
+        "avg_us": 12.541
+      }
+    ]
+  },
+  "log_tail": "37) INFO 12-25 09:39:23 [entrypoints/.../profile/api_router.py:55] Profiler stopped.\nINFO:     127.0.0.1:64056 - \"POST /stop_profile HTTP/1.1\" 200 OK\n(APIServer pid=37) INFO 12-25 09:39:26 [entrypoints/launchers/launcher.py:263] [shutdown] API server: shutdown triggered\n(APIServer pid=37) INFO 12-25 09:39:26 [entrypoints/launchers/launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=37) DEBUG 12-25 09:39:26 [contextlib.py:478] [shutdown] HfRenderer\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/core_client.py:832] [shutdown] MPClient: start timeout=0s\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/core_client.py:834] [shutdown] MPClient: stopping engine manager\n(APIServer pid=37) DEBUG 12-25 09:39:26 [v1/utils.py:731] [shutdown] Process manager: start process_count=1 timeout=0s names=EngineCore\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=37) WARNING 12-25 09:39:26 [v1/utils.py:761] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=37) WARNING 12-25 09:39:26 [v1/utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 93\n(EngineCore pid=93) INFO 12-25 09:39:26 [v1/engine/core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=93) DEBUG 12-25 09:39:26 [v1/engine/core.py:1914] EngineCore loop active.\n(APIServer pid=37) DEBUG 12-25 09:39:26 [v1/utils.py:773] [shutdown] Process manager: complete\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/core_client.py:836] [shutdown] MPClient: engine manager stopped\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/core_client.py:837] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=37) DEBUG 12-25 09:39:26 [v1/engine/core_client.py:565] [shutdown] MPClient: background resource cleanup start\n(APIServer pid=37) DEBUG 12-25 09:39:26 [v1/engine/core_client.py:622] [shutdown] MPClient: background resource cleanup complete\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/async_llm.py:971] Engine core gone during shutdown; output handler exiting\n(APIServer pid=37) INFO 12-25 09:39:26 [v1/engine/core_client.py:839] [shutdown] MPClient: complete\n(APIServer pid=37) INFO 12-25 09:39:26 [entrypoints/launchers/launcher.py:285] [shutdown] API server: engine client stopped\n(APIServer pid=37) INFO 12-25 09:39:26 [entrypoints/launchers/launcher.py:288] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=37) INFO 12-25 09:39:26 [entrypoints/launchers/launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\n/usr/local/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+  "container_wall_sec": 258.005,
+  "finished_at_utc": "2026-12-25T09:39:29Z"
+}

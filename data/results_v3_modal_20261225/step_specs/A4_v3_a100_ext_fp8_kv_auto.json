@@ -1,0 +1,19 @@
+{
+  "experiment_id": "v3_a100_ext_fp8_kv_auto",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "model_family": "qwen3_8",
+  "quant_format": "fp8",
+  "kv_cache_dtype": "auto",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "run_open_loop": true,
+  "run_hard_eval": true,
+  "qps_levels": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "requests_per_qps": 24,
+  "hard_eval_concurrency": 8
+}

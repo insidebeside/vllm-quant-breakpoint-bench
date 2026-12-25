@@ -1,0 +1,12 @@
+{
+  "task": "run_strict_fp8_smoke",
+  "smoke_id": "a100_sm80_strict_fp8_negative_control",
+  "gpu": "A100-80GB",
+  "classification": "SM80_STRICT_W8A8_REJECTED_AS_EXPECTED",
+  "server_healthy": false,
+  "both_requests_succeeded": false,
+  "worker_kernel_evidence_verified": false,
+  "kernel_has_marlin": false,
+  "kernel_has_native_fp8": false,
+  "container_wall_sec": 112.511
+}

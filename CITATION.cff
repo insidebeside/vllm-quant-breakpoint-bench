@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this benchmark harness or empirical dataset, please cite it as below."
+title: "vllm-quant-breakpoint-bench: Reproducible vLLM Quantization, Hybrid Mamba/Attention KV-Cache, and Quality Breakpoint Benchmark"
+type: software
+authors:
+  - name: "LEXVARD Engineering Research"
+repository-code: "https://github.com/insidebeside/vllm-quant-breakpoint-bench"
+license: Apache-2.0
+version: "3.2.0"
+date-released: "2026-12-25"
+keywords:
+  - vllm
+  - quantization
+  - fp8
+  - kv-cache
+  - cuda-profiling
+  - llm-inference
+  - benchmark

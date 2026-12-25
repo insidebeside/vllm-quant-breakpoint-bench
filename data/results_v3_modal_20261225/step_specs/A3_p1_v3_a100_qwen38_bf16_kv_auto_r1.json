@@ -1,0 +1,29 @@
+{
+  "experiment_id": "v3_a100_qwen38_bf16_kv_auto",
+  "job_id": "v3_modal_a100_p1",
+  "model_repo": "Qwen/Qwen3.8-27B",
+  "model_family": "qwen3_8",
+  "hardware_target": "A100-80GB",
+  "quant_format": "bf16",
+  "kv_cache_dtype": "auto",
+  "hf_commit_sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "run_index": 1,
+  "tier_order": "ascending",
+  "cold_buckets": [
+    "8k"
+  ],
+  "warm_buckets": [
+    "8k"
+  ],
+  "cold_concurrencies": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "warm_concurrencies": [
+    1,
+    16,
+    64
+  ]
+}

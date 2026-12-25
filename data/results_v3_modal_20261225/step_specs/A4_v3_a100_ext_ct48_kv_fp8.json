@@ -1,0 +1,19 @@
+{
+  "experiment_id": "v3_a100_ext_ct48_kv_fp8",
+  "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+  "model_family": "qwen3_8",
+  "quant_format": "awq_compressed_tensors",
+  "kv_cache_dtype": "fp8",
+  "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+  "run_open_loop": true,
+  "run_hard_eval": true,
+  "qps_levels": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "requests_per_qps": 24,
+  "hard_eval_concurrency": 8
+}

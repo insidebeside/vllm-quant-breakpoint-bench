@@ -1,0 +1,13 @@
+{
+  "experiment_id": "v3_b200_qwen38_bf16_kv_auto",
+  "updated_at_utc": "2026-12-25T13:46:56.714287+00:00",
+  "completed_tiers": [
+    "r1:cold_prefill:8k:c1",
+    "r1:cold_prefill:8k:c16",
+    "r1:cold_prefill:8k:c4",
+    "r1:cold_prefill:8k:c64",
+    "r1:warm_shared_prefix_rag:8k:c1",
+    "r1:warm_shared_prefix_rag:8k:c16",
+    "r1:warm_shared_prefix_rag:8k:c64"
+  ]
+}

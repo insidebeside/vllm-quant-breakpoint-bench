@@ -1,0 +1,14 @@
+{
+  "task": "run_kernel_profile",
+  "gpu": "B200",
+  "completed_ids": [
+    "s2_b200_warm_8k_c64_fp8_kv_auto",
+    "s2_b200_warm_8k_c64_fp8_kv_fp8",
+    "s2_b200_warm_8k_c64_ct48_kv_auto",
+    "s2_b200_warm_8k_c64_ct48_kv_fp8"
+  ],
+  "summary_out": "/results/v3_modal_20261225/profiles/kernel_profile_b200.json",
+  "n_profiles_total": 4,
+  "n_with_kernels": 4,
+  "container_wall_sec": 615.228
+}

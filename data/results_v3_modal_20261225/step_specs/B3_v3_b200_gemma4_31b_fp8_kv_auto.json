@@ -1,0 +1,31 @@
+{
+  "experiment_id": "v3_b200_gemma4_31b_fp8_kv_auto",
+  "job_id": "v3_modal_b200_gemma4",
+  "model_repo": "LargitData/gemma-4-31b-it-fp8",
+  "model_family": "gemma_4",
+  "hardware_target": "B200-180GB",
+  "quant_format": "fp8",
+  "kv_cache_dtype": "auto",
+  "hf_commit_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+  "run_index": 1,
+  "tier_order": "ascending",
+  "max_model_len": 20480,
+  "cold_buckets": [
+    "8k",
+    "16k"
+  ],
+  "warm_buckets": [
+    "8k",
+    "16k"
+  ],
+  "cold_concurrencies": [
+    1,
+    16,
+    64
+  ],
+  "warm_concurrencies": [
+    1,
+    16,
+    64
+  ]
+}

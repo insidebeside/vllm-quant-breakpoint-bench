@@ -1,0 +1,2439 @@
+{
+  "is_dry_run": false,
+  "workload_model": "closed_loop_fixed_concurrency_batching",
+  "p99_min_sample_threshold": 50,
+  "n_measurements": 1445,
+  "n_status_records": 3,
+  "n_tier_summaries": 27,
+  "n_bootstrap": 2000,
+  "unsupported_configs": [],
+  "figures": [
+    "figures_v2/fig1_ttft_vs_concurrency.png",
+    "figures_v2/fig2_throughput_vs_concurrency.png",
+    "figures_v2/fig3_quant_kv_memory_perf_quality.png",
+    "figures_v2/fig4_g4_hw_fp8_vs_a100_sw_fp8.png"
+  ],
+  "tier_summaries": [
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2358.749,
+        "ci_low": 2353.989,
+        "ci_high": 2361.743,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 2371.94,
+        "ci_low": 2365.817,
+        "ci_high": 2374.755,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 15.036,
+        "ci_low": 15.032,
+        "ci_high": 15.041,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 15.045,
+        "ci_low": 15.042,
+        "ci_high": 15.049,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 3655.529,
+        "ci_low": 3594.103,
+        "ci_high": 3747.04,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 3812.957,
+        "ci_low": 3784.635,
+        "ci_high": 3831.837,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 117.6371,
+      "goodput_tok_per_sec": 24.09,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 24.09,
+      "request_throughput_req_s": 0.272,
+      "peak_gpu_mem_gib": 72.064,
+      "nvml_peak_used_gib": 72.064,
+      "nvml_mean_used_gib": 72.063,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 4,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2842.704,
+        "ci_low": 2733.387,
+        "ci_high": 5045.696,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 8568.43,
+        "ci_low": 5740.565,
+        "ci_high": 9502.461,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 80.17,
+        "ci_low": 64.21,
+        "ci_high": 93.346,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 112.83,
+        "ci_low": 103.31,
+        "ci_high": 127.559,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 10765.64,
+        "ci_low": 10495.076,
+        "ci_high": 10826.695,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 16775.497,
+        "ci_low": 13616.312,
+        "ci_high": 18043.151,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 87.5985,
+      "goodput_tok_per_sec": 32.41,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 32.41,
+      "request_throughput_req_s": 0.365,
+      "peak_gpu_mem_gib": 72.066,
+      "nvml_peak_used_gib": 72.066,
+      "nvml_mean_used_gib": 72.064,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 8,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 6368.198,
+        "ci_low": 5258.755,
+        "ci_high": 8588.191,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 18156.409,
+        "ci_low": 13494.875,
+        "ci_high": 19165.844,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 146.06,
+        "ci_low": 128.582,
+        "ci_high": 161.226,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 213.118,
+        "ci_low": 201.957,
+        "ci_high": 216.425,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 20392.117,
+        "ci_low": 19226.601,
+        "ci_high": 21929.132,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 32756.022,
+        "ci_low": 30152.074,
+        "ci_high": 36574.627,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 82.7426,
+      "goodput_tok_per_sec": 34.31,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.31,
+      "request_throughput_req_s": 0.387,
+      "peak_gpu_mem_gib": 72.066,
+      "nvml_peak_used_gib": 72.066,
+      "nvml_mean_used_gib": 72.065,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 7801.233,
+        "ci_low": 6194.927,
+        "ci_high": 11323.45,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 36365.331,
+        "ci_low": 29626.144,
+        "ci_high": 38768.433,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 38783.763,
+        "ci_low": 35120.911,
+        "ci_high": 38809.866,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 365.972,
+        "ci_low": 346.938,
+        "ci_high": 379.213,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 449.862,
+        "ci_low": 414.911,
+        "ci_high": 465.814,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 467.161,
+        "ci_low": 435.577,
+        "ci_high": 469.454,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 39741.413,
+        "ci_low": 33877.018,
+        "ci_high": 44895.379,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 70204.15,
+        "ci_low": 63598.361,
+        "ci_high": 74300.613,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 74813.121,
+        "ci_low": 69151.283,
+        "ci_high": 75685.769,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 162.2683,
+      "goodput_tok_per_sec": 34.7,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.7,
+      "request_throughput_req_s": 0.394,
+      "peak_gpu_mem_gib": 72.066,
+      "nvml_peak_used_gib": 72.066,
+      "nvml_mean_used_gib": 72.066,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 32,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 40749.194,
+        "ci_low": 32219.995,
+        "ci_high": 49349.046,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 76888.129,
+        "ci_low": 69912.505,
+        "ci_high": 79281.675,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 79325.773,
+        "ci_low": 75569.055,
+        "ci_high": 79400.86,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 436.435,
+        "ci_low": 336.738,
+        "ci_high": 531.218,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 657.527,
+        "ci_low": 654.467,
+        "ci_high": 660.213,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 660.468,
+        "ci_low": 657.327,
+        "ci_high": 660.903,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 80174.432,
+        "ci_low": 79801.872,
+        "ci_high": 80492.284,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 81191.167,
+        "ci_low": 81077.124,
+        "ci_high": 81281.353,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 81323.856,
+        "ci_low": 81173.561,
+        "ci_high": 81396.225,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 162.6742,
+      "goodput_tok_per_sec": 34.83,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.83,
+      "request_throughput_req_s": 0.393,
+      "peak_gpu_mem_gib": 72.066,
+      "nvml_peak_used_gib": 72.066,
+      "nvml_mean_used_gib": 72.066,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 128,
+      "n_success": 128,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 81453.751,
+        "ci_low": 67451.502,
+        "ci_high": 95491.997,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 153655.977,
+        "ci_low": 146306.851,
+        "ci_high": 158849.027,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 160324.908,
+        "ci_low": 155523.282,
+        "ci_high": 161042.867,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 659.811,
+        "ci_low": 653.497,
+        "ci_high": 665.027,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 669.166,
+        "ci_low": 668.896,
+        "ci_high": 669.205,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 669.224,
+        "ci_low": 669.174,
+        "ci_high": 669.395,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 139951.483,
+        "ci_low": 125006.056,
+        "ci_high": 152734.405,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 162697.076,
+        "ci_low": 162532.196,
+        "ci_high": 162836.296,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 162983.865,
+        "ci_low": 162711.411,
+        "ci_high": 163128.222,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 326.0576,
+      "goodput_tok_per_sec": 34.67,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.67,
+      "request_throughput_req_s": 0.393,
+      "peak_gpu_mem_gib": 72.066,
+      "nvml_peak_used_gib": 72.066,
+      "nvml_mean_used_gib": 72.066,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 171.538,
+        "ci_low": 171.069,
+        "ci_high": 173.169,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 175.85,
+        "ci_low": 174.129,
+        "ci_high": 176.907,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 15.053,
+        "ci_low": 15.028,
+        "ci_high": 15.075,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 15.082,
+        "ci_low": 15.08,
+        "ci_high": 15.087,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 1458.152,
+        "ci_low": 1402.7,
+        "ci_high": 1553.801,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 1604.688,
+        "ci_low": 1589.578,
+        "ci_high": 1613.973,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 47.5453,
+      "goodput_tok_per_sec": 59.33,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 59.33,
+      "request_throughput_req_s": 0.673,
+      "peak_gpu_mem_gib": 71.935,
+      "nvml_peak_used_gib": 71.935,
+      "nvml_mean_used_gib": 71.934,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 725.776,
+        "ci_low": 589.66,
+        "ci_high": 1137.45,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 1408.751,
+        "ci_low": 1404.869,
+        "ci_high": 1409.356,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 1409.836,
+        "ci_low": 1408.426,
+        "ci_high": 1410.653,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 29.51,
+        "ci_low": 26.158,
+        "ci_high": 31.717,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 36.074,
+        "ci_low": 34.771,
+        "ci_high": 36.523,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 37.72,
+        "ci_low": 36.047,
+        "ci_high": 39.759,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 3244.454,
+        "ci_low": 3196.506,
+        "ci_high": 3511.388,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 4564.471,
+        "ci_low": 4420.158,
+        "ci_high": 4565.7,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 4629.305,
+        "ci_low": 4499.573,
+        "ci_high": 4737.605,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 14.1892,
+      "goodput_tok_per_sec": 398.33,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 398.33,
+      "request_throughput_req_s": 4.51,
+      "peak_gpu_mem_gib": 72.177,
+      "nvml_peak_used_gib": 72.177,
+      "nvml_mean_used_gib": 72.167,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_auto_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 128,
+      "n_success": 128,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 3301.798,
+        "ci_low": 3239.707,
+        "ci_high": 3977.752,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 5629.349,
+        "ci_low": 5503.549,
+        "ci_high": 5647.641,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 5648.337,
+        "ci_low": 5633.851,
+        "ci_high": 5648.645,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 74.556,
+        "ci_low": 68.404,
+        "ci_high": 81.106,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 102.06,
+        "ci_low": 96.339,
+        "ci_high": 103.219,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 103.704,
+        "ci_low": 102.474,
+        "ci_high": 110.83,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 10076.121,
+        "ci_low": 9996.25,
+        "ci_high": 10149.046,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 10360.267,
+        "ci_low": 10329.636,
+        "ci_high": 10391.782,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 10397.431,
+        "ci_low": 10372.706,
+        "ci_high": 10400.589,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 20.8361,
+      "goodput_tok_per_sec": 541.75,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 541.75,
+      "request_throughput_req_s": 6.143,
+      "peak_gpu_mem_gib": 72.435,
+      "nvml_peak_used_gib": 72.435,
+      "nvml_mean_used_gib": 72.315,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2389.934,
+        "ci_low": 2385.064,
+        "ci_high": 2392.114,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 2401.869,
+        "ci_low": 2396.308,
+        "ci_high": 2423.276,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 15.031,
+        "ci_low": 15.03,
+        "ci_high": 15.035,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 15.043,
+        "ci_low": 15.04,
+        "ci_high": 15.045,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 3720.505,
+        "ci_low": 3625.47,
+        "ci_high": 3795.19,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 3856.011,
+        "ci_low": 3818.596,
+        "ci_high": 3874.153,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 118.839,
+      "goodput_tok_per_sec": 23.97,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 23.97,
+      "request_throughput_req_s": 0.269,
+      "peak_gpu_mem_gib": 72.029,
+      "nvml_peak_used_gib": 72.029,
+      "nvml_mean_used_gib": 72.028,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 4,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2858.954,
+        "ci_low": 2478.474,
+        "ci_high": 4621.252,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 8650.509,
+        "ci_low": 6062.529,
+        "ci_high": 9600.603,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 83.26,
+        "ci_low": 64.539,
+        "ci_high": 97.956,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 110.667,
+        "ci_low": 103.779,
+        "ci_high": 130.403,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 10810.355,
+        "ci_low": 10546.222,
+        "ci_high": 11562.348,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 15577.17,
+        "ci_low": 13648.329,
+        "ci_high": 18165.982,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 88.0053,
+      "goodput_tok_per_sec": 32.54,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 32.54,
+      "request_throughput_req_s": 0.364,
+      "peak_gpu_mem_gib": 72.03,
+      "nvml_peak_used_gib": 72.03,
+      "nvml_mean_used_gib": 72.03,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 8,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 7779.425,
+        "ci_low": 5576.037,
+        "ci_high": 9097.307,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 18256.49,
+        "ci_low": 13506.349,
+        "ci_high": 19253.955,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 140.096,
+        "ci_low": 123.797,
+        "ci_high": 166.382,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 215.357,
+        "ci_low": 186.433,
+        "ci_high": 220.093,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 20297.917,
+        "ci_low": 18088.743,
+        "ci_high": 22875.822,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 31041.441,
+        "ci_low": 27527.069,
+        "ci_high": 32105.199,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 82.7104,
+      "goodput_tok_per_sec": 34.51,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.51,
+      "request_throughput_req_s": 0.387,
+      "peak_gpu_mem_gib": 72.03,
+      "nvml_peak_used_gib": 72.03,
+      "nvml_mean_used_gib": 72.03,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 8123.622,
+        "ci_low": 6420.794,
+        "ci_high": 10479.841,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 36296.697,
+        "ci_low": 29640.82,
+        "ci_high": 38658.972,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 38663.988,
+        "ci_low": 34597.01,
+        "ci_high": 38672.528,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 357.605,
+        "ci_low": 336.153,
+        "ci_high": 362.92,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 405.482,
+        "ci_low": 398.882,
+        "ci_high": 454.65,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 457.331,
+        "ci_low": 403.569,
+        "ci_high": 461.895,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 39454.938,
+        "ci_low": 35923.575,
+        "ci_high": 43460.412,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 70531.866,
+        "ci_low": 61566.494,
+        "ci_high": 72000.19,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 72866.11,
+        "ci_low": 68772.443,
+        "ci_high": 74340.514,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 160.2997,
+      "goodput_tok_per_sec": 35.47,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 35.47,
+      "request_throughput_req_s": 0.399,
+      "peak_gpu_mem_gib": 72.03,
+      "nvml_peak_used_gib": 72.03,
+      "nvml_mean_used_gib": 72.03,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 32,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 40588.441,
+        "ci_low": 32235.537,
+        "ci_high": 48962.102,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 75624.147,
+        "ci_low": 68936.985,
+        "ci_high": 77931.209,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 77947.659,
+        "ci_low": 74386.771,
+        "ci_high": 77975.668,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 433.033,
+        "ci_low": 319.608,
+        "ci_high": 535.935,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 642.462,
+        "ci_low": 641.935,
+        "ci_high": 642.739,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 642.896,
+        "ci_low": 642.346,
+        "ci_high": 643.162,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 78685.263,
+        "ci_low": 78365.471,
+        "ci_high": 79006.749,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 79711.18,
+        "ci_low": 79501.61,
+        "ci_high": 79777.102,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 79823.722,
+        "ci_low": 79703.641,
+        "ci_high": 79903.101,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 159.6913,
+      "goodput_tok_per_sec": 35.7,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 35.7,
+      "request_throughput_req_s": 0.401,
+      "peak_gpu_mem_gib": 72.03,
+      "nvml_peak_used_gib": 72.03,
+      "nvml_mean_used_gib": 72.03,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 128,
+      "n_success": 128,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 79969.098,
+        "ci_low": 66431.688,
+        "ci_high": 93505.79,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 149604.687,
+        "ci_low": 142497.097,
+        "ci_high": 154745.569,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 156122.849,
+        "ci_low": 151474.019,
+        "ci_high": 156654.826,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 643.053,
+        "ci_low": 641.731,
+        "ci_high": 644.08,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 644.852,
+        "ci_low": 644.804,
+        "ci_high": 644.869,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 644.931,
+        "ci_low": 644.854,
+        "ci_high": 644.966,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 137033.024,
+        "ci_low": 123825.12,
+        "ci_high": 147687.798,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 158262.546,
+        "ci_low": 158134.286,
+        "ci_high": 158371.242,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 158447.061,
+        "ci_low": 158287.234,
+        "ci_high": 158507.606,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 316.9855,
+      "goodput_tok_per_sec": 35.93,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 35.93,
+      "request_throughput_req_s": 0.404,
+      "peak_gpu_mem_gib": 72.03,
+      "nvml_peak_used_gib": 72.03,
+      "nvml_mean_used_gib": 72.03,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 463.25,
+        "ci_low": 460.898,
+        "ci_high": 463.886,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 467.577,
+        "ci_low": 466.299,
+        "ci_high": 470.113,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 15.013,
+        "ci_low": 15.011,
+        "ci_high": 15.015,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 15.022,
+        "ci_low": 15.017,
+        "ci_high": 15.025,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 1750.499,
+        "ci_low": 1689.157,
+        "ci_high": 1849.078,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 1891.594,
+        "ci_low": 1876.919,
+        "ci_high": 1904.486,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 56.7461,
+      "goodput_tok_per_sec": 49.71,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 49.71,
+      "request_throughput_req_s": 0.564,
+      "peak_gpu_mem_gib": 71.941,
+      "nvml_peak_used_gib": 71.941,
+      "nvml_mean_used_gib": 71.941,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 1814.22,
+        "ci_low": 1281.257,
+        "ci_high": 2513.972,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 6911.428,
+        "ci_low": 5623.592,
+        "ci_high": 7189.788,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 7196.671,
+        "ci_low": 6689.793,
+        "ci_high": 7208.39,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 68.824,
+        "ci_low": 64.177,
+        "ci_high": 85.143,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 106.753,
+        "ci_low": 101.151,
+        "ci_high": 110.498,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 111.539,
+        "ci_low": 105.782,
+        "ci_high": 113.312,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 8791.44,
+        "ci_low": 7615.801,
+        "ci_high": 9886.506,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 13818.823,
+        "ci_low": 13490.456,
+        "ci_high": 15002.488,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 15231.188,
+        "ci_low": 13809.59,
+        "ci_high": 15620.595,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 35.9254,
+      "goodput_tok_per_sec": 157.33,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 157.33,
+      "request_throughput_req_s": 1.781,
+      "peak_gpu_mem_gib": 71.941,
+      "nvml_peak_used_gib": 71.941,
+      "nvml_mean_used_gib": 71.941,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_awq_ct_kv_fp8_a100_80g",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1,
+        2
+      ],
+      "n_total": 128,
+      "n_success": 128,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 15098.475,
+        "ci_low": 12520.466,
+        "ci_high": 17680.862,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 28576.155,
+        "ci_low": 27131.19,
+        "ci_high": 29534.404,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 29713.476,
+        "ci_low": 28924.072,
+        "ci_high": 29784.526,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 201.677,
+        "ci_low": 172.244,
+        "ci_high": 227.639,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 334.239,
+        "ci_low": 316.415,
+        "ci_high": 350.374,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 360.446,
+        "ci_low": 337.477,
+        "ci_high": 365.55,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 32280.787,
+        "ci_low": 32090.597,
+        "ci_high": 32448.797,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 33020.306,
+        "ci_low": 32969.461,
+        "ci_high": 33085.537,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 33097.349,
+        "ci_low": 33033.392,
+        "ci_high": 33098.062,
+        "n_samples": 128,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 66.3021,
+      "goodput_tok_per_sec": 170.25,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 170.25,
+      "request_throughput_req_s": 1.931,
+      "peak_gpu_mem_gib": 71.943,
+      "nvml_peak_used_gib": 71.943,
+      "nvml_mean_used_gib": 71.942,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 16,
+      "n_success": 16,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 1831.064,
+        "ci_low": 1827.487,
+        "ci_high": 1835.043,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 1838.055,
+        "ci_low": 1834.946,
+        "ci_high": 1838.162,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 34.92,
+        "ci_low": 34.917,
+        "ci_high": 34.922,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 34.93,
+        "ci_low": 34.922,
+        "ci_high": 34.931,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 4840.092,
+        "ci_low": 4686.001,
+        "ci_high": 5078.11,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 5148.033,
+        "ci_low": 5021.367,
+        "ci_high": 5155.664,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=16<50)",
+      "tier_wall_time_sec": 77.9276,
+      "goodput_tok_per_sec": 18.07,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 18.07,
+      "request_throughput_req_s": 0.205,
+      "peak_gpu_mem_gib": 72.07,
+      "nvml_peak_used_gib": 72.07,
+      "nvml_mean_used_gib": 72.069,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 4,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 16,
+      "n_success": 16,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2778.24,
+        "ci_low": 2065.639,
+        "ci_high": 4040.813,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 6238.923,
+        "ci_low": 4048.749,
+        "ci_high": 7261.334,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 84.022,
+        "ci_low": 56.819,
+        "ci_high": 98.425,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 102.639,
+        "ci_low": 98.46,
+        "ci_high": 105.274,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 9888.022,
+        "ci_low": 9018.653,
+        "ci_high": 11919.469,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 13268.172,
+        "ci_low": 11919.719,
+        "ci_high": 13739.788,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=16<50)",
+      "tier_wall_time_sec": 41.1341,
+      "goodput_tok_per_sec": 34.23,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 34.23,
+      "request_throughput_req_s": 0.389,
+      "peak_gpu_mem_gib": 72.071,
+      "nvml_peak_used_gib": 72.071,
+      "nvml_mean_used_gib": 72.071,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 8,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 16,
+      "n_success": 16,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 5862.03,
+        "ci_low": 3866.185,
+        "ci_high": 8065.421,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 13550.249,
+        "ci_low": 8859.89,
+        "ci_high": 14629.828,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 135.286,
+        "ci_low": 104.245,
+        "ci_high": 156.471,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 179.448,
+        "ci_low": 155.555,
+        "ci_high": 181.581,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 16903.364,
+        "ci_low": 12220.566,
+        "ci_high": 22713.584,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 23928.641,
+        "ci_low": 22635.069,
+        "ci_high": 23929.438,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=16<50)",
+      "tier_wall_time_sec": 35.2867,
+      "goodput_tok_per_sec": 39.9,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 39.9,
+      "request_throughput_req_s": 0.453,
+      "peak_gpu_mem_gib": 72.071,
+      "nvml_peak_used_gib": 72.071,
+      "nvml_mean_used_gib": 72.071,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 5961.158,
+        "ci_low": 4008.62,
+        "ci_high": 10536.344,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 26975.949,
+        "ci_low": 19507.174,
+        "ci_high": 29685.576,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 296.225,
+        "ci_low": 251.267,
+        "ci_high": 314.236,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 339.607,
+        "ci_low": 326.522,
+        "ci_high": 366.011,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 31308.126,
+        "ci_low": 25469.584,
+        "ci_high": 37871.498,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 53115.301,
+        "ci_low": 45383.429,
+        "ci_high": 57895.437,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 65.2489,
+      "goodput_tok_per_sec": 43.08,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 43.08,
+      "request_throughput_req_s": 0.49,
+      "peak_gpu_mem_gib": 72.071,
+      "nvml_peak_used_gib": 72.071,
+      "nvml_mean_used_gib": 72.071,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 32,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 31153.671,
+        "ci_low": 20640.203,
+        "ci_high": 40837.984,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 58313.1,
+        "ci_low": 51483.72,
+        "ci_high": 61079.337,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 356.932,
+        "ci_low": 257.259,
+        "ci_high": 462.47,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 506.496,
+        "ci_low": 501.431,
+        "ci_high": 508.723,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 62430.425,
+        "ci_low": 61568.447,
+        "ci_high": 63187.027,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 64580.601,
+        "ci_low": 63998.845,
+        "ci_high": 64677.411,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 64.7188,
+      "goodput_tok_per_sec": 43.43,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 43.43,
+      "request_throughput_req_s": 0.494,
+      "peak_gpu_mem_gib": 72.071,
+      "nvml_peak_used_gib": 72.071,
+      "nvml_mean_used_gib": 72.071,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "cold_prefill",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 62675.349,
+        "ci_low": 47636.836,
+        "ci_high": 77442.468,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 118417.202,
+        "ci_low": 108517.015,
+        "ci_high": 122783.636,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 123371.092,
+        "ci_low": 116359.777,
+        "ci_high": 124371.354,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 510.44,
+        "ci_low": 502.938,
+        "ci_high": 515.713,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 518.676,
+        "ci_low": 518.543,
+        "ci_high": 518.724,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 518.738,
+        "ci_low": 518.639,
+        "ci_high": 518.763,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 107793.85,
+        "ci_low": 93526.658,
+        "ci_high": 123301.904,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 127593.68,
+        "ci_low": 126776.694,
+        "ci_high": 128097.605,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 128101.127,
+        "ci_low": 127528.318,
+        "ci_high": 128107.124,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 128.1479,
+      "goodput_tok_per_sec": 43.91,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 43.91,
+      "request_throughput_req_s": 0.499,
+      "peak_gpu_mem_gib": 72.071,
+      "nvml_peak_used_gib": 72.071,
+      "nvml_mean_used_gib": 72.071,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 1,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 16,
+      "n_success": 16,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 158.572,
+        "ci_low": 158.008,
+        "ci_high": 159.777,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 161.916,
+        "ci_low": 160.015,
+        "ci_high": 162.515,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 34.963,
+        "ci_low": 34.961,
+        "ci_high": 34.966,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 34.968,
+        "ci_low": 34.966,
+        "ci_high": 34.974,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 3165.861,
+        "ci_low": 2993.862,
+        "ci_high": 3409.348,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 3491.722,
+        "ci_low": 3415.743,
+        "ci_high": 3516.665,
+        "n_samples": 16,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=16<50)",
+      "tier_wall_time_sec": 51.4117,
+      "goodput_tok_per_sec": 27.48,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 27.48,
+      "request_throughput_req_s": 0.311,
+      "peak_gpu_mem_gib": 71.995,
+      "nvml_peak_used_gib": 71.995,
+      "nvml_mean_used_gib": 71.995,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 16,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 32,
+      "n_success": 32,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 574.369,
+        "ci_low": 489.414,
+        "ci_high": 872.159,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 1159.358,
+        "ci_low": 1158.249,
+        "ci_high": 1160.055,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": null,
+      "tpot_p50_ms": {
+        "estimate": 47.062,
+        "ci_low": 44.832,
+        "ci_high": 48.214,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 50.937,
+        "ci_low": 49.895,
+        "ci_high": 51.982,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": null,
+      "e2e_p50_ms": {
+        "estimate": 4615.411,
+        "ci_low": 4471.602,
+        "ci_high": 4892.929,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 5692.016,
+        "ci_low": 5530.568,
+        "ci_high": 5840.985,
+        "n_samples": 32,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": null,
+      "p99_suppressed_reason": "N/A (n=32<50)",
+      "tier_wall_time_sec": 10.0629,
+      "goodput_tok_per_sec": 280.73,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 280.73,
+      "request_throughput_req_s": 3.18,
+      "peak_gpu_mem_gib": 72.239,
+      "nvml_peak_used_gib": 72.239,
+      "nvml_mean_used_gib": 72.231,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    },
+    {
+      "experiment_id": "qwen38_v2_bf16_kv_auto_a100_80g",
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "model_family": "qwen3_8",
+      "hardware_target": "A100-80GB",
+      "quant_format": "bf16",
+      "quant_implementation": "bf16_native",
+      "kv_cache_dtype": "auto",
+      "mode": "warm_shared_prefix_rag",
+      "context_bucket": "8k",
+      "concurrency": 64,
+      "workload_model": "closed_loop_fixed_concurrency_batching",
+      "run_indices": [
+        1
+      ],
+      "n_total": 64,
+      "n_success": 64,
+      "n_errors": 0,
+      "ttft_p50_ms": {
+        "estimate": 2576.904,
+        "ci_low": 2308.677,
+        "ci_high": 3125.862,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p95_ms": {
+        "estimate": 4555.267,
+        "ci_low": 4230.127,
+        "ci_high": 4562.646,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "ttft_p99_ms": {
+        "estimate": 4569.056,
+        "ci_low": 4554.875,
+        "ci_high": 4579.97,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p50_ms": {
+        "estimate": 85.09,
+        "ci_low": 80.067,
+        "ci_high": 90.671,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p95_ms": {
+        "estimate": 106.383,
+        "ci_low": 101.313,
+        "ci_high": 107.51,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "tpot_p99_ms": {
+        "estimate": 107.519,
+        "ci_low": 104.184,
+        "ci_high": 107.533,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p50_ms": {
+        "estimate": 10245.082,
+        "ci_low": 10156.469,
+        "ci_high": 10480.014,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p95_ms": {
+        "estimate": 10753.524,
+        "ci_low": 10682.506,
+        "ci_high": 10759.322,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "e2e_p99_ms": {
+        "estimate": 10766.24,
+        "ci_low": 10734.895,
+        "ci_high": 10778.018,
+        "n_samples": 64,
+        "n_bootstrap": 2000
+      },
+      "p99_suppressed_reason": null,
+      "tier_wall_time_sec": 10.8101,
+      "goodput_tok_per_sec": 522.94,
+      "throughput_method": "direct_wall_time_goodput",
+      "output_throughput_tok_s": 522.94,
+      "request_throughput_req_s": 5.92,
+      "peak_gpu_mem_gib": 72.495,
+      "nvml_peak_used_gib": 72.495,
+      "nvml_mean_used_gib": 72.438,
+      "json_parse_rate": 1.0,
+      "schema_compliance_rate": 1.0,
+      "exact_tool_match_rate": 1.0,
+      "exact_arg_match_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "exact_arg_delta_vs_bf16": 0.0
+    }
+  ]
+}

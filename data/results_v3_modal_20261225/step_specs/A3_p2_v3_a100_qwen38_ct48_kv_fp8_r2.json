@@ -1,0 +1,29 @@
+{
+  "experiment_id": "v3_a100_qwen38_ct48_kv_fp8",
+  "job_id": "v3_modal_a100_p2_r2",
+  "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+  "model_family": "qwen3_8",
+  "hardware_target": "A100-80GB",
+  "quant_format": "awq_compressed_tensors",
+  "kv_cache_dtype": "fp8",
+  "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+  "run_index": 2,
+  "tier_order": "descending",
+  "cold_buckets": [
+    "8k"
+  ],
+  "warm_buckets": [
+    "8k"
+  ],
+  "cold_concurrencies": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "warm_concurrencies": [
+    1,
+    16,
+    64
+  ]
+}

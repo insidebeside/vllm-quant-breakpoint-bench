@@ -1,0 +1,552 @@
+{
+  "evidence_level": "LEVEL_4_KERNEL_DIAGNOSTIC",
+  "profile_id": "s2_b200_warm_8k_c64_ct48_kv_auto",
+  "label": "B200-180GB Warm 8k c=64 CT-INT4/8 kv=auto (n=64)",
+  "gpu": "B200",
+  "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+  "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+  "quant_format": "awq_compressed_tensors",
+  "kv_cache_dtype": "auto",
+  "mode": "warm_shared_prefix_rag",
+  "context_bucket": "8k",
+  "concurrency": 64,
+  "n_requests": 64,
+  "started_at_utc": "2026-12-25T14:28:45Z",
+  "finished_at_utc": "2026-12-25T14:31:11Z",
+  "is_dry_run": false,
+  "server_error": null,
+  "snapshot_provenance": {
+    "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+    "expected_revision": "6918041e51da39125154efd3d987607c5d2bd287",
+    "resolved_snapshot_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+    "refs_main_sha": null,
+    "snapshot_dir": "/hf_cache/hub/models--nicosuter--Qwen3.8-27B-AWQ/snapshots/6918041e51da39125154efd3d987607c5d2bd287",
+    "snapshot_has_config": true,
+    "snapshot_has_weights": true,
+    "cache_verified": true,
+    "verification_method": "hf_cache_snapshot_inspection"
+  },
+  "workload_summary": {
+    "n_requests": 64,
+    "n_ok": 64,
+    "wall_sec": 3.558
+  },
+  "dispatch_evidence": {
+    "worker_pids_seen": [
+      636,
+      669
+    ],
+    "marlin_fallback_detected": false,
+    "strict_rejected_in_log": false,
+    "native_fp8_dispatch_hint": true,
+    "dispatch_log_excerpts": [
+      "(APIServer pid=636) INFO 12-25 14:28:56 [config/model.py:1097] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.",
+      "(EngineCore pid=669) INFO 12-25 14:29:10 [v1/engine/core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='nicosuter/Qwen3.8-27B-AWQ', speculative_config=None, tokenizer='nicosuter/Qwen3.8-27B-AWQ', skip_tokenizer_init=False, tokenizer_mode=au",
+      "(EngineCore pid=669) WARNING 12-25 14:29:10 [utils/flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:13 [platforms/cuda.py:609] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:13 [model_executor/.../attention/mm_encoder_attention.py:412] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:13 [model_executor/.../linear/__init__.py:1063] Using MarlinLinearKernel for mixed-precision linear",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:13 [model_executor/.../schemes/compressed_tensors_wNa16.py:161] Using MarlinLinearKernel for CompressedTensorsWNA16",
+      "(EngineCore pid=669) INFO 12-25 14:29:13 [model_executor/.../gdn/qwen_gdn_linear_attn.py:405] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:14 [platforms/cuda.py:509] Some attention backends are not valid for cuda with AttentionSelectorConfig(head_size=256, dtype=torch.bfloat16, kv_cache_dtype=auto, block_size=None, use_mla=False, has_sink=False, use_sparse=F",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:14 [platforms/cuda.py:550] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+      "(EngineCore pid=669) DEBUG 12-25 14:29:14 [utils/flashinfer.py:872] NVIDIA artifactory is accessible",
+      "(EngineCore pid=669) INFO 12-25 14:29:29 [model_executor/model_loader/utils.py:415]   attention |    16 | FLASHINFER               | language_model.model.layers.[3-63 (16)].self_attn.attn",
+      "(EngineCore pid=669) INFO 12-25 14:29:29 [model_executor/model_loader/utils.py:415]   linear    |   256 | MarlinLinearKernel       | language_model.model.layers.[0-62 (48)].linear_attn.{in_proj_qkvz,out_proj}, language_model.model.layers.[0-63].mlp.{gate_up_pr",
+      "(EngineCore pid=669) INFO 12-25 14:29:29 [v1/sample/ops/topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.",
+      "(EngineCore pid=669) INFO 12-25 14:29:29 [v1/attention/backends/utils.py:428] Using LBHNC KV cache layout.",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:09 [v1/worker/gpu_worker.py:865] Memory profiling takes 40.11 seconds. Total non KV cache memory: 21.14GiB; torch peak memory increase: 2.32GiB; total consumed (from mem_get_info): 18.92GiB; weights memory: 18.67GiB.",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [v1/worker/gpu_worker.py:866] Available KV cache memory: 139.38 GiB",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [v1/core/kv_cache_utils.py:908] kv cache group sizes (832, 832, 832, 832)",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [v1/attention/backends/flashinfer.py:1287] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=trtllm-gen, kv_cache_dtype=torch.bfloat16, arch=sm100",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:09 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 2744 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [model_executor/warmup/kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [model_executor/warmup/kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.",
+      "2026-12-25 14:30:09,502 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...",
+      "2026-12-25 14:30:09,561 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/.cache/flashinfer/autotune/v2/762061b458e5bbf5', hits=0, misses=0)",
+      "(EngineCore pid=669) INFO 12-25 14:30:09 [model_executor/warmup/kernel_warmup.py:554] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384",
+      "(EngineCore pid=669) WARNING 12-25 14:30:09 [utils/flashinfer.py:1014] Using TRTLLM prefill attention (auto-detected).",
+      "2026-12-25 14:30:13,938 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends",
+      "(EngineCore pid=669) INFO 12-25 14:30:14 [model_executor/warmup/kernel_warmup.py:123] Warming up FlashInfer attention.",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:14 [v1/worker/extensible_kv_cache.py:218] Committed 9 of 2744 KV cache blocks (0.47 GiB physical).",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:21 [v1/worker/extensible_kv_cache.py:218] Committed 257 of 2744 KV cache blocks (13.06 GiB physical).",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:21 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 2744 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:21 [v1/worker/extensible_kv_cache.py:218] Committed 85 of 2744 KV cache blocks (4.34 GiB physical).",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:24 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 2744 KV cache blocks (0.06 GiB physical).",
+      "(EngineCore pid=669) INFO 12-25 14:30:48 [v1/worker/gpu_worker.py:1237] Free memory on device (177.55/178.36 GiB) on startup. Desired GPU memory utilization is (0.9, 160.52 GiB). Actual usage is 18.92 GiB for consumed memory (weights + non-torch), 2.23 GiB for",
+      "(EngineCore pid=669) WARNING 12-25 14:30:49 [v1/worker/extensible_kv_cache.py:679] gpu_memory_utilization=0.9 caps this instance at 160.52 GiB, keeping 15.36 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measur",
+      "(EngineCore pid=669) INFO 12-25 14:30:49 [v1/worker/extensible_kv_cache.py:710] Memory after warmup: 153.82 GiB free, 0.06 GiB committed to the KV cache, 2.6 GiB kept for transient activations (2.23 GiB allocated at peak, 2.6 GiB of torch reservation growth); ",
+      "(EngineCore pid=669) INFO 12-25 14:30:49 [v1/core/kv_cache_utils.py:1218] GPU KV cache size: 1,592,018 tokens, Maximum concurrency for 20,480 tokens per request: 77.74x",
+      "(EngineCore pid=669) DEBUG 12-25 14:30:49 [v1/worker/extensible_kv_cache.py:218] Committed 2643 of 2744 KV cache blocks (134.22 GiB physical).",
+      "(EngineCore pid=669) INFO 12-25 14:30:49 [v1/worker/extensible_kv_cache.py:546] Extended KV cache to 2643 blocks (134.22 GiB).",
+      "(EngineCore pid=669) INFO 12-25 14:30:49 [v1/engine/core.py:452] init engine (profile, create kv cache, warmup model) took 80.76 s",
+      "(APIServer pid=636) INFO 12-25 14:31:01 [v1/metrics/loggers.py:347] Engine 000: Avg prompt throughput: 1946.7 tokens/s, Avg generation throughput: 350.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 65 reqs, GPU KV cache usage: 0.0%, Prefix cache hit r",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        1.972s        56.48%        1.972s     232.111us          8496",
+      "_C::marlin_gemm         0.34%      11.153ms        15.94%     526.718ms       2.057ms        1.171s        33.54%        1.171s       4.575ms           256",
+      "void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us     537.230ms        15.39%     537.230ms     141.675us          3792",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     313.797ms         8.99%     313.797ms      39.541us          7936",
+      "kernel_cutlass_kernel_flashinfernormkernelsfused_add...         0.00%       0.000us         0.00%       0.000us       0.000us      43.964ms         1.26%      43.964ms       5.126us          8576",
+      "kernel_cutlass_kernel_flashinfergdn_kernelsblackwell...         0.00%       0.000us         0.00%       0.000us       0.000us      25.370ms         0.73%      25.370ms     132.134us           192",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us       4.111ms         0.12%       4.111ms      51.390us            80",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us       3.699ms         0.11%       3.699ms      28.897us           128",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us       3.364ms         0.10%       3.364ms      42.054us            80",
+      "void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us       3.140ms         0.09%       3.140ms      24.534us           128",
+      "void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us       1.860ms         0.05%       1.860ms      38.749us            48",
+      "void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us       1.651ms         0.05%       1.651ms      34.386us            48",
+      "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRM...         0.00%       0.000us         0.00%       0.000us       0.000us     274.147us         0.01%     274.147us       4.092us            67"
+    ]
+  },
+  "primary_result": {
+    "backend": "torch_profiler",
+    "trace_file": "/results/v3_modal_20261225/profiles/s2_b200_warm_8k_c64_ct48_kv_auto/torch_traces/rank0.1798209059120965051.pt.trace.json.gz",
+    "total_cuda_kernel_ms": 3491.6038,
+    "n_unique_kernels": 85,
+    "category_breakdown_pct": {
+      "bf16_gemm_tensorcore": 1.52,
+      "marlin_dequant_gemm": 81.36,
+      "fp8_kv_cache_dequant_attn": 0.11,
+      "attention_kv_auto": 6.08,
+      "mamba_linear_attn": 7.54,
+      "elementwise_norm_rope": 2.41,
+      "other_cuda": 0.98
+    },
+    "category_breakdown_ms": {
+      "bf16_gemm_tensorcore": 53.0607,
+      "marlin_dequant_gemm": 2840.8642,
+      "fp8_kv_cache_dequant_attn": 3.9187,
+      "attention_kv_auto": 212.1807,
+      "mamba_linear_attn": 263.2619,
+      "elementwise_norm_rope": 84.2161,
+      "other_cuda": 34.1014
+    },
+    "top_kernels": [
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 56.479,
+        "total_time_ms": 1972.0116,
+        "instances": 8496,
+        "avg_us": 232.111
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899923621888l, 1125899906909960l, 1125899906909960l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 15.386,
+        "total_time_ms": 537.2298,
+        "instances": 3792,
+        "avg_us": 141.675
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 128, 4, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 8.987,
+        "total_time_ms": 313.7974,
+        "instances": 7936,
+        "avg_us": 39.541
+      },
+      {
+        "kernel_name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 5.769,
+        "total_time_ms": 201.4225,
+        "instances": 3024,
+        "avg_us": 66.608
+      },
+      {
+        "kernel_name": "fmhaSm100fKernel_QkvBfloat16OBfloat16H256PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+        "category": "attention_kv_auto",
+        "time_pct": 3.83,
+        "total_time_ms": 133.7119,
+        "instances": 1024,
+        "avg_us": 130.578
+      },
+      {
+        "kernel_name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gme_0",
+        "category": "attention_kv_auto",
+        "time_pct": 1.259,
+        "total_time_ms": 43.9636,
+        "instances": 8576,
+        "avg_us": 5.126
+      },
+      {
+        "kernel_name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, false, true>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.969,
+        "total_time_ms": 33.8208,
+        "instances": 256,
+        "avg_us": 132.112
+      },
+      {
+        "kernel_name": "fmhaSm100aKernel_QkvBfloat16OBfloat16H256PagedKvCausalP64VarSeqQ128Kv128PersistentContext",
+        "category": "attention_kv_auto",
+        "time_pct": 0.956,
+        "total_time_ms": 33.3905,
+        "instances": 64,
+        "avg_us": 521.726
+      },
+      {
+        "kernel_name": "nvjet_sm100_tst_448x64_64x3_2x1_2cta_v_bz_TNT",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.754,
+        "total_time_ms": 26.3108,
+        "instances": 63,
+        "avg_us": 417.632
+      },
+      {
+        "kernel_name": "kernel_cutlass_kernel_flashinfergdn_kernelsblackwellgated_delta_net_chunkedGatedDeltaNetChunkedKernel_object_at__TiledMMA_ThrLayoutVMNK11110000_PermutationMNK____MMAAtom_ThrID10_ShapeMNK6_0",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.727,
+        "total_time_ms": 25.3697,
+        "instances": 192,
+        "avg_us": 132.134
+      },
+      {
+        "kernel_name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.596,
+        "total_time_ms": 20.8192,
+        "instances": 4032,
+        "avg_us": 5.163
+      },
+      {
+        "kernel_name": "_causal_conv1d_update_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.439,
+        "total_time_ms": 15.3241,
+        "instances": 3024,
+        "avg_us": 5.067
+      },
+      {
+        "kernel_name": "_fused_gdn_gated_rms_norm_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.421,
+        "total_time_ms": 14.6935,
+        "instances": 3216,
+        "avg_us": 4.569
+      },
+      {
+        "kernel_name": "nvjet_sm100_tst_64x32_64x16_2x2_2cta_h_bz_splitK_TNT",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.362,
+        "total_time_ms": 12.6532,
+        "instances": 2976,
+        "avg_us": 4.252
+      },
+      {
+        "kernel_name": "_causal_conv1d_fwd_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.322,
+        "total_time_ms": 11.2554,
+        "instances": 144,
+        "avg_us": 78.162
+      },
+      {
+        "kernel_name": "_fused_qk_rmsnorm_rope_gate_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.292,
+        "total_time_ms": 10.197,
+        "instances": 1072,
+        "avg_us": 9.512
+      },
+      {
+        "kernel_name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.287,
+        "total_time_ms": 10.0277,
+        "instances": 3120,
+        "avg_us": 3.214
+      },
+      {
+        "kernel_name": "_gumbel_sample_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.198,
+        "total_time_ms": 6.8975,
+        "instances": 67,
+        "avg_us": 102.947
+      },
+      {
+        "kernel_name": "precopy_mamba_align_fused_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.167,
+        "total_time_ms": 5.8229,
+        "instances": 67,
+        "avg_us": 86.909
+      },
+      {
+        "kernel_name": "_fused_post_conv_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.147,
+        "total_time_ms": 5.1258,
+        "instances": 144,
+        "avg_us": 35.596
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 256, 3, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 0.118,
+        "total_time_ms": 4.1112,
+        "instances": 80,
+        "avg_us": 51.39
+      },
+      {
+        "kernel_name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+        "category": "fp8_kv_cache_dequant_attn",
+        "time_pct": 0.112,
+        "total_time_ms": 3.9187,
+        "instances": 1072,
+        "avg_us": 3.655
+      },
+      {
+        "kernel_name": "postprocess_mamba_fused_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.111,
+        "total_time_ms": 3.8846,
+        "instances": 67,
+        "avg_us": 57.98
+      },
+      {
+        "kernel_name": "_fused_sigmoid_gate_mul_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.109,
+        "total_time_ms": 3.8204,
+        "instances": 1072,
+        "avg_us": 3.564
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 128, 3, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 0.106,
+        "total_time_ms": 3.6989,
+        "instances": 128,
+        "avg_us": 28.897
+      }
+    ]
+  },
+  "torch_profiler_result": {
+    "backend": "torch_profiler",
+    "trace_file": "/results/v3_modal_20261225/profiles/s2_b200_warm_8k_c64_ct48_kv_auto/torch_traces/rank0.1798209059120965051.pt.trace.json.gz",
+    "total_cuda_kernel_ms": 3491.6038,
+    "n_unique_kernels": 85,
+    "category_breakdown_pct": {
+      "bf16_gemm_tensorcore": 1.52,
+      "marlin_dequant_gemm": 81.36,
+      "fp8_kv_cache_dequant_attn": 0.11,
+      "attention_kv_auto": 6.08,
+      "mamba_linear_attn": 7.54,
+      "elementwise_norm_rope": 2.41,
+      "other_cuda": 0.98
+    },
+    "category_breakdown_ms": {
+      "bf16_gemm_tensorcore": 53.0607,
+      "marlin_dequant_gemm": 2840.8642,
+      "fp8_kv_cache_dequant_attn": 3.9187,
+      "attention_kv_auto": 212.1807,
+      "mamba_linear_attn": 263.2619,
+      "elementwise_norm_rope": 84.2161,
+      "other_cuda": 34.1014
+    },
+    "top_kernels": [
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 56.479,
+        "total_time_ms": 1972.0116,
+        "instances": 8496,
+        "avg_us": 232.111
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899923621888l, 1125899906909960l, 1125899906909960l, 256, 4, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 15.386,
+        "total_time_ms": 537.2298,
+        "instances": 3792,
+        "avg_us": 141.675
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 128, 4, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 8.987,
+        "total_time_ms": 313.7974,
+        "instances": 7936,
+        "avg_us": 39.541
+      },
+      {
+        "kernel_name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 5.769,
+        "total_time_ms": 201.4225,
+        "instances": 3024,
+        "avg_us": 66.608
+      },
+      {
+        "kernel_name": "fmhaSm100fKernel_QkvBfloat16OBfloat16H256PagedKvCausalP64VarSeqQ8Kv256PersistentGroupedSwapsAbForGen",
+        "category": "attention_kv_auto",
+        "time_pct": 3.83,
+        "total_time_ms": 133.7119,
+        "instances": 1024,
+        "avg_us": 130.578
+      },
+      {
+        "kernel_name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gme_0",
+        "category": "attention_kv_auto",
+        "time_pct": 1.259,
+        "total_time_ms": 43.9636,
+        "instances": 8576,
+        "avg_us": 5.126
+      },
+      {
+        "kernel_name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, false, true>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.969,
+        "total_time_ms": 33.8208,
+        "instances": 256,
+        "avg_us": 132.112
+      },
+      {
+        "kernel_name": "fmhaSm100aKernel_QkvBfloat16OBfloat16H256PagedKvCausalP64VarSeqQ128Kv128PersistentContext",
+        "category": "attention_kv_auto",
+        "time_pct": 0.956,
+        "total_time_ms": 33.3905,
+        "instances": 64,
+        "avg_us": 521.726
+      },
+      {
+        "kernel_name": "nvjet_sm100_tst_448x64_64x3_2x1_2cta_v_bz_TNT",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.754,
+        "total_time_ms": 26.3108,
+        "instances": 63,
+        "avg_us": 417.632
+      },
+      {
+        "kernel_name": "kernel_cutlass_kernel_flashinfergdn_kernelsblackwellgated_delta_net_chunkedGatedDeltaNetChunkedKernel_object_at__TiledMMA_ThrLayoutVMNK11110000_PermutationMNK____MMAAtom_ThrID10_ShapeMNK6_0",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.727,
+        "total_time_ms": 25.3697,
+        "instances": 192,
+        "avg_us": 132.134
+      },
+      {
+        "kernel_name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float)",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.596,
+        "total_time_ms": 20.8192,
+        "instances": 4032,
+        "avg_us": 5.163
+      },
+      {
+        "kernel_name": "_causal_conv1d_update_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.439,
+        "total_time_ms": 15.3241,
+        "instances": 3024,
+        "avg_us": 5.067
+      },
+      {
+        "kernel_name": "_fused_gdn_gated_rms_norm_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.421,
+        "total_time_ms": 14.6935,
+        "instances": 3216,
+        "avg_us": 4.569
+      },
+      {
+        "kernel_name": "nvjet_sm100_tst_64x32_64x16_2x2_2cta_h_bz_splitK_TNT",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.362,
+        "total_time_ms": 12.6532,
+        "instances": 2976,
+        "avg_us": 4.252
+      },
+      {
+        "kernel_name": "_causal_conv1d_fwd_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.322,
+        "total_time_ms": 11.2554,
+        "instances": 144,
+        "avg_us": 78.162
+      },
+      {
+        "kernel_name": "_fused_qk_rmsnorm_rope_gate_kernel",
+        "category": "elementwise_norm_rope",
+        "time_pct": 0.292,
+        "total_time_ms": 10.197,
+        "instances": 1072,
+        "avg_us": 9.512
+      },
+      {
+        "kernel_name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+        "category": "bf16_gemm_tensorcore",
+        "time_pct": 0.287,
+        "total_time_ms": 10.0277,
+        "instances": 3120,
+        "avg_us": 3.214
+      },
+      {
+        "kernel_name": "_gumbel_sample_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.198,
+        "total_time_ms": 6.8975,
+        "instances": 67,
+        "avg_us": 102.947
+      },
+      {
+        "kernel_name": "precopy_mamba_align_fused_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.167,
+        "total_time_ms": 5.8229,
+        "instances": 67,
+        "avg_us": 86.909
+      },
+      {
+        "kernel_name": "_fused_post_conv_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.147,
+        "total_time_ms": 5.1258,
+        "instances": 144,
+        "avg_us": 35.596
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 256, 3, 16, 4, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 0.118,
+        "total_time_ms": 4.1112,
+        "instances": 80,
+        "avg_us": 51.39
+      },
+      {
+        "kernel_name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+        "category": "fp8_kv_cache_dequant_attn",
+        "time_pct": 0.112,
+        "total_time_ms": 3.9187,
+        "instances": 1072,
+        "avg_us": 3.655
+      },
+      {
+        "kernel_name": "postprocess_mamba_fused_kernel",
+        "category": "mamba_linear_attn",
+        "time_pct": 0.111,
+        "total_time_ms": 3.8846,
+        "instances": 67,
+        "avg_us": 57.98
+      },
+      {
+        "kernel_name": "_fused_sigmoid_gate_mul_kernel",
+        "category": "other_cuda",
+        "time_pct": 0.109,
+        "total_time_ms": 3.8204,
+        "instances": 1072,
+        "avg_us": 3.564
+      },
+      {
+        "kernel_name": "void marlin::Marlin<1125899906909960l, 1125899906843648l, 1125899906909960l, 1125899906909960l, 128, 3, 4, 8, false, 4, 8, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+        "category": "marlin_dequant_gemm",
+        "time_pct": 0.106,
+        "total_time_ms": 3.6989,
+        "instances": 128,
+        "avg_us": 28.897
+      }
+    ]
+  },
+  "nsys_result": null
+}

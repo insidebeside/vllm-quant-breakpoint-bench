@@ -1,0 +1,5 @@
+{
+  "job_id": "job_b2_packed_a100_40g",
+  "timestamp_utc": "2026-12-20T06:29:29.691283+00:00",
+  "error": "TimeoutExpired: Command '['.venv/bin/colab', '--auth', 'oauth2', '--config', 'data/results/colab_state/job_b2_packed_a1-1797736750.json', 'exec', '-s', 'job_b2_packed_a1-1797736750', '-f', '/tmp/colab-job-v_791hxy/run_qwen38_fp8_cal_kv_fp8_a100.py', '--timeout', '0']' timed out after 1403 seconds"
+}

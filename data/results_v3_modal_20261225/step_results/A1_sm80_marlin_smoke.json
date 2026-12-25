@@ -1,0 +1,12 @@
+{
+  "task": "run_strict_fp8_smoke",
+  "smoke_id": "a100_sm80_sw_fp8_marlin_smoke",
+  "gpu": "A100-80GB",
+  "classification": "SM80_SW_FP8_W8A16_MARLIN",
+  "server_healthy": true,
+  "both_requests_succeeded": true,
+  "worker_kernel_evidence_verified": true,
+  "kernel_has_marlin": true,
+  "kernel_has_native_fp8": false,
+  "container_wall_sec": 258.005
+}

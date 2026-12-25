@@ -1,0 +1,20 @@
+{
+  "task": "run_benchmark_unit",
+  "gpu": "A100-80GB",
+  "experiment_id": "v3_a100_qwen38_fp8_kv_auto",
+  "run_index": 1,
+  "tier_order": "ascending",
+  "outcome": "COMPLETED",
+  "exact_error": null,
+  "completed_tiers": [
+    "r1:cold_prefill:8k:c1",
+    "r1:cold_prefill:8k:c16",
+    "r1:cold_prefill:8k:c4",
+    "r1:cold_prefill:8k:c64",
+    "r1:warm_shared_prefix_rag:8k:c1",
+    "r1:warm_shared_prefix_rag:8k:c16",
+    "r1:warm_shared_prefix_rag:8k:c64"
+  ],
+  "cell_wall_sec": 843.119,
+  "container_wall_sec": 844.108
+}

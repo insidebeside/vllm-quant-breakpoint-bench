@@ -1,0 +1,19 @@
+{
+  "experiment_id": "qwen38_bf16_kv_auto_g4",
+  "job_id": "skipped_hardware_unavailable",
+  "model_repo": "Qwen/Qwen3.8-27B",
+  "model_family": "qwen3_8",
+  "hardware_target": "G4",
+  "quant_format": "bf16",
+  "quant_implementation": "unknown",
+  "kv_cache_dtype": "auto",
+  "outcome": "SKIPPED_HARDWARE_UNAVAILABLE",
+  "started_at_utc": "2026-12-20T03:19:08.499987+00:00",
+  "finished_at_utc": "2026-12-20T03:19:08.500023+00:00",
+  "wall_time_sec": 0.0,
+  "exact_error": "Hardware unavailable during Phase 1 Colab probes: G4 timed out at 180s and A100 --high-mem timed out at 120s; only A100-SXM4-40GB (39.49 GiB) provisioned.",
+  "completed_tiers": [],
+  "quantization_metadata": null,
+  "environment": null,
+  "is_dry_run": false
+}

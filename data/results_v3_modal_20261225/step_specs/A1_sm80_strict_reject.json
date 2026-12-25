@@ -1,0 +1,9 @@
+{
+  "smoke_id": "a100_sm80_strict_fp8_negative_control",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "kv_cache_dtype": "auto",
+  "strict_quant": true,
+  "expect_sm80_rejection": true,
+  "profile_worker_kernels": false
+}

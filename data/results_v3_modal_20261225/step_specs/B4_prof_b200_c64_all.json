@@ -1,0 +1,41 @@
+{
+  "summary_filename": "kernel_profile_b200.json",
+  "targets": [
+    {
+      "profile_id": "s2_b200_warm_8k_c64_fp8_kv_auto",
+      "label": "B200-180GB Warm 8k c=64 FP8-W8A8 kv=auto (n=64)",
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "quant_format": "fp8",
+      "kv_cache_dtype": "auto",
+      "concurrency": 64,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_b200_warm_8k_c64_fp8_kv_fp8",
+      "label": "B200-180GB Warm 8k c=64 FP8-W8A8 kv=fp8 (n=64)",
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "quant_format": "fp8",
+      "kv_cache_dtype": "fp8",
+      "concurrency": 64,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_b200_warm_8k_c64_ct48_kv_auto",
+      "label": "B200-180GB Warm 8k c=64 CT-INT4/8 kv=auto (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "auto",
+      "concurrency": 64,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_b200_warm_8k_c64_ct48_kv_fp8",
+      "label": "B200-180GB Warm 8k c=64 CT-INT4/8 kv=fp8 (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "fp8",
+      "concurrency": 64,
+      "n_requests": 64
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "evidence_level": "LEVEL_1_HARDWARE_PROBE",
+  "probed_at_utc": "2026-12-25T09:30:12Z",
+  "requested_gpu": "A100-80GB",
+  "hostname": "modal",
+  "python_version": "3.12.15 (main, Oct 21 2026, 17:49:21) [Clang 23.1.3 ]",
+  "gpu_name": "NVIDIA A100 80GB PCIe",
+  "vram_total_mib": 81920.0,
+  "vram_total_gib": 80.0,
+  "compute_capability": "8.0",
+  "driver_version": "620.70.10",
+  "cuda_driver_version": null,
+  "torch_device_props": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "major": 8,
+    "minor": 0,
+    "compute_capability": "8.0",
+    "total_memory_mib": 81179.75,
+    "total_memory_gib": 79.277,
+    "multi_processor_count": 108
+  },
+  "software": {
+    "torch": "2.14.0+cu130",
+    "triton": "3.8.0",
+    "flashinfer": "0.7.6.post1",
+    "vllm": "0.35.0",
+    "transformers": "5.25.1",
+    "compressed_tensors": "0.20.1",
+    "scipy": "1.18.1",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true
+  },
+  "pytorch_fp8_test": {
+    "has_float8_e4m3fn": true,
+    "has_float8_e5m2": true,
+    "has_scaled_mm": true,
+    "float8_e4m3fn": {
+      "ok": false,
+      "error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+    },
+    "float8_e5m2": {
+      "ok": false,
+      "error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+"
+    }
+  },
+  "triton_fp8_diagnostic": {
+    "ok": false,
+    "error": "CompilationError: at 6:14:\ndef _fp8_copy_kernel(x_ptr, y_ptr, n_elements, BLOCK: tl.constexpr):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n_elements\n    val = tl.load(x_ptr + offs, mask=mask)\n    fp8_val = val.to(tl.float8e4nv)\n              ^\ntype fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')"
+  },
+  "vllm_profiler_support": {
+    "has_profiler_config_flag": false,
+    "has_kv_cache_dtype_flag": false,
+    "has_enable_prefix_caching_flag": false,
+    "has_revision_flag": false
+  },
+  "tools": {
+    "nsys": "/usr/local/cuda/bin/nsys",
+    "nvidia_smi": "/usr/bin/nvidia-smi",
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "vllm": "/usr/local/bin/vllm",
+    "nsys_version": "NVIDIA Nsight Systems version 2024.6.2.225-246235244400v0"
+  },
+  "hf_cache_df": {
+    "rc": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n-               382G     0  382G   0% /__modal/volumes/vo-T4pdT2tjww3QrVb54B1uHg\n",
+    "stderr": ""
+  },
+  "results_df": {
+    "rc": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n-               382G     0  382G   0% /__modal/volumes/vo-TiOBvwy3veWXJVOas9R5ub\n",
+    "stderr": ""
+  },
+  "nvidia_smi_csv": {
+    "rc": 0,
+    "stdout": "NVIDIA A100 80GB PCIe, 81920, 8.0, 620.70.10, 4, 16, 300.00\n",
+    "stderr": ""
+  },
+  "pcie_gen": "4",
+  "pcie_width": "16",
+  "power_limit_w": "300.00",
+  "container_wall_sec": 26.712
+}

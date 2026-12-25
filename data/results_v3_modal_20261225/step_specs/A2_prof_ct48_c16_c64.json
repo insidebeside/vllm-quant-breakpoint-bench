@@ -1,0 +1,41 @@
+{
+  "summary_filename": "kernel_profile_a100_80g.json",
+  "targets": [
+    {
+      "profile_id": "s2_warm_8k_c16_ct48_kv_auto",
+      "label": "A100 Warm 8k c=16 CT-INT4/8 kv=auto (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "auto",
+      "concurrency": 16,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_warm_8k_c16_ct48_kv_fp8",
+      "label": "A100 Warm 8k c=16 CT-INT4/8 kv=fp8 (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "fp8",
+      "concurrency": 16,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_warm_8k_c64_ct48_kv_auto",
+      "label": "A100 Warm 8k c=64 CT-INT4/8 kv=auto (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "auto",
+      "concurrency": 64,
+      "n_requests": 64
+    },
+    {
+      "profile_id": "s2_warm_8k_c64_ct48_kv_fp8",
+      "label": "A100 Warm 8k c=64 CT-INT4/8 kv=fp8 (n=64)",
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "quant_format": "awq_compressed_tensors",
+      "kv_cache_dtype": "fp8",
+      "concurrency": 64,
+      "n_requests": 64
+    }
+  ]
+}

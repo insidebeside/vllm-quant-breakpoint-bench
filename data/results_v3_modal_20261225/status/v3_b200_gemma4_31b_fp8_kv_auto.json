@@ -1,0 +1,426 @@
+{
+  "experiment_id": "v3_b200_gemma4_31b_fp8_kv_auto",
+  "job_id": "v3_modal_b200_gemma4",
+  "run_index": 1,
+  "tier_order": "ascending",
+  "model_repo": "LargitData/gemma-4-31b-it-fp8",
+  "model_family": "gemma_4",
+  "hardware_target": "B200-180GB",
+  "quant_format": "fp8",
+  "quant_implementation": "compressed_tensors_fp8_dynamic",
+  "kv_cache_dtype": "auto",
+  "outcome": "COMPLETED",
+  "started_at_utc": "2026-12-25T14:02:04.652754+00:00",
+  "finished_at_utc": "2026-12-25T14:10:33.955813+00:00",
+  "wall_time_sec": 509.303,
+  "exact_error": null,
+  "completed_tiers": [
+    "r1:cold_prefill:16k:c1",
+    "r1:cold_prefill:16k:c16",
+    "r1:cold_prefill:16k:c64",
+    "r1:cold_prefill:8k:c1",
+    "r1:cold_prefill:8k:c16",
+    "r1:cold_prefill:8k:c64",
+    "r1:warm_shared_prefix_rag:16k:c1",
+    "r1:warm_shared_prefix_rag:16k:c16",
+    "r1:warm_shared_prefix_rag:16k:c64",
+    "r1:warm_shared_prefix_rag:8k:c1",
+    "r1:warm_shared_prefix_rag:8k:c16",
+    "r1:warm_shared_prefix_rag:8k:c64"
+  ],
+  "vllm_startup_telemetry": {
+    "cold_prefill": {
+      "loaded_weights_gib": 30.63,
+      "kv_cache_pool_gib": 126.71,
+      "gpu_kv_blocks": null,
+      "mamba_cache_blocks": null,
+      "loaded_revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "revision_verified": true,
+      "cli_revision_present": true,
+      "snapshot_provenance": {
+        "model_repo": "LargitData/gemma-4-31b-it-fp8",
+        "expected_revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "resolved_snapshot_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "refs_main_sha": null,
+        "snapshot_dir": "/hf_cache/hub/models--LargitData--gemma-4-31b-it-fp8/snapshots/b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "snapshot_has_config": true,
+        "snapshot_has_weights": true,
+        "cache_verified": true,
+        "verification_method": "hf_cache_snapshot_inspection"
+      },
+      "steady_state_warmup": {
+        "requests": 2,
+        "ok": 2,
+        "wall_sec": 0.063,
+        "mode": "cold_prefill",
+        "dry_run": false
+      },
+      "tier_execution_order": {
+        "8k": [
+          1,
+          16,
+          64
+        ],
+        "16k": [
+          1,
+          16,
+          64
+        ]
+      }
+    },
+    "warm_shared_prefix_rag": {
+      "loaded_weights_gib": 30.63,
+      "kv_cache_pool_gib": 126.99,
+      "gpu_kv_blocks": null,
+      "mamba_cache_blocks": null,
+      "loaded_revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "revision_verified": true,
+      "cli_revision_present": true,
+      "snapshot_provenance": {
+        "model_repo": "LargitData/gemma-4-31b-it-fp8",
+        "expected_revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "resolved_snapshot_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "refs_main_sha": null,
+        "snapshot_dir": "/hf_cache/hub/models--LargitData--gemma-4-31b-it-fp8/snapshots/b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+        "snapshot_has_config": true,
+        "snapshot_has_weights": true,
+        "cache_verified": true,
+        "verification_method": "hf_cache_snapshot_inspection"
+      },
+      "steady_state_warmup": {
+        "requests": 2,
+        "ok": 2,
+        "wall_sec": 0.062,
+        "mode": "warm_shared_prefix_rag",
+        "dry_run": false
+      },
+      "tier_execution_order": {
+        "8k": [
+          1,
+          16,
+          64
+        ],
+        "16k": [
+          1,
+          16,
+          64
+        ]
+      }
+    }
+  },
+  "quantization_metadata": {
+    "model_repo": "LargitData/gemma-4-31b-it-fp8",
+    "model_family": "gemma_4",
+    "hf_commit_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+    "quant_format": "fp8",
+    "kv_cache_dtype": "auto",
+    "quant_implementation": "compressed_tensors_fp8_dynamic",
+    "config_json": {
+      "architectures": [
+        "Gemma4ForConditionalGeneration"
+      ],
+      "audio_config": null,
+      "audio_token_id": 258881,
+      "boa_token_id": 256000,
+      "boi_token_id": 255999,
+      "dtype": "bfloat16",
+      "eoa_token_id": 258883,
+      "eoa_token_index": 258883,
+      "eoi_token_id": 258882,
+      "eos_token_id": [
+        1,
+        106
+      ],
+      "image_token_id": 258880,
+      "initializer_range": 0.02,
+      "model_type": "gemma4",
+      "quantization_config": {
+        "config_groups": {
+          "FP8_DYNAMIC": {
+            "format": "float-quantized",
+            "input_activations": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": null,
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "token",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            }
+          }
+        },
+        "format": "float-quantized",
+        "global_compression_ratio": null,
+        "ignore": [
+          "re:.*lm_head$",
+          "re:.*gate$",
+          "re:.*router\\.proj$",
+          "re:.*embed_tokens$",
+          "re:.*norm.*",
+          "re:.*vision.*",
+          "re:.*visual.*",
+          "re:.*audio.*"
+        ],
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.14.0.1"
+      },
+      "text_config": {
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "attention_k_eq_v": true,
+        "bos_token_id": 2,
+        "dtype": "bfloat16",
+        "enable_moe_block": false,
+        "eos_token_id": 1,
+        "expert_intermediate_size": null,
+        "final_logit_softcapping": 30.0,
+        "global_head_dim": 512,
+        "head_dim": 256,
+        "hidden_activation": "gelu_pytorch_tanh",
+        "hidden_size": 5376,
+        "hidden_size_per_layer_input": 0,
+        "initializer_range": 0.02,
+        "intermediate_size": 21504,
+        "layer_types": [
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "full_attention"
+        ],
+        "max_position_embeddings": 262144,
+        "model_type": "gemma4_text",
+        "num_attention_heads": 32,
+        "num_experts": null,
+        "num_global_key_value_heads": 4,
+        "num_hidden_layers": 60,
+        "num_key_value_heads": 16,
+        "num_kv_shared_layers": 0,
+        "pad_token_id": 0,
+        "rms_norm_eps": 1e-06,
+        "rope_parameters": {
+          "full_attention": {
+            "partial_rotary_factor": 0.25,
+            "rope_theta": 1000000.0,
+            "rope_type": "proportional"
+          },
+          "sliding_attention": {
+            "rope_theta": 10000.0,
+            "rope_type": "default"
+          }
+        },
+        "sliding_window": 1024,
+        "tie_word_embeddings": true,
+        "top_k_experts": null,
+        "use_bidirectional_attention": "vision",
+        "use_cache": true,
+        "use_double_wide_mlp": false,
+        "vocab_size": 262144,
+        "vocab_size_per_layer_input": 262144
+      },
+      "tie_word_embeddings": true,
+      "transformers_version": "5.5.0.dev0",
+      "video_token_id": 258884,
+      "vision_config": {
+        "_name_or_path": "",
+        "architectures": null,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "chunk_size_feed_forward": 0,
+        "default_output_length": 280,
+        "dtype": "bfloat16",
+        "global_head_dim": 72,
+        "head_dim": 72,
+        "hidden_activation": "gelu_pytorch_tanh",
+        "hidden_size": 1152,
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "initializer_range": 0.02,
+        "intermediate_size": 4304,
+        "is_encoder_decoder": false,
+        "label2id": {
+          "LABEL_0": 0,
+          "LABEL_1": 1
+        },
+        "max_position_embeddings": 131072,
+        "model_type": "gemma4_vision",
+        "num_attention_heads": 16,
+        "num_hidden_layers": 27,
+        "num_key_value_heads": 16,
+        "output_attentions": false,
+        "output_hidden_states": false,
+        "patch_size": 16,
+        "pooling_kernel_size": 3,
+        "position_embedding_size": 10240,
+        "problem_type": null,
+        "return_dict": true,
+        "rms_norm_eps": 1e-06,
+        "rope_parameters": {
+          "rope_theta": 100.0,
+          "rope_type": "default"
+        },
+        "standardize": true,
+        "use_clipped_linears": false
+      },
+      "vision_soft_tokens_per_image": 280
+    },
+    "quantize_config_json": null,
+    "calibration_metadata": {
+      "config_groups": {
+        "FP8_DYNAMIC": {
+          "format": "float-quantized",
+          "input_activations": {
+            "actorder": null,
+            "block_structure": null,
+            "dynamic": true,
+            "group_size": null,
+            "num_bits": 8,
+            "observer": null,
+            "observer_kwargs": {},
+            "scale_dtype": null,
+            "strategy": "token",
+            "symmetric": true,
+            "type": "float",
+            "zp_dtype": null
+          },
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "actorder": null,
+            "block_structure": null,
+            "dynamic": false,
+            "group_size": null,
+            "num_bits": 8,
+            "observer": "memoryless_minmax",
+            "observer_kwargs": {},
+            "scale_dtype": null,
+            "strategy": "channel",
+            "symmetric": true,
+            "type": "float",
+            "zp_dtype": null
+          }
+        }
+      },
+      "format": "float-quantized",
+      "global_compression_ratio": null,
+      "ignore": [
+        "re:.*lm_head$",
+        "re:.*gate$",
+        "re:.*router\\.proj$",
+        "re:.*embed_tokens$",
+        "re:.*norm.*",
+        "re:.*vision.*",
+        "re:.*visual.*",
+        "re:.*audio.*"
+      ],
+      "kv_cache_scheme": null,
+      "quant_method": "compressed-tensors",
+      "quantization_status": "compressed",
+      "sparsity_config": {},
+      "transform_config": {},
+      "version": "0.14.0.1"
+    }
+  },
+  "environment": {
+    "captured_at_utc": "2026-12-25T14:02:06.138650+00:00",
+    "hostname": "modal",
+    "os_platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "python_version": "3.12.15",
+    "gpu_model": "NVIDIA B200",
+    "gpu_architecture": "Blackwell",
+    "compute_capability": "10.0",
+    "vram_total_mib": 183359.0,
+    "cuda_version": "13.0",
+    "driver_version": "620.70.10",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0",
+    "is_dry_run": false
+  },
+  "is_dry_run": false
+}

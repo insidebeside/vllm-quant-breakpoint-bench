@@ -1,0 +1,65 @@
+{
+  "evidence_level": "LEVEL_1_HARDWARE_PROBE",
+  "probed_at_utc": "2026-12-25T15:09:06Z",
+  "requested_gpu": "RTX-PRO-6000",
+  "hostname": "modal",
+  "python_version": "3.12.15 (main, Oct 21 2026, 17:49:21) [Clang 23.1.3 ]",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_total_mib": 97887.0,
+  "vram_total_gib": 95.593,
+  "compute_capability": "12.0",
+  "driver_version": "620.70.10",
+  "torch_device_props": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "major": 12,
+    "minor": 0,
+    "compute_capability": "12.0",
+    "total_memory_mib": 97311.88,
+    "total_memory_gib": 95.031,
+    "multi_processor_count": 188
+  },
+  "software": {
+    "torch": "2.14.0+cu130",
+    "triton": "3.8.0",
+    "flashinfer": "0.7.6.post1",
+    "vllm": "0.35.0",
+    "transformers": "5.25.1",
+    "compressed_tensors": "0.20.1",
+    "scipy": "1.18.1",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true
+  },
+  "pytorch_fp8_test": {
+    "has_float8_e4m3fn": true,
+    "has_float8_e5m2": true,
+    "has_scaled_mm": true,
+    "float8_e4m3fn": {
+      "ok": false,
+      "error": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (32x64 and 32x64)"
+    },
+    "float8_e5m2": {
+      "ok": false,
+      "error": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (32x64 and 32x64)"
+    }
+  },
+  "triton_fp8_diagnostic": {
+    "ok": true,
+    "error": null,
+    "max_abs_err": 0.0625
+  },
+  "tools": {
+    "nsys": "/usr/local/cuda/bin/nsys",
+    "nvidia_smi": "/usr/bin/nvidia-smi",
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "vllm": "/usr/local/bin/vllm"
+  },
+  "nvidia_smi_csv": {
+    "rc": 0,
+    "stdout": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887, 12.0, 620.70.10, 1, 16, 600.00\n",
+    "stderr": ""
+  },
+  "hardware_gate": {
+    "passed": true,
+    "reason": "ok"
+  }
+}

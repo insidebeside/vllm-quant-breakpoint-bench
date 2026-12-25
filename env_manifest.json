@@ -1,0 +1,798 @@
+{
+  "generated_at_utc": "2026-12-20T06:31:23.988292+00:00",
+  "repository": "https://github.com/insidebeside/vllm-quant-breakpoint-bench",
+  "branch": "bench/overnight-run",
+  "orchestrator_host": {
+    "hostname": "redacted-host",
+    "os": "Linux-aarch64-glibc2.39",
+    "machine": "aarch64",
+    "cpu_count": 4,
+    "memory": {
+      "MemTotal": "24547968 kB",
+      "MemAvailable": "20863172 kB",
+      "SwapTotal": "4194300 kB",
+      "SwapFree": "4193232 kB"
+    },
+    "disk_home": {
+      "total_gib": 192.69,
+      "used_gib": 42.03,
+      "free_gib": 150.64
+    },
+    "python_system": "3.12.3",
+    "python_venv": "Python 3.12.3"
+  },
+  "orchestrator_tools": {
+    "git": {
+      "available": true,
+      "path": "/usr/bin/git"
+    },
+    "python3": {
+      "available": true,
+      "path": "/usr/bin/python3"
+    },
+    "uv": {
+      "available": true,
+      "path": "uv"
+    },
+    "rclone": {
+      "available": true,
+      "path": "/usr/bin/rclone"
+    },
+    "ruff": {
+      "available": true,
+      "path": "/usr/local/bin/ruff"
+    },
+    "agy": {
+      "available": true,
+      "path": "agy"
+    },
+    "colab_venv": {
+      "available": true,
+      "path": ".venv/bin/colab",
+      "version": "Version: 0.8.1"
+    }
+  },
+  "probed_colab_hardware": {
+    "A100_default": {
+      "requested_accelerator": "A100",
+      "high_mem_requested": false,
+      "session_name": "probe-a100-1797726380",
+      "status": "OK",
+      "wall_time_sec": 81.68,
+      "runtime_destroyed": true,
+      "returncode": 0,
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "vram_bytes": 42405855232,
+      "vram_gib": 39.49,
+      "compute_capability": "8.0",
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "available_disk_gib": 235.58,
+      "total_disk_gib": 235.68,
+      "available_ram_gib": 81.76,
+      "total_ram_gib": 83.47,
+      "cpu_count": 12,
+      "python_version": "3.13.18",
+      "pytorch_version": "2.14.1+cu130",
+      "supported_fp8_formats": {
+        "has_float8_e4m3fn": true,
+        "has_float8_e5m2": true,
+        "has_scaled_mm": true,
+        "scaled_mm_e4m3fn_cuda_works": false,
+        "scaled_mm_e4m3fn_error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+",
+        "scaled_mm_e5m2_cuda_works": false,
+        "scaled_mm_e5m2_error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+",
+        "hardware_fp8_tensor_cores_expected": false
+      },
+      "vllm_compatibility": {
+        "preinstalled": false,
+        "installed_version": null,
+        "uv_available": true,
+        "pip_available": true,
+        "python_ge_310": true
+      },
+      "errors": []
+    },
+    "A100_high_mem": {
+      "requested_accelerator": "A100",
+      "high_mem_requested": true,
+      "session_name": "probe-a100-1797727202",
+      "status": "TIMED_OUT",
+      "wall_time_sec": 120.02,
+      "runtime_destroyed": true,
+      "stderr_tail": "Probe exceeded 120s hard timeout.\n//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n2026-12-20 02:41:15,228 - colab_cli.client - WARNING - Assignment request failed; retrying in 20s\n2026-12-20 02:41:35,228 - colab_cli.client - DEBUG - Request: GET https://colab.research.google.com/tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm\n2026-12-20 02:41:35,229 - colab_cli.client - DEBUG - Params: {'authuser': '0'}\n2026-12-20 02:41:35,420 - urllib3.connectionpool - DEBUG - https://colab.research.google.com:443 \"GET /tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm&authuser=0 HTTP/1.1\" 200 None\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Request Headers: {'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'X-Colab-Client-Agent': 'colab-cli', 'x-goog-api-client': 'cred-type/u', 'authorization': 'Bearer REDACTED'}\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Response: 200 OK\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Response Headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cross-Origin-Resource-Policy': 'same-origin', 'Date': 'Sun, 20 Dec 2026 00:41:35 GMT', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'X-Xss-Protection': '0', 'Transfer-Encoding': 'chunked', 'Alt-Svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000'}\n2026-12-20 02:41:35,422 - colab_cli.client - DEBUG - Response Body: )]}'\n{\"acc\":\"a100\",\"nbh\":\"75365e8d_860d_4721_a866_541491b27084........\",\"p\":false,\"token\":\"REDACTED\",\"variant\":\"GPU\"}\n\n2026-12-20 02:41:35,422 - colab_cli.client - DEBUG - Request: POST https://colab.research.google.com/tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm\n2026-12-20 02:41:35,423 - colab_cli.client - DEBUG - Params: {'authuser': '0'}"
+    },
+    "G4": {
+      "requested_accelerator": "G4",
+      "high_mem_requested": false,
+      "session_name": "probe-g4-1797727021",
+      "status": "TIMED_OUT",
+      "wall_time_sec": 180.01,
+      "runtime_destroyed": true,
+      "stderr_tail": "Probe exceeded 180s hard timeout.\n;width:150px}\n  </style>\n  <a href=//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n2026-12-20 02:39:04,346 - colab_cli.client - WARNING - Assignment request failed; retrying in 40s\n2026-12-20 02:39:44,347 - colab_cli.client - DEBUG - Request: GET https://colab.research.google.com/tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4\n2026-12-20 02:39:44,347 - colab_cli.client - DEBUG - Params: {'authuser': '0'}\n2026-12-20 02:39:44,549 - urllib3.connectionpool - DEBUG - https://colab.research.google.com:443 \"GET /tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4&authuser=0 HTTP/1.1\" 200 None\n2026-12-20 02:39:44,550 - colab_cli.client - DEBUG - Request Headers: {'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'X-Colab-Client-Agent': 'colab-cli', 'x-goog-api-client': 'cred-type/u', 'authorization': 'Bearer REDACTED'}\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response: 200 OK\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response Headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cross-Origin-Resource-Policy': 'same-origin', 'Date': 'Sun, 20 Dec 2026 00:39:44 GMT', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'X-Xss-Protection': '0', 'Transfer-Encoding': 'chunked', 'Alt-Svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000'}\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response Body: )]}'\n{\"acc\":\"g4\",\"nbh\":\"110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........\",\"p\":false,\"token\":\"REDACTED\",\"variant\":\"GPU\"}\n\n2026-12-20 02:39:44,552 - colab_cli.client - DEBUG - Request: POST https://colab.research.google.com/tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4\n2026-12-20 02:39:44,552 - colab_cli.client - DEBUG - Params: {'authuser': '0'}"
+    }
+  },
+  "live_worker_environments": {
+    "gemma4_fp8_kv_auto_a100": {
+      "captured_at_utc": "2026-12-20T05:23:52.680281+00:00",
+      "hostname": "112aa69f97e6",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "gemma4_fp8_kv_fp8_a100": {
+      "captured_at_utc": "2026-12-20T05:28:45.811675+00:00",
+      "hostname": "112aa69f97e6",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "qwen38_awq_ct_kv_auto_a100": {
+      "captured_at_utc": "2026-12-20T04:15:44.587263+00:00",
+      "hostname": "112aa69f97e6",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "qwen38_awq_ct_kv_fp8_a100": {
+      "captured_at_utc": "2026-12-20T04:51:42.461526+00:00",
+      "hostname": "112aa69f97e6",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "qwen38_fp8_cal_kv_auto_a100": {
+      "captured_at_utc": "2026-12-20T05:30:07.318799+00:00",
+      "hostname": "112aa69f97e6",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "qwen38_fp8_kv_auto_a100": {
+      "captured_at_utc": "2026-12-20T01:50:55.929220+00:00",
+      "hostname": "02e9ee8b8589",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    },
+    "qwen38_fp8_kv_fp8_a100": {
+      "captured_at_utc": "2026-12-20T02:18:45.007328+00:00",
+      "hostname": "02e9ee8b8589",
+      "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python_version": "3.12.3",
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "gpu_architecture": "Ampere",
+      "compute_capability": "8.0",
+      "vram_total_mib": 40960.0,
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0",
+      "is_dry_run": false
+    }
+  },
+  "model_registry_shas": {
+    "Qwen/Qwen3.8-27B": {
+      "sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "license": {
+        "card_data_license": "apache-2.0",
+        "license_tags": [
+          "license:apache-2.0"
+        ]
+      },
+      "safetensor_size_gib": 51.747,
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "model_type": "qwen3_5"
+    },
+    "Qwen/Qwen3.8-27B-FP8": {
+      "sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "license": {
+        "card_data_license": "apache-2.0",
+        "license_tags": [
+          "license:apache-2.0"
+        ]
+      },
+      "safetensor_size_gib": 28.747,
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "model_type": "qwen3_5"
+    },
+    "nicosuter/Qwen3.8-27B-AWQ": {
+      "sha": "6918041e51da39125154efd3d987607c5d2bd287",
+      "license": {
+        "card_data_license": "apache-2.0",
+        "license_tags": [
+          "license:apache-2.0"
+        ]
+      },
+      "safetensor_size_gib": 20.066,
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "model_type": "qwen3_5"
+    },
+    "google/gemma-4-31B-it": {
+      "sha": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "license": {
+        "card_data_license": "apache-2.0",
+        "license_tags": [
+          "license:apache-2.0"
+        ]
+      },
+      "safetensor_size_gib": 58.251,
+      "architectures": [
+        "Gemma4ForConditionalGeneration"
+      ],
+      "model_type": "gemma4"
+    },
+    "LargitData/gemma-4-31b-it-fp8": {
+      "sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "license": {
+        "card_data_license": "other",
+        "license_tags": [
+          "license:other"
+        ]
+      },
+      "safetensor_size_gib": 30.983,
+      "architectures": [
+        "Gemma4ForConditionalGeneration"
+      ],
+      "model_type": "gemma4"
+    }
+  },
+  "executed_matrix_summary": {
+    "gemma4_bf16_kv_auto_g4": {
+      "model_repo": "google/gemma-4-31B-it",
+      "hf_commit_sha": null,
+      "hardware_target": "G4",
+      "quant_format": "bf16",
+      "quant_implementation": "unknown",
+      "kv_cache_dtype": "auto",
+      "outcome": "SKIPPED_HARDWARE_UNAVAILABLE",
+      "calibration_metadata_summary": null
+    },
+    "gemma4_fp8_kv_auto_a100": {
+      "model_repo": "LargitData/gemma-4-31b-it-fp8",
+      "hf_commit_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "hardware_target": "A100",
+      "quant_format": "fp8",
+      "quant_implementation": "software_fp8_marlin_w8a16",
+      "kv_cache_dtype": "auto",
+      "outcome": "FAILED",
+      "calibration_metadata_summary": {
+        "config_groups": {
+          "FP8_DYNAMIC": {
+            "format": "float-quantized",
+            "input_activations": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": null,
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "token",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            }
+          }
+        },
+        "format": "float-quantized",
+        "global_compression_ratio": null,
+        "ignore": "<list len=8>",
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.14.0.1"
+      }
+    },
+    "gemma4_fp8_kv_fp8_a100": {
+      "model_repo": "LargitData/gemma-4-31b-it-fp8",
+      "hf_commit_sha": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "hardware_target": "A100",
+      "quant_format": "fp8",
+      "quant_implementation": "software_fp8_marlin_w8a16",
+      "kv_cache_dtype": "fp8",
+      "outcome": "UNSUPPORTED",
+      "calibration_metadata_summary": {
+        "config_groups": {
+          "FP8_DYNAMIC": {
+            "format": "float-quantized",
+            "input_activations": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": null,
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "token",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "float",
+              "zp_dtype": null
+            }
+          }
+        },
+        "format": "float-quantized",
+        "global_compression_ratio": null,
+        "ignore": "<list len=8>",
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.14.0.1"
+      }
+    },
+    "qwen38_awq_ct_kv_auto_a100": {
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+      "hardware_target": "A100",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "auto",
+      "outcome": "COMPLETED",
+      "calibration_metadata_summary": {
+        "config_groups": {
+          "group_0": {
+            "format": "pack-quantized",
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "re:.*mlp\\.(gate|up|down)_proj$",
+              "re:.*self_attn\\.(q|k|v|o)_proj$",
+              "re:.*linear_attn\\.out_proj$"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": 128,
+              "num_bits": 4,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "group",
+              "symmetric": false,
+              "type": "int",
+              "zp_dtype": "torch.int8"
+            }
+          },
+          "group_1": {
+            "format": "pack-quantized",
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "re:.*linear_attn\\.in_proj_qkv$",
+              "re:.*linear_attn\\.in_proj_z$"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": 128,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "group",
+              "symmetric": true,
+              "type": "int",
+              "zp_dtype": null
+            }
+          }
+        },
+        "format": "pack-quantized",
+        "global_compression_ratio": null,
+        "ignore": "<list len=311>",
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.18.1.a20260806"
+      }
+    },
+    "qwen38_awq_ct_kv_fp8_a100": {
+      "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+      "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+      "hardware_target": "A100",
+      "quant_format": "awq_compressed_tensors",
+      "quant_implementation": "compressed_tensors_int4_int8_marlin",
+      "kv_cache_dtype": "fp8",
+      "outcome": "COMPLETED",
+      "calibration_metadata_summary": {
+        "config_groups": {
+          "group_0": {
+            "format": "pack-quantized",
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "re:.*mlp\\.(gate|up|down)_proj$",
+              "re:.*self_attn\\.(q|k|v|o)_proj$",
+              "re:.*linear_attn\\.out_proj$"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": 128,
+              "num_bits": 4,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "group",
+              "symmetric": false,
+              "type": "int",
+              "zp_dtype": "torch.int8"
+            }
+          },
+          "group_1": {
+            "format": "pack-quantized",
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "re:.*linear_attn\\.in_proj_qkv$",
+              "re:.*linear_attn\\.in_proj_z$"
+            ],
+            "weights": {
+              "actorder": null,
+              "block_structure": null,
+              "dynamic": false,
+              "group_size": 128,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "observer_kwargs": {},
+              "scale_dtype": null,
+              "strategy": "group",
+              "symmetric": true,
+              "type": "int",
+              "zp_dtype": null
+            }
+          }
+        },
+        "format": "pack-quantized",
+        "global_compression_ratio": null,
+        "ignore": "<list len=311>",
+        "kv_cache_scheme": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.18.1.a20260806"
+      }
+    },
+    "qwen38_bf16_kv_auto_g4": {
+      "model_repo": "Qwen/Qwen3.8-27B",
+      "hf_commit_sha": null,
+      "hardware_target": "G4",
+      "quant_format": "bf16",
+      "quant_implementation": "unknown",
+      "kv_cache_dtype": "auto",
+      "outcome": "SKIPPED_HARDWARE_UNAVAILABLE",
+      "calibration_metadata_summary": null
+    },
+    "qwen38_fp8_cal_kv_auto_a100": {
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "hardware_target": "A100",
+      "quant_format": "fp8",
+      "quant_implementation": "software_fp8_marlin_w8a16",
+      "kv_cache_dtype": "auto",
+      "outcome": "COMPLETED",
+      "calibration_metadata_summary": {
+        "activation_scheme": "dynamic",
+        "fmt": "e4m3",
+        "quant_method": "fp8",
+        "modules_to_not_convert": "<list len=882>",
+        "weight_block_size": "<list len=2>"
+      }
+    },
+    "qwen38_fp8_kv_auto_a100": {
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "hardware_target": "A100",
+      "quant_format": "fp8",
+      "quant_implementation": "software_fp8_marlin_w8a16",
+      "kv_cache_dtype": "auto",
+      "outcome": "COMPLETED",
+      "calibration_metadata_summary": {
+        "activation_scheme": "dynamic",
+        "fmt": "e4m3",
+        "quant_method": "fp8",
+        "modules_to_not_convert": "<list len=882>",
+        "weight_block_size": "<list len=2>"
+      }
+    },
+    "qwen38_fp8_kv_auto_g4": {
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "hf_commit_sha": null,
+      "hardware_target": "G4",
+      "quant_format": "fp8",
+      "quant_implementation": "unknown",
+      "kv_cache_dtype": "auto",
+      "outcome": "SKIPPED_HARDWARE_UNAVAILABLE",
+      "calibration_metadata_summary": null
+    },
+    "qwen38_fp8_kv_fp8_a100": {
+      "model_repo": "Qwen/Qwen3.8-27B-FP8",
+      "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "hardware_target": "A100",
+      "quant_format": "fp8",
+      "quant_implementation": "software_fp8_marlin_w8a16",
+      "kv_cache_dtype": "fp8",
+      "outcome": "COMPLETED",
+      "calibration_metadata_summary": {
+        "activation_scheme": "dynamic",
+        "fmt": "e4m3",
+        "quant_method": "fp8",
+        "modules_to_not_convert": "<list len=882>",
+        "weight_block_size": "<list len=2>"
+      }
+    }
+  },
+  "v2_a100_80gb_provenance": {
+    "branch": "v2/audit-fixes",
+    "execution_mode": "Colab Browser High-RAM Terminal (A100-SXM4-80GB)",
+    "results_dir": "data/results_v2",
+    "figures_dir": "figures_v2",
+    "analysis_summary": "reports/analysis_summary_v2.json",
+    "worker_requirements_spec": "requirements-worker.txt",
+    "worker_requirements_lock": {
+      "path": "data/results_v2/requirements-worker-lock.txt",
+      "package_count": 201,
+      "sha256": "fd1336acc745dd1e01aa15cd16f71390542d23609bcd0f1f217118f565c590ee",
+      "pinned_vllm": "vllm==0.35.0"
+    },
+    "scratch_disk": {
+      "mount_path": "/local-scratch",
+      "approximate_capacity_gb": 368,
+      "hf_home_routed_to_scratch": true
+    },
+    "resource_accounting": {
+      "cu_balance_before": 162.2,
+      "cu_balance_after": 145.88,
+      "cu_consumed_observed": 16.32,
+      "hard_cu_floor": 145.0,
+      "active_runtimes_after": 0,
+      "measured_requests_ok": 1440,
+      "measured_requests_errors": 0,
+      "priority3_budget_guarded": [
+        "gemma4_v2_fp8_kv_auto_a100_80g",
+        "qwen38_v2_fp8_kv_auto_a100_80g",
+        "qwen38_v2_fp8_kv_fp8_a100_80g"
+      ]
+    },
+    "live_worker_environments": {
+      "qwen38_v2_awq_ct_kv_auto_a100_80g": {
+        "captured_at_utc": "2026-12-20T08:33:03.895812+00:00",
+        "hostname": "33942eccee2f",
+        "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python_version": "3.12.3",
+        "gpu_model": "NVIDIA A100-SXM4-80GB",
+        "gpu_architecture": "Ampere",
+        "compute_capability": "8.0",
+        "vram_total_mib": 81920.0,
+        "cuda_version": "13.0",
+        "driver_version": "580.82.07",
+        "torch_version": "2.14.0+cu130",
+        "vllm_version": "0.35.0",
+        "is_dry_run": false
+      },
+      "qwen38_v2_awq_ct_kv_fp8_a100_80g": {
+        "captured_at_utc": "2026-12-20T08:57:58.365156+00:00",
+        "hostname": "33942eccee2f",
+        "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python_version": "3.12.3",
+        "gpu_model": "NVIDIA A100-SXM4-80GB",
+        "gpu_architecture": "Ampere",
+        "compute_capability": "8.0",
+        "vram_total_mib": 81920.0,
+        "cuda_version": "13.0",
+        "driver_version": "580.82.07",
+        "torch_version": "2.14.0+cu130",
+        "vllm_version": "0.35.0",
+        "is_dry_run": false
+      },
+      "qwen38_v2_bf16_kv_auto_a100_80g": {
+        "captured_at_utc": "2026-12-20T09:10:17.890895+00:00",
+        "hostname": "33942eccee2f",
+        "os_platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python_version": "3.12.3",
+        "gpu_model": "NVIDIA A100-SXM4-80GB",
+        "gpu_architecture": "Ampere",
+        "compute_capability": "8.0",
+        "vram_total_mib": 81920.0,
+        "cuda_version": "13.0",
+        "driver_version": "580.82.07",
+        "torch_version": "2.14.0+cu130",
+        "vllm_version": "0.35.0",
+        "is_dry_run": false
+      }
+    },
+    "executed_matrix_summary": {
+      "qwen38_v2_awq_ct_kv_auto_a100_80g": {
+        "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+        "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+        "hardware_target": "A100-80GB",
+        "quant_format": "awq_compressed_tensors",
+        "quant_implementation": "compressed_tensors_int4_int8_marlin",
+        "kv_cache_dtype": "auto",
+        "run_index": 2,
+        "outcome": "COMPLETED",
+        "wall_time_sec": 699.053,
+        "completed_tier_count": 18,
+        "vllm_startup_telemetry": {
+          "cold_prefill": {
+            "loaded_weights_gib": 18.67,
+            "kv_cache_pool_gib": 52.25,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "6918041e51da39125154efd3d987607c5d2bd287",
+            "revision_verified": true
+          },
+          "warm_shared_prefix_rag": {
+            "loaded_weights_gib": 18.67,
+            "kv_cache_pool_gib": 52.06,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "6918041e51da39125154efd3d987607c5d2bd287",
+            "revision_verified": true
+          }
+        }
+      },
+      "qwen38_v2_awq_ct_kv_fp8_a100_80g": {
+        "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+        "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+        "hardware_target": "A100-80GB",
+        "quant_format": "awq_compressed_tensors",
+        "quant_implementation": "compressed_tensors_int4_int8_marlin",
+        "kv_cache_dtype": "fp8",
+        "run_index": 2,
+        "outcome": "COMPLETED",
+        "wall_time_sec": 735.766,
+        "completed_tier_count": 18,
+        "vllm_startup_telemetry": {
+          "cold_prefill": {
+            "loaded_weights_gib": 18.67,
+            "kv_cache_pool_gib": 52.25,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "6918041e51da39125154efd3d987607c5d2bd287",
+            "revision_verified": true
+          },
+          "warm_shared_prefix_rag": {
+            "loaded_weights_gib": 18.67,
+            "kv_cache_pool_gib": 52.06,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "6918041e51da39125154efd3d987607c5d2bd287",
+            "revision_verified": true
+          }
+        }
+      },
+      "qwen38_v2_bf16_kv_auto_a100_80g": {
+        "model_repo": "Qwen/Qwen3.8-27B",
+        "hf_commit_sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "hardware_target": "A100-80GB",
+        "quant_format": "bf16",
+        "quant_implementation": "bf16_native",
+        "kv_cache_dtype": "auto",
+        "run_index": 1,
+        "outcome": "COMPLETED",
+        "wall_time_sec": 825.171,
+        "completed_tier_count": 9,
+        "vllm_startup_telemetry": {
+          "cold_prefill": {
+            "loaded_weights_gib": 50.13,
+            "kv_cache_pool_gib": 20.83,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+            "revision_verified": true
+          },
+          "warm_shared_prefix_rag": {
+            "loaded_weights_gib": 50.13,
+            "kv_cache_pool_gib": 20.64,
+            "gpu_kv_blocks": null,
+            "mamba_cache_blocks": null,
+            "loaded_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+            "revision_verified": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "experiment_id": "v3_b200_qwen38_fp8_kv_fp8",
+  "job_id": "v3_modal_b200_p1",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "model_family": "qwen3_8",
+  "hardware_target": "B200-180GB",
+  "quant_format": "fp8",
+  "kv_cache_dtype": "fp8",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "run_index": 1,
+  "tier_order": "ascending",
+  "cold_buckets": [
+    "8k"
+  ],
+  "warm_buckets": [
+    "8k"
+  ],
+  "cold_concurrencies": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "warm_concurrencies": [
+    1,
+    16,
+    64
+  ]
+}

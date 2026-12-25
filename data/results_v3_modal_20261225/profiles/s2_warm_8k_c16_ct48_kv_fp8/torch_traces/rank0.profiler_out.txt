@@ -1,0 +1,107 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                        _C::marlin_gemm         1.69%     619.541ms        24.28%        8.887s     542.431us       25.868s        69.92%       25.868s       1.579ms         16384  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us       20.312s        54.90%       20.312s     690.308us         29424  
+                 execute_context_0(0)_generation_16(16)         0.00%       0.000us         0.00%       0.000us       0.000us        8.033s        21.71%        8.033s      20.918ms           384  
+void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us        4.817s        13.02%        4.817s     615.723us          7824  
+                    vllm::unified_attention_with_output         0.52%     188.657ms         1.22%     446.647ms     436.179us        3.248s         8.78%        3.248s       3.172ms          1024  
+void flashinfer::BatchPrefillWithPagedKVCacheKernel<...         0.00%       0.000us         0.00%       0.000us       0.000us        3.079s         8.32%        3.079s       3.007ms          1024  
+              execute_context_1(1335)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        3.053s         8.25%        3.053s     508.789ms             6  
+              execute_context_1(1322)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        3.012s         8.14%        3.012s     502.058ms             6  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us        2.040s         5.51%        2.040s      47.611us         42848  
+              execute_context_1(1333)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        2.031s         5.49%        2.031s     507.809ms             4  
+              execute_context_1(1332)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.527s         4.13%        1.527s     508.910ms             3  
+              execute_context_1(1338)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.525s         4.12%        1.525s     508.330ms             3  
+              execute_context_1(1334)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.524s         4.12%        1.524s     508.159ms             3  
+              execute_context_1(1323)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.505s         4.07%        1.505s     501.647ms             3  
+              execute_context_1(1321)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.499s         4.05%        1.499s     499.590ms             3  
+                            ChunkGatedDeltaRuleFunction         4.56%        1.669s        10.91%        3.991s       1.299ms        1.145s         3.09%        1.167s     379.733us          3072  
+              execute_context_1(1339)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us        1.019s         2.75%        1.019s     509.315ms             2  
+              execute_context_1(1319)_generation_15(15)         0.00%       0.000us         0.00%       0.000us       0.000us        1.008s         2.72%        1.008s     504.060ms             2  
+              execute_context_1(1319)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     998.347ms         2.70%     998.347ms     499.174ms             2  
+              execute_context_1(1320)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     996.161ms         2.69%     996.161ms     498.080ms             2  
+              execute_context_1(1321)_generation_15(15)         0.00%       0.000us         0.00%       0.000us       0.000us     994.913ms         2.69%     994.913ms     497.457ms             2  
+void flashinfer::BatchPrefillWithPagedKVCacheKernel<...         0.00%       0.000us         0.00%       0.000us       0.000us     812.765ms         2.20%     812.765ms     184.050us          4416  
+void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us     695.266ms         1.88%     695.266ms      70.314us          9888  
+fused_recurrent_gated_delta_rule_packed_decode_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     582.343ms         1.57%     582.343ms      56.958us         10224  
+              execute_context_1(1340)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     515.484ms         1.39%     515.484ms     515.484ms             1  
+              execute_context_1(1337)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     511.907ms         1.38%     511.907ms     511.907ms             1  
+              execute_context_1(1336)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     506.643ms         1.37%     506.643ms     506.643ms             1  
+              execute_context_1(1324)_generation_14(14)         0.00%       0.000us         0.00%       0.000us       0.000us     503.576ms         1.36%     503.576ms     503.576ms             1  
+              execute_context_1(1322)_generation_14(14)         0.00%       0.000us         0.00%       0.000us       0.000us     503.285ms         1.36%     503.285ms     503.285ms             1  
+                execute_context_1(1338)_generation_9(9)         0.00%       0.000us         0.00%       0.000us       0.000us     503.156ms         1.36%     503.156ms     503.156ms             1  
+              execute_context_1(1317)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     502.750ms         1.36%     502.750ms     502.750ms             1  
+              execute_context_1(1330)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     501.482ms         1.36%     501.482ms     501.482ms             1  
+              execute_context_1(1319)_generation_14(14)         0.00%       0.000us         0.00%       0.000us       0.000us     500.285ms         1.35%     500.285ms     500.285ms             1  
+              execute_context_1(1323)_generation_14(14)         0.00%       0.000us         0.00%       0.000us       0.000us     498.531ms         1.35%     498.531ms     498.531ms             1  
+              execute_context_1(1331)_generation_12(12)         0.00%       0.000us         0.00%       0.000us       0.000us     497.673ms         1.35%     497.673ms     497.673ms             1  
+              execute_context_1(1318)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     497.651ms         1.35%     497.651ms     497.651ms             1  
+              execute_context_1(1321)_generation_10(10)         0.00%       0.000us         0.00%       0.000us       0.000us     495.714ms         1.34%     495.714ms     495.714ms             1  
+                execute_context_1(1335)_generation_8(8)         0.00%       0.000us         0.00%       0.000us       0.000us     495.654ms         1.34%     495.654ms     495.654ms             1  
+              execute_context_1(1323)_generation_11(11)         0.00%       0.000us         0.00%       0.000us       0.000us     495.429ms         1.34%     495.429ms     495.429ms             1  
+                execute_context_1(1337)_generation_5(5)         0.00%       0.000us         0.00%       0.000us       0.000us     492.479ms         1.33%     492.479ms     492.479ms             1  
+                                               aten::mm         0.32%     115.813ms         5.27%        1.928s     575.738us     491.963ms         1.33%     491.963ms     146.898us          3349  
+                          vllm::qwen_gdn_attention_core         5.97%        2.185s        40.11%       14.680s       4.779ms     491.112ms         1.33%        1.870s     608.583us          3072  
+                execute_context_1(1335)_generation_2(2)         0.00%       0.000us         0.00%       0.000us       0.000us     490.701ms         1.33%     490.701ms     490.701ms             1  
+                execute_context_1(1322)_generation_6(6)         0.00%       0.000us         0.00%       0.000us       0.000us     489.702ms         1.32%     489.702ms     489.702ms             1  
+                execute_context_1(1335)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us     489.462ms         1.32%     489.462ms     489.462ms             1  
+                execute_context_1(1323)_generation_4(4)         0.00%       0.000us         0.00%       0.000us       0.000us     487.318ms         1.32%     487.318ms     487.318ms             1  
+                execute_context_1(1333)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     485.756ms         1.31%     485.756ms     485.756ms             1  
+                execute_context_1(1316)_generation_7(7)         0.00%       0.000us         0.00%       0.000us       0.000us     485.752ms         1.31%     485.752ms     485.752ms             1  
+                execute_context_1(1324)_generation_3(3)         0.00%       0.000us         0.00%       0.000us       0.000us     484.560ms         1.31%     484.560ms     484.560ms             1  
+void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bf...         0.00%       0.000us         0.00%       0.000us       0.000us     460.743ms         1.25%     460.743ms      25.990us         17728  
+kernel_cutlass_kernel_flashinfernormkernelsfused_add...         0.00%       0.000us         0.00%       0.000us       0.000us     409.748ms         1.11%     409.748ms      11.557us         35456  
+ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_6...         0.00%       0.000us         0.00%       0.000us       0.000us     392.156ms         1.06%     392.156ms       1.514ms           259  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     359.541ms         0.97%     359.541ms      80.255us          4480  
+                                       _C::silu_and_mul         0.09%      33.562ms         0.64%     234.015ms      57.133us     352.561ms         0.95%     352.561ms      86.074us          4096  
+                    merge_16x16_to_64x64_inverse_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     309.252ms         0.84%     309.252ms     100.668us          3072  
+                                     chunk_fwd_kernel_o         0.00%       0.000us         0.00%       0.000us       0.000us     297.123ms         0.80%     297.123ms      96.720us          3072  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     289.298ms         0.78%     289.298ms      43.464us          6656  
+         chunk_gated_delta_rule_fwd_kernel_h_blockdim64         0.00%       0.000us         0.00%       0.000us       0.000us     256.230ms         0.69%     256.230ms      83.408us          3072  
+                               recompute_w_u_fwd_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     172.936ms         0.47%     172.936ms      56.294us          3072  
+                              _causal_conv1d_fwd_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     167.752ms         0.45%     167.752ms      55.474us          3024  
+                 execute_context_0(0)_generation_15(15)         0.00%       0.000us         0.00%       0.000us       0.000us     166.626ms         0.45%     166.626ms      20.828ms             8  
+          fused_sigmoid_gating_delta_rule_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     165.834ms         0.45%     165.834ms      54.839us          3024  
+                 execute_context_0(0)_generation_14(14)         0.00%       0.000us         0.00%       0.000us       0.000us     164.819ms         0.45%     164.819ms      20.602ms             8  
+                                            aten::copy_         0.52%     190.442ms        12.45%        4.558s     167.257us     148.028ms         0.40%     148.367ms       5.444us         27253  
+                                       cuLaunchKernelEx         0.84%     307.504ms        10.27%        3.757s      86.629us     117.688ms         0.32%     117.688ms       2.714us         43371  
+                                _fused_post_conv_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     115.134ms         0.31%     115.134ms      38.073us          3024  
+                       _fused_gdn_gated_rms_norm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     112.070ms         0.30%     112.070ms       8.429us         13296  
+                                    cudaLaunchKernelExC         0.23%      85.834ms         5.43%        1.988s     175.484us     103.699ms         0.28%     103.699ms       9.154us         11328  
+                     _fused_qk_rmsnorm_rope_gate_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     100.165ms         0.27%     100.165ms      22.600us          4432  
+void marlin::Marlin<1125899906909960l, 1125899923621...         0.00%       0.000us         0.00%       0.000us       0.000us      95.524ms         0.26%      95.524ms      62.190us          1536  
+                        chunk_scaled_dot_kkt_fwd_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      88.800ms         0.24%      88.800ms      28.906us          3072  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us      80.650ms         0.22%      80.650ms       7.888us         10224  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      79.120ms         0.21%      79.120ms       5.317us         14880  
+void vllm::reshape_and_cache_flash_kernel<__nv_bfloa...         0.00%       0.000us         0.00%       0.000us       0.000us      71.552ms         0.19%      71.552ms      16.144us          4432  
+                                              aten::cat         0.27%      97.553ms         3.34%        1.223s     196.003us      68.707ms         0.19%      68.707ms      11.011us          6240  
+                         Memcpy DtoD (Device -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      63.702ms         0.17%      63.702ms      15.164us          4201  
+       ampere_s16816gemm_bf16_64x64_ldg8_stages_64x5_tn         0.00%       0.000us         0.00%       0.000us       0.000us      61.119ms         0.17%      61.119ms       6.006us         10176  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us      57.729ms         0.16%      57.729ms      19.090us          3024  
+ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_...         0.00%       0.000us         0.00%       0.000us       0.000us      56.854ms         0.15%      56.854ms      18.507us          3072  
+                           _causal_conv1d_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      48.760ms         0.13%      48.760ms       4.769us         10224  
+                  _C_cache_ops::reshape_and_cache_flash         0.04%      14.609ms         1.09%     399.769ms     390.400us      48.463ms         0.13%      48.463ms      47.327us          1024  
+                 execute_context_0(0)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us      40.878ms         0.11%      40.878ms      20.439ms             2  
+                 execute_context_0(0)_generation_12(12)         0.00%       0.000us         0.00%       0.000us       0.000us      39.256ms         0.11%      39.256ms      19.628ms             2  
+                 execute_context_0(0)_generation_11(11)         0.00%       0.000us         0.00%       0.000us       0.000us      38.771ms         0.10%      38.771ms      19.386ms             2  
+                 execute_context_0(0)_generation_10(10)         0.00%       0.000us         0.00%       0.000us       0.000us      38.179ms         0.10%      38.179ms      19.090ms             2  
+                   execute_context_0(0)_generation_9(9)         0.00%       0.000us         0.00%       0.000us       0.000us      37.094ms         0.10%      37.094ms      18.547ms             2  
+                         _fused_sigmoid_gate_mul_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      35.832ms         0.10%      35.832ms       8.085us          4432  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us      34.693ms         0.09%      34.693ms     108.417us           320  
+                   execute_context_0(0)_generation_8(8)         0.00%       0.000us         0.00%       0.000us       0.000us      34.372ms         0.09%      34.372ms      17.186ms             2  
+                   execute_context_0(0)_generation_7(7)         0.00%       0.000us         0.00%       0.000us       0.000us      33.522ms         0.09%      33.522ms      16.761ms             2  
+                   execute_context_0(0)_generation_6(6)         0.00%       0.000us         0.00%       0.000us       0.000us      32.910ms         0.09%      32.910ms      16.455ms             2  
+                   execute_context_0(0)_generation_5(5)         0.00%       0.000us         0.00%       0.000us       0.000us      32.392ms         0.09%      32.392ms      16.196ms             2  
+                   execute_context_0(0)_generation_4(4)         0.00%       0.000us         0.00%       0.000us       0.000us      30.923ms         0.08%      30.923ms      15.462ms             2  
+                   execute_context_0(0)_generation_3(3)         0.00%       0.000us         0.00%       0.000us       0.000us      30.098ms         0.08%      30.098ms      15.049ms             2  
+                   execute_context_0(0)_generation_2(2)         0.00%       0.000us         0.00%       0.000us       0.000us      29.256ms         0.08%      29.256ms      14.628ms             2  
+void marlin::Marlin<1125899906909960l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us      29.157ms         0.08%      29.157ms      56.946us           512  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us      28.427ms         0.08%      28.427ms      14.213ms             2  
+ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_6...         0.00%       0.000us         0.00%       0.000us       0.000us      24.578ms         0.07%      24.578ms       1.536ms            16  
+                                            aten::fill_         0.12%      42.578ms         3.00%        1.098s     174.681us      23.653ms         0.06%      23.653ms       3.763us          6286  
+                          _gather_initial_states_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      22.177ms         0.06%      22.177ms       7.219us          3072  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 36.598s
+Self CUDA time total: 36.996s
+

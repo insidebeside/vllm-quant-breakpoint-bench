@@ -1,0 +1,37 @@
+{
+  "task": "prefetch_hf_models",
+  "gpu": null,
+  "container_wall_sec": 505.932,
+  "finished_at_utc": "2026-12-25T09:29:39Z",
+  "models": [
+    {
+      "repo_id": "nicosuter/Qwen3.8-27B-AWQ",
+      "revision": "6918041e51da39125154efd3d987607c5d2bd287",
+      "ok": true,
+      "local_dir": "/__modal/volumes/vo-T4pdT2tjww3QrVb54B1uHg/hub/models--nicosuter--Qwen3.8-27B-AWQ/snapshots/6918041e51da39125154efd3d987607c5d2bd287",
+      "elapsed_sec": 80.16
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-27B-FP8",
+      "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "ok": true,
+      "local_dir": "/__modal/volumes/vo-T4pdT2tjww3QrVb54B1uHg/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "elapsed_sec": 85.35
+    },
+    {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "ok": true,
+      "local_dir": "/__modal/volumes/vo-T4pdT2tjww3QrVb54B1uHg/hub/models--Qwen--Qwen3.8-27B/snapshots/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "elapsed_sec": 169.84
+    },
+    {
+      "repo_id": "LargitData/gemma-4-31b-it-fp8",
+      "revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "ok": true,
+      "local_dir": "/__modal/volumes/vo-T4pdT2tjww3QrVb54B1uHg/hub/models--LargitData--gemma-4-31b-it-fp8/snapshots/b51a7d319b6265c2579327616bbf4d687cdfdfb4",
+      "elapsed_sec": 115.24
+    }
+  ],
+  "all_ok": true
+}

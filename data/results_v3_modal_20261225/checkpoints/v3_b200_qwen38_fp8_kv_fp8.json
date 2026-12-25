@@ -1,0 +1,20 @@
+{
+  "experiment_id": "v3_b200_qwen38_fp8_kv_fp8",
+  "updated_at_utc": "2026-12-25T14:01:14.236638+00:00",
+  "completed_tiers": [
+    "r1:cold_prefill:8k:c1",
+    "r1:cold_prefill:8k:c16",
+    "r1:cold_prefill:8k:c4",
+    "r1:cold_prefill:8k:c64",
+    "r1:warm_shared_prefix_rag:8k:c1",
+    "r1:warm_shared_prefix_rag:8k:c16",
+    "r1:warm_shared_prefix_rag:8k:c64",
+    "r2:cold_prefill:8k:c1",
+    "r2:cold_prefill:8k:c16",
+    "r2:cold_prefill:8k:c4",
+    "r2:cold_prefill:8k:c64",
+    "r2:warm_shared_prefix_rag:8k:c1",
+    "r2:warm_shared_prefix_rag:8k:c16",
+    "r2:warm_shared_prefix_rag:8k:c64"
+  ]
+}

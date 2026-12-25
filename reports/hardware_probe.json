@@ -1,0 +1,67 @@
+{
+  "generated_at_utc": "2026-12-20T00:42:06.051377+00:00",
+  "phase": "phase_1_hardware_probe_diagnostic",
+  "status": "COMPLETED",
+  "cumulative_gpu_minutes": 8.364,
+  "sessions_after_raw": "[colab] No active sessions found on server.",
+  "probes": {
+    "G4": {
+      "requested_accelerator": "G4",
+      "high_mem_requested": false,
+      "session_name": "probe-g4-1797727021",
+      "status": "TIMED_OUT",
+      "wall_time_sec": 180.01,
+      "runtime_destroyed": true,
+      "stderr_tail": "Probe exceeded 180s hard timeout.\n;width:150px}\n  </style>\n  <a href=//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n2026-12-20 02:39:04,346 - colab_cli.client - WARNING - Assignment request failed; retrying in 40s\n2026-12-20 02:39:44,347 - colab_cli.client - DEBUG - Request: GET https://colab.research.google.com/tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4\n2026-12-20 02:39:44,347 - colab_cli.client - DEBUG - Params: {'authuser': '0'}\n2026-12-20 02:39:44,549 - urllib3.connectionpool - DEBUG - https://colab.research.google.com:443 \"GET /tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4&authuser=0 HTTP/1.1\" 200 None\n2026-12-20 02:39:44,550 - colab_cli.client - DEBUG - Request Headers: {'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'X-Colab-Client-Agent': 'colab-cli', 'x-goog-api-client': 'cred-type/u', 'authorization': 'Bearer REDACTED'}\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response: 200 OK\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response Headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cross-Origin-Resource-Policy': 'same-origin', 'Date': 'Sun, 20 Dec 2026 00:39:44 GMT', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'X-Xss-Protection': '0', 'Transfer-Encoding': 'chunked', 'Alt-Svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000'}\n2026-12-20 02:39:44,551 - colab_cli.client - DEBUG - Response Body: )]}'\n{\"acc\":\"g4\",\"nbh\":\"110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........\",\"p\":false,\"token\":\"REDACTED\",\"variant\":\"GPU\"}\n\n2026-12-20 02:39:44,552 - colab_cli.client - DEBUG - Request: POST https://colab.research.google.com/tun/m/assign?nbh=110cf5b0_a650_4e3a_8b83_b9f42ee5dc61........&variant=GPU&accelerator=G4\n2026-12-20 02:39:44,552 - colab_cli.client - DEBUG - Params: {'authuser': '0'}"
+    },
+    "A100": {
+      "requested_accelerator": "A100",
+      "high_mem_requested": false,
+      "session_name": "probe-a100-1797726380",
+      "status": "OK",
+      "wall_time_sec": 81.68,
+      "runtime_destroyed": true,
+      "returncode": 0,
+      "gpu_model": "NVIDIA A100-SXM4-40GB",
+      "vram_bytes": 42405855232,
+      "vram_gib": 39.49,
+      "compute_capability": "8.0",
+      "cuda_version": "13.0",
+      "driver_version": "580.82.07",
+      "available_disk_gib": 235.58,
+      "total_disk_gib": 235.68,
+      "available_ram_gib": 81.76,
+      "total_ram_gib": 83.47,
+      "cpu_count": 12,
+      "python_version": "3.13.18",
+      "pytorch_version": "2.14.1+cu130",
+      "supported_fp8_formats": {
+        "has_float8_e4m3fn": true,
+        "has_float8_e5m2": true,
+        "has_scaled_mm": true,
+        "scaled_mm_e4m3fn_cuda_works": false,
+        "scaled_mm_e4m3fn_error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+",
+        "scaled_mm_e5m2_cuda_works": false,
+        "scaled_mm_e5m2_error": "RuntimeError: torch._scaled_mm is only supported on CUDA devices with compute capability >= 9.0 or 8.9, or ROCm MI300+",
+        "hardware_fp8_tensor_cores_expected": false
+      },
+      "vllm_compatibility": {
+        "preinstalled": false,
+        "installed_version": null,
+        "uv_available": true,
+        "pip_available": true,
+        "python_ge_310": true
+      },
+      "errors": []
+    },
+    "A100_high_mem": {
+      "requested_accelerator": "A100",
+      "high_mem_requested": true,
+      "session_name": "probe-a100-1797727202",
+      "status": "TIMED_OUT",
+      "wall_time_sec": 120.02,
+      "runtime_destroyed": true,
+      "stderr_tail": "Probe exceeded 120s hard timeout.\n//www.google.com/><span id=logo aria-label=Google></span></a>\n  <p><b>503.</b> <ins>That\u2019s an error.</ins>\n  <p>  <ins>That\u2019s all we know.</ins>\n\n2026-12-20 02:41:15,228 - colab_cli.client - WARNING - Assignment request failed; retrying in 20s\n2026-12-20 02:41:35,228 - colab_cli.client - DEBUG - Request: GET https://colab.research.google.com/tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm\n2026-12-20 02:41:35,229 - colab_cli.client - DEBUG - Params: {'authuser': '0'}\n2026-12-20 02:41:35,420 - urllib3.connectionpool - DEBUG - https://colab.research.google.com:443 \"GET /tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm&authuser=0 HTTP/1.1\" 200 None\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Request Headers: {'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'X-Colab-Client-Agent': 'colab-cli', 'x-goog-api-client': 'cred-type/u', 'authorization': 'Bearer REDACTED'}\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Response: 200 OK\n2026-12-20 02:41:35,421 - colab_cli.client - DEBUG - Response Headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cross-Origin-Resource-Policy': 'same-origin', 'Date': 'Sun, 20 Dec 2026 00:41:35 GMT', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'X-Xss-Protection': '0', 'Transfer-Encoding': 'chunked', 'Alt-Svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000'}\n2026-12-20 02:41:35,422 - colab_cli.client - DEBUG - Response Body: )]}'\n{\"acc\":\"a100\",\"nbh\":\"75365e8d_860d_4721_a866_541491b27084........\",\"p\":false,\"token\":\"REDACTED\",\"variant\":\"GPU\"}\n\n2026-12-20 02:41:35,422 - colab_cli.client - DEBUG - Request: POST https://colab.research.google.com/tun/m/assign?nbh=75365e8d_860d_4721_a866_541491b27084........&variant=GPU&accelerator=A100&shape=hm\n2026-12-20 02:41:35,423 - colab_cli.client - DEBUG - Params: {'authuser': '0'}"
+    }
+  }
+}

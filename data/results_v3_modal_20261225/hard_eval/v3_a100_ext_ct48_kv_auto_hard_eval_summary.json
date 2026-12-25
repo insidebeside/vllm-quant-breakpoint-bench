@@ -1,0 +1,66 @@
+{
+  "experiment_id": "v3_a100_ext_ct48_kv_auto",
+  "hard_eval_version": "stage2-hard-eval-1.0.0",
+  "evaluated_at_utc": "2026-12-25T12:22:18.770989+00:00",
+  "overall": {
+    "n": 72,
+    "exact_match_count": 48,
+    "exact_match_rate": 0.666667,
+    "clopper_pearson_95_ci": [
+      0.545704,
+      0.773437
+    ],
+    "schema_compliance_rate": 1.0,
+    "json_parse_rate": 1.0,
+    "hallucinated_field_rate": 0.0,
+    "truncation_rate": 0.0,
+    "thinking_leak_rate": 0.0
+  },
+  "by_family": {
+    "family_a_conflicting_facts": {
+      "n": 24,
+      "exact_match_count": 24,
+      "exact_match_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.857526,
+        1.0
+      ],
+      "schema_compliance_rate": 1.0,
+      "json_parse_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0
+    },
+    "family_b_financial_recon": {
+      "n": 24,
+      "exact_match_count": 0,
+      "exact_match_rate": 0.0,
+      "clopper_pearson_95_ci": [
+        0.0,
+        0.142474
+      ],
+      "schema_compliance_rate": 1.0,
+      "json_parse_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0
+    },
+    "family_c_nested_tool": {
+      "n": 24,
+      "exact_match_count": 24,
+      "exact_match_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.857526,
+        1.0
+      ],
+      "schema_compliance_rate": 1.0,
+      "json_parse_rate": 1.0,
+      "hallucinated_field_rate": 0.0,
+      "truncation_rate": 0.0,
+      "thinking_leak_rate": 0.0
+    }
+  },
+  "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+  "is_dry_run": false,
+  "raw_jsonl_path": "/results/v3_modal_20261225/hard_eval/v3_a100_ext_ct48_kv_auto_hard_eval.jsonl"
+}

@@ -1,0 +1,10 @@
+# Pinned remote GPU worker dependencies for reproducible v2 Colab / A100-80GB runs
+# Enforced via `uv pip install --only-binary vllm,torch,triton,flashinfer-python`
+vllm==0.35.0
+ninja>=1.11.1
+nvidia-ml-py>=12.535.133
+httpx>=0.27.0
+pydantic>=2.8.0
+requests>=2.31.0
+huggingface_hub>=0.25.0
+hf-xet>=1.0.0

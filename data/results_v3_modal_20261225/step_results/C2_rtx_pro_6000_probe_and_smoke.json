@@ -1,0 +1,33 @@
+{
+  "task": "run_b1_probe_and_strict_smoke",
+  "gpu": "RTX-PRO-6000",
+  "out_prefix": "rtx_pro_6000",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_total_mib": 97887.0,
+  "compute_capability": "12.0",
+  "hardware_gate_passed": true,
+  "hardware_gate_reason": "ok",
+  "wheel_incompatible": false,
+  "wheel_error_excerpt": "",
+  "scaled_mm_e4m3_ok": false,
+  "triton_fp8e4nv_ok": true,
+  "smoke_summaries": {
+    "auto": {
+      "classification": "W8A8_SMOKE_PASS",
+      "server_healthy": true,
+      "both_requests_succeeded": true,
+      "worker_kernel_evidence_verified": true,
+      "kernel_has_marlin": false,
+      "kernel_has_native_fp8": true
+    },
+    "fp8": {
+      "classification": "W8A8_SMOKE_PASS",
+      "server_healthy": true,
+      "both_requests_succeeded": true,
+      "worker_kernel_evidence_verified": true,
+      "kernel_has_marlin": false,
+      "kernel_has_native_fp8": true
+    }
+  },
+  "container_wall_sec": 283.21
+}

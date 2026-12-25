@@ -1,0 +1,23 @@
+{
+  "task": "run_open_loop_and_hard_eval",
+  "gpu": "A100-80GB",
+  "experiment_id": "v3_a100_ext_ct48_kv_auto",
+  "server_error": null,
+  "snapshot_verified": true,
+  "open_loop_tiers": 5,
+  "hard_eval_overall": {
+    "n": 72,
+    "exact_match_count": 48,
+    "exact_match_rate": 0.666667,
+    "clopper_pearson_95_ci": [
+      0.545704,
+      0.773437
+    ],
+    "schema_compliance_rate": 1.0,
+    "json_parse_rate": 1.0,
+    "hallucinated_field_rate": 0.0,
+    "truncation_rate": 0.0,
+    "thinking_leak_rate": 0.0
+  },
+  "container_wall_sec": 535.915
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "repo_id": "nicosuter/Qwen3.8-27B-AWQ",
+    "revision": "6918041e51da39125154efd3d987607c5d2bd287"
+  },
+  {
+    "repo_id": "Qwen/Qwen3.8-27B-FP8",
+    "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+  },
+  {
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  },
+  {
+    "repo_id": "LargitData/gemma-4-31b-it-fp8",
+    "revision": "b51a7d319b6265c2579327616bbf4d687cdfdfb4"
+  }
+]

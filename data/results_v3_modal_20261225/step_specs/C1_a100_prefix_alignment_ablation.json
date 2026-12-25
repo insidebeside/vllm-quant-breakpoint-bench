@@ -1,0 +1,11 @@
+{
+  "model_repo": "nicosuter/Qwen3.8-27B-AWQ",
+  "hf_commit_sha": "6918041e51da39125154efd3d987607c5d2bd287",
+  "target_prefix_tokens": [
+    7488,
+    8000
+  ],
+  "concurrency": 64,
+  "n_requests": 64,
+  "max_tokens": 128
+}

@@ -1,0 +1,13 @@
+title = "vllm-quant-breakpoint-bench gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore untracked local virtualenvs and cache directories only"
+paths = [
+  '''^\.venv/''',
+  '''^\.pytest_cache/''',
+  '''^\.ruff_cache/''',
+  '''^__pycache__/''',
+]

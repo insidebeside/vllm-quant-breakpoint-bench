@@ -1,0 +1,14 @@
+{
+  "task": "run_kernel_profile",
+  "gpu": "A100-80GB",
+  "completed_ids": [
+    "s2_warm_8k_c16_ct48_kv_auto",
+    "s2_warm_8k_c16_ct48_kv_fp8",
+    "s2_warm_8k_c64_ct48_kv_auto",
+    "s2_warm_8k_c64_ct48_kv_fp8"
+  ],
+  "summary_out": "/results/v3_modal_20261225/profiles/kernel_profile_a100_80g.json",
+  "n_profiles_total": 4,
+  "n_with_kernels": 4,
+  "container_wall_sec": 922.302
+}
