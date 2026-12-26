@@ -71,3 +71,22 @@ def test_check_require_live_claims_fails_when_manifest_missing(tmp_path: Path) -
     )
     assert len(errs) == 1
     assert "v3_execution_manifest.json is missing" in errs[0]
+
+
+def test_check_no_draft_headers_catches_review_and_autopublish_banners(tmp_path: Path) -> None:
+    mod = _load_verify_module()
+    clean_md = tmp_path / "README.md"
+    bad_review = tmp_path / "docs" / "note.md"
+    bad_autopub = tmp_path / "scripts" / "gen.py"
+    bad_review.parent.mkdir(parents=True)
+    bad_autopub.parent.mkdir(parents=True)
+
+    clean_md.write_text("# Clean release document\n", encoding="utf-8")
+    bad_review.write_text("# [DRAFT - FOR HUMAN REVIEW ONLY]\n", encoding="utf-8")
+    bad_autopub.write_text('TITLE = "DO NOT AUTO-PUBLISH"\n', encoding="utf-8")
+
+    assert mod.check_no_draft_headers([clean_md], repo_root=tmp_path) == []
+    errs = mod.check_no_draft_headers([clean_md, bad_review, bad_autopub], repo_root=tmp_path)
+    assert len(errs) == 2
+    assert any("draft_human_review" in e and "docs/note.md" in e for e in errs)
+    assert any("draft_auto_publish" in e and "scripts/gen.py" in e for e in errs)

@@ -221,7 +221,7 @@ class DriveAppendUploader:
         extra_dirs: dict[str, Path] | None = None,
         verify_ls: bool = True,
     ) -> dict[str, Any]:
-        """Stage full final analysis package (reports, figures, issue draft, manifests, SHA256SUMS) & push blocking."""
+        """Stage full final analysis package (reports, figures, docs, manifests, SHA256SUMS) & push blocking."""
         self.final_pkg_dir.mkdir(parents=True, exist_ok=True)
         staged: list[Path] = []
         staged.extend(self.sync_immutable_tree(local_results_dir))
