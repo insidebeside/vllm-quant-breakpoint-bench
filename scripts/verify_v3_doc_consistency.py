@@ -32,7 +32,6 @@ RESULTS_DIR = REPO_ROOT / "data" / "results_v3_modal_20261225"
 DOCS = {
     "readme": REPO_ROOT / "README.md",
     "matrix": REPO_ROOT / "docs" / "PRODUCTION_DECISION_MATRIX.md",
-    "issue": REPO_ROOT / "docs" / "VLLM_UPSTREAM_ISSUE_DRAFT.md",
     "dossier": REPO_ROOT / "docs" / "LEXVARD_DOSSIER_VLLM_QUANT_V3.md",
     "register": REPO_ROOT / "reports" / "claim_evidence_register_v3.md",
 }
@@ -185,6 +184,40 @@ def check_sha256sums_count(
     return errs
 
 
+FORBIDDEN_DRAFT_HEADER_MARKERS: tuple[tuple[str, str], ...] = (
+    ("draft_human_review", "FOR HUMAN " + "REVIEW ONLY"),
+    ("draft_auto_publish", "DO NOT " + "AUTO-PUBLISH"),
+)
+
+
+def check_no_draft_headers(
+    paths: list[Path],
+    repo_root: Path = REPO_ROOT,
+    exclude_rel_paths: tuple[str, ...] = ("tests/test_verify_v3_doc_consistency.py",),
+) -> list[str]:
+    """Fail if agent/draft review banners appear in any tracked doc or script."""
+    errs: list[str] = []
+    allowed_suffixes = {".md", ".py", ".txt", ".yml", ".yaml", ".cff"}
+    for fp in paths:
+        if not fp.is_file() or fp.suffix.lower() not in allowed_suffixes:
+            continue
+        try:
+            rel = str(fp.relative_to(repo_root))
+        except ValueError:
+            rel = str(fp)
+        if rel in exclude_rel_paths:
+            continue
+        try:
+            txt = fp.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        upper = txt.upper()
+        for label, marker in FORBIDDEN_DRAFT_HEADER_MARKERS:
+            if marker in upper:
+                errs.append(f"[draft-header:{label}] found in {rel}")
+    return errs
+
+
 def check_no_em_dashes(paths: list[Path], repo_root: Path = REPO_ROOT) -> list[str]:
     """Verify zero em-dashes (U+2014) in README.md and all docs/*.md files."""
     errs: list[str] = []
@@ -316,14 +349,8 @@ def verify() -> int:
             if pat.search(txt):
                 errors.append(f"[repo-leak:{label}] matched in {rel}")
 
-    # 1c. Issue-draft specific hygiene checks
-    issue_txt = texts.get("issue", "")
-    if "H100" in issue_txt:
-        errors.append("[issue] mentions unmeasured H100 hardware")
-    if "opt-in `--block-size`" in issue_txt:
-        errors.append("[issue] still proposes invalid opt-in --block-size remediation")
-    if "TRITON_ATTN` / `TRITON_ATTN" in issue_txt:
-        errors.append("[issue] misattributes B200 Gemma 4 backend to TRITON_ATTN")
+    # 1b-ii. Draft/agent review banner guard across tracked docs & scripts
+    errors.extend(check_no_draft_headers(repo_files, repo_root=REPO_ROOT))
 
     # 1d. Version alignment across pyproject.toml, CITATION.cff, README.md, dossier
     pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -397,41 +424,6 @@ def verify() -> int:
             "2.21×",
             "11,003",
             "6,456",
-        ],
-        "issue": [
-            f"{a100_fp8_f['warm_c64_ttft_p50_ms']:,.1f} ms",
-            f"{b200_ct_a['warm_c64_ttft_p50_ms']:,.1f}",
-            f"{b200_ct_f['warm_c64_ttft_p50_ms']:,.1f} ms",
-            f"{g4_8_a['warm_c64_ttft_p50_ms']:.1f}",
-            f"{g4_16_a['warm_c64_ttft_p50_ms']:.1f}",
-            f"{ol_b200_fp8_8['ttft_p50_ms']:.1f} ms",
-            f"{c1_a7488['wall_time_sec']:.2f}s",
-            f"{c1_f7488['wall_time_sec']:.2f}s",
-            f"{c1_a8000['wall_time_sec']:.2f}s",
-            f"{c1_f8000['wall_time_sec']:.2f}s",
-            f"{c1_a7488['ttft_p50_ms']:,.1f} ms",
-            f"{c1_f8000['ttft_p50_ms']:,.1f} ms",
-            "FLASHINFER [kv_cache=fp8]",
-            "decode_backend=trtllm-gen",
-            "kv lcm block_size 128 -> 128",
-            "VLLM_LOGGING_LEVEL=DEBUG",
-            "--limit-mm-per-prompt",
-            "enable_thinking",
-            "/v1/chat/completions",
-            "94.9%–96.0%",
-            "81.5%–82.1%",
-            "7,714",
-            "7,726",
-            "#55196",
-            "#75715",
-            "#50991",
-            "@LucasWilkinson",
-            "OMP_NUM_THREADS=1",
-            "2,944.0 tok/s",
-            "1,359.7 tok/s",
-            "1,964.5 tok/s",
-            "3,126.3 tok/s",
-            "data/results_v3_6_compat_b200/",
         ],
         "dossier": [
             f"{b200_fp8_a['cold_c64_goodput_tok_s']:.1f}",
@@ -512,6 +504,11 @@ def verify() -> int:
             "figures_v3_modal/fig4_hw_fp8_vs_sw_marlin_and_gemma4_unlock.png",
             "figures_v3_modal/fig6_hard_eval_quality_breakpoint.png",
             "figures_v2/fig2_throughput_vs_concurrency.png",
+            "vllm-project/vllm/issues/55196#issuecomment-8083119981",
+            "vllm-project/vllm/issues/75715",
+            "1,088",
+            "+59.1%",
+            "-53.8%",
         ],
     }
 

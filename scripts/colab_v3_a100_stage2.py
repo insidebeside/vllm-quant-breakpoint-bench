@@ -1137,7 +1137,7 @@ def run_local_final_analysis(
     hardware_label: str,
     gpu_tag: str = "a100_80g",
 ) -> dict[str, Any]:
-    """Run local audit_v3 --require-live, bench.analyze, empirical cost/1M tok, claim register, and issue draft."""
+    """Run local audit_v3 --require-live, bench.analyze, empirical cost/1M tok, claim register, and kernel summary."""
     py_bin = repo_dir / ".venv" / "bin" / "python"
     if not py_bin.is_file():
         py_bin = Path(sys.executable)
@@ -1251,13 +1251,13 @@ def run_local_final_analysis(
     claim_path.write_text("\n".join(claim_lines), encoding="utf-8")
     results["claim_register_path"] = str(claim_path)
 
-    # Human-review-only vLLM upstream issue draft (NEVER auto-published)
+    # Kernel attribution markdown summary
     if kp_path is not None:
         kp_data = json.loads(kp_path.read_text(encoding="utf-8"))
-        draft_path = repo_dir / "docs" / "VLLM_UPSTREAM_ISSUE_DRAFT.md"
-        draft_path.parent.mkdir(parents=True, exist_ok=True)
+        summary_md_path = repo_dir / "reports" / "kernel_profile_summary.md"
+        summary_md_path.parent.mkdir(parents=True, exist_ok=True)
         lines = [
-            "# [DRAFT FOR HUMAN REVIEW — DO NOT AUTO-PUBLISH] vLLM 0.35.0 Warm Shared-Prefix RAG `kv_cache_dtype=fp8` Analysis",
+            "# vLLM 0.35.0 Warm Shared-Prefix RAG `kv_cache_dtype=fp8` Kernel Attribution Summary",
             "",
             f"- **Hardware:** {hardware_label}",
             f"- **Kernel Profile Artifact:** `{kp_path}`",
@@ -1275,8 +1275,8 @@ def run_local_final_analysis(
             for k in (pr.get("top_kernels") or [])[:10]:
                 lines.append(f"- `{k.get('time_pct')}%` (`{k.get('total_time_ms')} ms`, `n={k.get('instances')}`) `{k.get('kernel_name')}`")
             lines.append("")
-        draft_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        results["issue_draft_path"] = str(draft_path)
+        summary_md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        results["kernel_summary_md_path"] = str(summary_md_path)
 
     return results
 

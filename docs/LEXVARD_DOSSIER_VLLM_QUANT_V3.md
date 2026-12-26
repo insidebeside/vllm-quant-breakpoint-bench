@@ -57,7 +57,7 @@ This investigation resolves the root cause of a severe **`-68.6%` Warm Shared-Pr
 ## 4. Companion Release Artifacts
 - **Production Decision Matrix & Vendor-Neutral TCO Model:** [docs/PRODUCTION_DECISION_MATRIX.md](PRODUCTION_DECISION_MATRIX.md)
 - **Claim-Evidence Register:** [reports/claim_evidence_register_v3.md](../reports/claim_evidence_register_v3.md)
-- **Upstream vLLM Issue Draft (Human Review Only):** [docs/VLLM_UPSTREAM_ISSUE_DRAFT.md](VLLM_UPSTREAM_ISSUE_DRAFT.md)
+- **Upstream vLLM Discussion:** [vllm-project/vllm#55196 (evidence comment)](https://github.com/vllm-project/vllm/issues/55196#issuecomment-8083119981) | [vllm-project/vllm#75715 (KV Cache Manager Overhaul RFC)](https://github.com/vllm-project/vllm/issues/75715)
 - **Machine-Readable Analysis Summary:** [reports/analysis_summary_v3_modal_20261225.json](../reports/analysis_summary_v3_modal_20261225.json)
 - **Integrity Audit Report:** [reports/v3_modal_integrity_audit.json](../reports/v3_modal_integrity_audit.json)
 - **Raw CUDA Trace SHA-256 Manifest:** [data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt](../data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt)
