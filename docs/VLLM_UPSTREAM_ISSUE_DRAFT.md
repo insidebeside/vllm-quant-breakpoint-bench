@@ -57,6 +57,18 @@ INFO [v1/core/kv_cache_utils.py:908] kv cache group sizes (1600, 1600, 1600, 160
 
 4. **Pure-Attention Control:** On the exact same B200 GPU, `Gemma 4-31B-FP8` (`FLASHINFER / trtllm-gen`, `kv lcm block_size 128 -> 128`) **gains `+18.8%` (`8k`) and `+34.4%` (`16k`)** under `kv=fp8`.
 
+5. **Live `vllm==0.36.0` B200 Compatibility Verification (`#50991` Default Hybrid APC, `OMP_NUM_THREADS=1`, Isolated Servers):**
+   Re-running the 4-cell `C1` matrix on `NVIDIA B200` (`Qwen/Qwen3.8-27B-FP8`, `c=64`, `n=64/cell = 256` live completions, `0` errors, `max_tokens=128`, `OMP_NUM_THREADS=1`, **WITHOUT passing `--enable-prefix-caching` on the CLI**) with a fresh isolated `vllm serve` subprocess and separate log per cell (`data/results_v3_6_compat_b200/`, `12/12` SHA-256 verified) confirms the exact same behavior on **`vllm==0.36.0`**:
+   - Default hybrid APC activates automatically without CLI flags: `config/model.py:2587` (`Generative hybrid models support prefix caching.`) -> `v1/engine/core.py:162` (`enable_prefix_caching=True`).
+   - `platforms/interface.py:1231` still doubles `block_size` from `832` (`auto`, `interface.py:1258` `6.26%` Mamba pad, `kv_cache_utils.py:907` `(832, 832, 832, 832)`) to `1,600` (`fp8`, `interface.py:1258` `2.17%` Mamba pad, `kv_cache_utils.py:907` `(1600, 1600, 1600, 1600)`), with `FLASHINFER` selected on all 4 cells and zero `OMP_NUM_THREADS` warnings.
+
+| Exact Shared Prefix (`vllm==0.36.0`, B200 `Qwen3.8-27B-FP8`) | `kv=auto` (`block_size=832`, `FLASHINFER`, isolated hit) | `kv=fp8` (`block_size=1,600`, `FLASHINFER`, isolated hit) | Crossover Verdict |
+|---|---:|---:|---|
+| **`7,488` tokens (`9 × 832`)** | **`2,944.0 tok/s`** (`TTFT p50 = 280.5 ms`, `p95 = 281.5 ms`, `wall = 2.51s`, `hit = 97.6%`) | `1,359.7 tok/s` (`TTFT p50 = 2,701.7 ms`, `p95 = 3,392.4 ms`, `wall = 5.56s`, `hit = 83.5%`) | `kv=auto` wins **`2.17×`** (`kv=fp8` **`-53.8%`**) |
+| **`8,000` tokens (`5 × 1,600`)** | `1,964.5 tok/s` (`TTFT p50 = 1,240.9 ms`, `p95 = 1,527.0 ms`, `wall = 3.82s`, `hit = 91.4%`, `-33.3%`) | **`3,126.3 tok/s`** (`TTFT p50 = 252.0 ms`, `p95 = 253.2 ms`, `wall = 2.40s`, `hit = 97.7%`, **`2.30×` jump**) | **`kv=fp8` wins `1.59×` & beats aligned `kv=auto` (`+6.2%`)** |
+
+   *Artifacts:* `data/results_v3_6_compat_b200/v036_compat_summary.json`, `vllm_server_{auto,fp8}_{7488,8000}.log`, `c1_b200_v036_*.jsonl`, `hardware_probe_b200_v036.json`, `requirements-worker-lock-v036.txt`.
+
 #### Minimal Reproducer
 ```bash
 # 1. Start vLLM 0.35.0 on measured A100 / B200 with OMP_NUM_THREADS=1 & --enable-prefix-caching
@@ -170,5 +182,6 @@ Cross-linking quantitative serving-performance evidence from `#55196` to motivat
 
 - On hybrid `Qwen3.8-27B` (48 linear/Mamba + 16 full attention layers) under `vllm==0.35.0`, `--kv-cache-dtype fp8` + `--enable-prefix-caching` doubles `block_size` (`832 -> 1,600` via `interface.py:1206`), dropping Warm Shared-Prefix RAG `8k` hit rate from `95.4% -> 81.5%` and collapsing `c=64` goodput by **`-52.5%` to `-70.8%`** on both A100 SM80 and B200 SM100 (while pure-attention `Gemma 4-31B-FP8` gains `+18.8%` / `+34.4%` on the same B200).
 - Worker CUDA traces on B200 (`FLASHINFER` for both dtypes) confirm FlashInfer FP8 attention is only `1.57%` of CUDA time while excess prefill GEMMs consume `88.78%` (`CT-INT4/8`) / `6.0×` (`FP8 W8A8`), and a 2×2 prefix-alignment intervention (`7,488 -> 8,000` tok, `+512` tok) flips `kv=fp8` by **`3.89×`** (`247.5 -> 962.6 tok/s`).
+- **Verified live on `vllm==0.36.0` (B200 `Qwen3.8-27B-FP8`, `OMP_NUM_THREADS=1`, NO `--enable-prefix-caching` CLI flag, 4 isolated servers):** `#50991` enables `enable_prefix_caching=True` by default while `platforms/interface.py:1231` still doubles `block_size` (`832 -> 1,600`), reproducing the exact double-dissociation with strictly non-cumulative hit rates (`7,488` tok: `kv=auto` `2,944.0 tok/s` / `97.6%` hit vs `kv=fp8` `1,359.7 tok/s` / `83.5%` hit = `-53.8%`; `8,000` tok: `kv=fp8` jumps **`2.30×`** to `3,126.3 tok/s` / `97.7%` hit / `252.0 ms` TTFT p50, beating aligned `kv=auto` by `+6.2%`, while `kv=auto` drops `-33.3%` to `1,964.5 tok/s` / `91.4%` hit; full logs/JSONLs in `data/results_v3_6_compat_b200/`).
 - With `#50991` enabling hybrid prefix caching by default (and related hybrid KV work in `#71516` and `#60838` / PR `#61182`), we are happy to contribute our Warm RAG `8k` + `C1` (`7,488` vs `8,000` tok) crossover as a Phase 3 acceptance test.
 - `@LucasWilkinson`: while Phase 3 Slab Allocator lands, would you welcome a narrow observability PR in `vllm/platforms/interface.py` emitting an actionable startup `WARNING` for `v0.36` to `v0.38` when hybrid `kv_cache_dtype="fp8"` inflates `block_size >= 1024` with prefix caching enabled?

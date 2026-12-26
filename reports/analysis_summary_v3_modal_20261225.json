@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T01:51:43.991687+00:00",
+  "generated_at_utc": "2026-12-26T02:39:42.648697+00:00",
   "results_dir": "data/results_v3_modal_20261225",
   "platform": "Serverless cloud GPU containers (identical pinned image across tiers)",
   "max_tokens_by_suite": {

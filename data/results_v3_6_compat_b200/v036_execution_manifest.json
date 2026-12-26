@@ -1,0 +1,22 @@
+{
+  "run_subdir": "v3_6_compat_b200",
+  "platform": "modal_serverless_b200",
+  "vllm_version": "0.36.0",
+  "model_repo": "Qwen/Qwen3.8-27B-FP8",
+  "hf_commit_sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "started_at_utc": "2026-12-26T02:29:43Z",
+  "completed_at_utc": "2026-12-26T02:36:52Z",
+  "container_wall_sec": 429.34,
+  "completed_cells": [
+    "auto_7488",
+    "fp8_7488",
+    "auto_8000",
+    "fp8_8000"
+  ],
+  "failed_cells": [],
+  "sanitized_for_public_release": true,
+  "redacted_fields": [
+    "cloud_billing_telemetry",
+    "local_host_paths"
+  ]
+}

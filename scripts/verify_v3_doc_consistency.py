@@ -159,12 +159,17 @@ def check_sha256sums_count(
     sha256sums_path: Path,
     docs_texts: dict[str, str],
     required_doc_keys: tuple[str, ...] = ("readme", "matrix", "dossier"),
+    extra_sha256sums_paths: tuple[Path, ...] = (),
 ) -> list[str]:
     """Verify SHA256SUMS line count matches `{N}/{N}` references across docs."""
     errs: list[str] = []
     if not sha256sums_path.is_file():
         return [f"[sha256sums] missing {sha256sums_path}"]
     actual_count = sum(1 for ln in sha256sums_path.read_text(encoding="utf-8").splitlines() if ln.strip())
+    valid_counts = {actual_count}
+    for ep in extra_sha256sums_paths:
+        if ep.is_file():
+            valid_counts.add(sum(1 for ln in ep.read_text(encoding="utf-8").splitlines() if ln.strip()))
     expected_token = f"{actual_count}/{actual_count}"
     ratio_re = re.compile(r"\b(\d+)/(\d+)\s+(?:tracked\s+|files?\s+)?SHA-256\b", re.IGNORECASE)
     for name, txt in docs_texts.items():
@@ -173,7 +178,7 @@ def check_sha256sums_count(
             errs.append(f"[{name}] missing actual SHA256SUMS count {expected_token!r}")
         for m in ratio_re.finditer(clean):
             a, b = int(m.group(1)), int(m.group(2))
-            if a == b and a != actual_count:
+            if a == b and a not in valid_counts:
                 errs.append(
                     f"[{name}] stale SHA-256 file count {a}/{b} (actual SHA256SUMS has {actual_count} entries)"
                 )
@@ -277,7 +282,14 @@ def verify() -> int:
     errors.extend(check_no_em_dashes(em_dash_targets, repo_root=REPO_ROOT))
 
     # 1a-ii. SHA256SUMS file count consistency across docs
-    errors.extend(check_sha256sums_count(RESULTS_DIR / "SHA256SUMS", texts))
+    compat_sha = REPO_ROOT / "data" / "results_v3_6_compat_b200" / "SHA256SUMS"
+    errors.extend(
+        check_sha256sums_count(
+            RESULTS_DIR / "SHA256SUMS",
+            texts,
+            extra_sha256sums_paths=(compat_sha,),
+        )
+    )
 
     # 1a-iii. If any doc claims --require-live passes, enforce manifest presence + live audit pass
     errors.extend(
@@ -316,20 +328,20 @@ def verify() -> int:
     # 1d. Version alignment across pyproject.toml, CITATION.cff, README.md, dossier
     pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
     cit_txt = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    if 'version = "3.2.0"' not in pyproj_txt:
-        errors.append("[pyproject.toml] version is not 3.2.0")
-    if 'version: "3.2.0"' not in cit_txt:
-        errors.append("[CITATION.cff] version is not 3.2.0")
+    if 'version = "3.4.0"' not in pyproj_txt:
+        errors.append("[pyproject.toml] version is not 3.4.0")
+    if 'version: "3.4.0"' not in cit_txt:
+        errors.append("[CITATION.cff] version is not 3.4.0")
     expected_title = (
         "vllm-quant-breakpoint-bench: Reproducible vLLM Quantization, "
         "Hybrid Mamba/Attention KV-Cache, and Quality Breakpoint Benchmark"
     )
     if expected_title not in cit_txt or expected_title not in texts.get("readme", ""):
         errors.append("[metadata] CITATION.cff title does not match README.md BibTeX title")
-    if "version      = {3.2.0}" not in texts.get("readme", ""):
-        errors.append("[readme] BibTeX version is not 3.2.0")
-    if "v3.2.0" not in texts.get("dossier", ""):
-        errors.append("[dossier] release version is not v3.2.0")
+    if "version      = {3.4.0}" not in texts.get("readme", ""):
+        errors.append("[readme] BibTeX version is not 3.4.0")
+    if "v3.4.0" not in texts.get("dossier", ""):
+        errors.append("[dossier] release version is not v3.4.0")
 
     # 2. Required exact canonical values across key docs
     b200_fp8_a = em[("v3_b200_qwen38_fp8_kv_auto", "8k")]
@@ -415,6 +427,11 @@ def verify() -> int:
             "#50991",
             "@LucasWilkinson",
             "OMP_NUM_THREADS=1",
+            "2,944.0 tok/s",
+            "1,359.7 tok/s",
+            "1,964.5 tok/s",
+            "3,126.3 tok/s",
+            "data/results_v3_6_compat_b200/",
         ],
         "dossier": [
             f"{b200_fp8_a['cold_c64_goodput_tok_s']:.1f}",
