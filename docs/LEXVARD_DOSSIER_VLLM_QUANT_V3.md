@@ -2,7 +2,7 @@
 ## vLLM `0.35.0` Quantization Breakpoints, Hybrid Mamba/Attention Prefix-Cache Fragmentation & Triple-Architecture FP8 Performance
 
 **Organization:** LEXVARD Engineering Research  
-**Repository:** `vllm-quant-breakpoint-bench` (release `v3.2.0`)  
+**Repository:** `vllm-quant-breakpoint-bench` (release `v3.4.0`)  
 **Canonical Audited Dataset:** `data/results_v3_modal_20261225/` (includes sanitized `v3_execution_manifest.json` with cloud billing & local host paths stripped, all 3 hardware probes, all 4 worker locks, 10 profiling server logs, and `profiles/RAW_TRACES_SHA256SUMS.txt` anchoring 30 raw `.pt.trace.json.gz` traces published as `v3_modal_20261225_cuda_traces.tar` on the GitHub Release; `4,976 / 4,976` closed-loop V3 completions, `0` errors; `6,456` total V3 live completions including `720` Open-Loop + `504` Hard Eval + `256` `C1` causal ablation; `9,523` closed-loop / `11,003` total validated live completions across V1 + V2 + V3; `bench/audit_v3.py --require-live` **PASSED `rc=0` in CI**, `0` errors, `0` warnings, `manifest_present: true`; `289/289` SHA-256 verified)  
 **Single Source of Truth:** [reports/analysis_summary_v3_modal_20261225.json](../reports/analysis_summary_v3_modal_20261225.json) (direct wall-time goodput; pooled request-level TTFT/TPOT p50 across `64 × k` non-warmup completions; per-suite `max_tokens`: `256` closed-loop, `128` open-loop/`C1`, `384` hard-eval, `64` kernel-profile, `32` smoke)  
 **PDF Dossier:** [LEXVARD_vLLM_Quant_Breakpoint_Dossier_V3.pdf](LEXVARD_vLLM_Quant_Breakpoint_Dossier_V3.pdf)

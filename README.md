@@ -107,6 +107,17 @@ Measured on `NVIDIA A100 80GB PCIe` (`CT-INT4/8`, `c=64`, `n=64` disjoint querie
 
 *Hit-rate footnote:* Each `kv` dtype ran both `7,488` and `8,000` prefix cells sequentially on the same vLLM server instance; vLLM's prefix-cache hit-rate metric is a cumulative running counter across requests, so the post-`8,000` readings (`94.4%` auto, `90.8%` fp8) reflect two-cell cumulative averages rather than isolated cell hit rates.
 
+### Live `vllm==0.36.0` B200 Compatibility Verification (`#50991` Default Hybrid APC, Isolated Servers)
+
+To verify whether the exact same mechanism persists after **`#50991`** (which enables hybrid Mamba/Attention prefix caching by default in **`vllm==0.36.0`** without passing `--enable-prefix-caching`), we ran all 4 `C1` cells on `NVIDIA B200` (`Qwen/Qwen3.8-27B-FP8` W8A8, `c=64`, `n=64/cell = 256` live completions, `0` errors, `max_tokens=128`, `OMP_NUM_THREADS=1`, **no `--enable-prefix-caching` CLI flag**) with a **fresh isolated `vllm serve` process and separate server log per cell** ([`data/results_v3_6_compat_b200/v036_compat_summary.json`](data/results_v3_6_compat_b200/v036_compat_summary.json), `12/12` SHA-256 verified):
+
+| Exact Shared Prefix (`vllm==0.36.0`, B200 `Qwen3.8-27B-FP8`) | `kv=auto` (`block_size=832`, `FLASHINFER`, isolated hit) | `kv=fp8` (`block_size=1,600`, `FLASHINFER`, isolated hit) | Crossover Verdict |
+|---|---:|---:|---|
+| **`7,488` tokens (`9 × 832`)** | **`2,944.0 tok/s`** (`wall = 2.51s`, `TTFT p50 = 280.5 ms`, `p95 = 281.5 ms`, `hit = 97.6%`) | `1,359.7 tok/s` (`wall = 5.56s`, `TTFT p50 = 2,701.7 ms`, `p95 = 3,392.4 ms`, `hit = 83.5%`) | `kv=auto` wins **`2.17×`** (`kv=fp8` **`-53.8%`**) |
+| **`8,000` tokens (`5 × 1,600`)** | `1,964.5 tok/s` (`wall = 3.82s`, `TTFT p50 = 1,240.9 ms`, `p95 = 1,527.0 ms`, `hit = 91.4%`, `-33.3%`) | **`3,126.3 tok/s`** (`wall = 2.40s`, `TTFT p50 = 252.0 ms`, `p95 = 253.2 ms`, `hit = 97.7%`, **`2.30×` jump**) | **`kv=fp8` wins `1.59×` & beats aligned `kv=auto` (`+6.2%`)** |
+
+*Key `vllm==0.36.0` confirmations:* (1) `config/model.py:2587` (`Generative hybrid models support prefix caching.`) and `v1/engine/core.py:162` (`enable_prefix_caching=True`) confirm default hybrid APC without `--enable-prefix-caching`; (2) `platforms/interface.py:1231` still doubles `block_size` from `832` (`auto`) to `1,600` (`fp8`); (3) strictly non-cumulative per-cell hit rates cleanly confirm `97.6% -> 83.5%` at `7,488` tokens and `91.4% -> 97.7%` at `8,000` tokens with `0` `OMP_NUM_THREADS` warnings.
+
 **Immediate Production Workaround (Zero vLLM Patch Required, also in [`bench/prefix_alignment.py`](bench/prefix_alignment.py)):**
 ```python
 from bench.prefix_alignment import QUERY_BOUNDARY_MARKER, DEFAULT_PAD_UNITS
@@ -262,7 +273,7 @@ Comparing 400 W `A100-SXM4-80GB` (`2.0 TB/s` HBM2e, V2) against 300 W `A100 80GB
 - **Claim-Evidence Register:** [`reports/claim_evidence_register_v3.md`](reports/claim_evidence_register_v3.md)
 - **Canonical Machine-Readable Summary:** [`reports/analysis_summary_v3_modal_20261225.json`](reports/analysis_summary_v3_modal_20261225.json)
 - **Strict Integrity Audit (`rc=0`):** [`reports/v3_modal_integrity_audit.json`](reports/v3_modal_integrity_audit.json)
-- **Model Registry, Checksums & Raw Trace Anchor:** [`reports/model_registry.json`](reports/model_registry.json) | [`data/results_v3_modal_20261225/SHA256SUMS`](data/results_v3_modal_20261225/SHA256SUMS) (`289/289` files) | [`data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt`](data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt) (`30` raw traces)
+- **Model Registry, Checksums & Raw Trace Anchor:** [`reports/model_registry.json`](reports/model_registry.json) | [`data/results_v3_modal_20261225/SHA256SUMS`](data/results_v3_modal_20261225/SHA256SUMS) (`289/289` files, primary `vllm==0.35.0`) | [`data/results_v3_6_compat_b200/SHA256SUMS`](data/results_v3_6_compat_b200/SHA256SUMS) (`12/12` files, `vllm==0.36.0` B200 compat probe) | [`data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt`](data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt) (`30` raw traces)
 - *Raw Profiler Traces Note:* Large gzipped PyTorch Chrome trace dumps (`*.pt.trace.json.gz`, `30` files totaling `160.5 MiB` across `profiles/` and `level2_smoke/`) are excluded from git via `.gitignore` due to size, SHA-256 anchored in [`data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt`](data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt), and published as the `v3_modal_20261225_cuda_traces.tar` asset on the GitHub Release. All 10 profiling server logs (`profiles/*/vllm_profile_server.log`), all parsed kernel attribution tables (`kernel_profile_a100_80g.{json,csv}`, `kernel_profile_b200.{json,csv}`), the sanitized `v3_execution_manifest.json`, all 3 hardware probes, all 4 worker lock files, and all 4,976 V3 closed-loop + 1,480 external-validity/ablation rows are committed directly in Git.
 
 ### Directory Layout
@@ -273,7 +284,8 @@ tests/                           # Unit tests covering schemas, prefix alignment
 docs/                            # LEXVARD V3 Dossier (MD + 8-page PDF), Production Decision Matrix, Upstream vLLM Issue Draft
 figures_v3_modal/                # 6 canonical V3 300-DPI PNG figures (vendor-neutral)
 reports/                         # Canonical V3 JSON summary, integrity audit JSON, claim-evidence register, model registry
-data/results_v3_modal_20261225/  # Audited V3 raw JSONLs, statuses, causal ablation, open-loop, hard-eval, kernel summaries, SHA256SUMS
+data/results_v3_modal_20261225/  # Audited primary V3 (vllm==0.35.0) raw JSONLs, statuses, causal ablation, open-loop, hard-eval, kernel summaries, SHA256SUMS
+data/results_v3_6_compat_b200/   # Isolated 4-cell vllm==0.36.0 B200 C1 compatibility probe (#50991 default hybrid APC, OMP_NUM_THREADS=1), SHA256SUMS
 data/results_v2/ & figures_v2/   # Historical V2 canonical A100-SXM4-80GB dataset & figures (immutable)
 data/results/ & figures/         # Historical V1 exploratory A100-SXM4-40GB dataset & figures (immutable)
 ```
@@ -337,7 +349,7 @@ Metadata is provided in [`CITATION.cff`](CITATION.cff) (Apache-2.0 [`LICENSE`](L
 @software{lexvard_vllm_quant_breakpoint_bench_2026,
   author       = {{LEXVARD Engineering Research}},
   title        = {vllm-quant-breakpoint-bench: Reproducible vLLM Quantization, Hybrid Mamba/Attention KV-Cache, and Quality Breakpoint Benchmark},
-  version      = {3.2.0},
+  version      = {3.4.0},
   year         = {2026},
   month        = dec,
   url          = {https://github.com/insidebeside/vllm-quant-breakpoint-bench},

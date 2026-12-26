@@ -6,8 +6,8 @@ authors:
   - name: "LEXVARD Engineering Research"
 repository-code: "https://github.com/insidebeside/vllm-quant-breakpoint-bench"
 license: Apache-2.0
-version: "3.2.0"
-date-released: "2026-12-25"
+version: "3.4.0"
+date-released: "2026-12-26"
 keywords:
   - vllm
   - quantization

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vllm-quant-breakpoint-bench"
-version = "3.2.0"
+version = "3.4.0"
 description = "Reproducible vLLM quantization performance, KV-cache, and deterministic quality breakpoint benchmark harness."
 requires-python = ">=3.11"
 dependencies = [
