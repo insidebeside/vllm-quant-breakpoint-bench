@@ -6,10 +6,12 @@ Checks that:
    internal IPs, or account identifiers exist across ALL tracked/non-ignored repo files.
 2. Zero stale/hand-rounded metrics, mismatched C1 ablation wall-times/TTFTs, or cross-doc ratio
    drift (e.g., 7.68x vs 7.67×, 3.93x vs 3.92×, 2.22x vs 2.21×) remain.
-3. Zero em-dashes appear in README.md.
-4. Every canonical V3 benchmark, open-loop, Gemma 4 B200 FLASHINFER/trtllm-gen backend, C1 causal
-   ablation, and release metadata version (3.2.0) matches identically across all public docs.
-5. All 6 V3 figures and the V2 longitudinal figure exist on disk.
+3. Zero em-dashes appear in README.md and docs/*.md.
+4. SHA256SUMS file count referenced in docs matches actual data/results_v3_modal_20261225/SHA256SUMS line count.
+5. If any doc claims --require-live passes, v3_execution_manifest.json MUST exist and audit_v3 --require-live MUST pass.
+6. Every canonical V3 benchmark, open-loop, Gemma 4 B200 FLASHINFER/trtllm-gen backend, C1 causal
+   ablation, upstream #55196/#75715 package, and release metadata version (3.2.0) matches identically across all public docs.
+7. All 6 V3 figures and the V2 longitudinal figure exist on disk.
 """
 
 from __future__ import annotations
@@ -21,7 +23,11 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 SUMMARY_PATH = REPO_ROOT / "reports" / "analysis_summary_v3_modal_20261225.json"
+RESULTS_DIR = REPO_ROOT / "data" / "results_v3_modal_20261225"
 
 DOCS = {
     "readme": REPO_ROOT / "README.md",
@@ -149,6 +155,95 @@ def _iter_repo_text_files() -> list[Path]:
     return sorted(files)
 
 
+def check_sha256sums_count(
+    sha256sums_path: Path,
+    docs_texts: dict[str, str],
+    required_doc_keys: tuple[str, ...] = ("readme", "matrix", "dossier"),
+) -> list[str]:
+    """Verify SHA256SUMS line count matches `{N}/{N}` references across docs."""
+    errs: list[str] = []
+    if not sha256sums_path.is_file():
+        return [f"[sha256sums] missing {sha256sums_path}"]
+    actual_count = sum(1 for ln in sha256sums_path.read_text(encoding="utf-8").splitlines() if ln.strip())
+    expected_token = f"{actual_count}/{actual_count}"
+    ratio_re = re.compile(r"\b(\d+)/(\d+)\s+(?:tracked\s+|files?\s+)?SHA-256\b", re.IGNORECASE)
+    for name, txt in docs_texts.items():
+        clean = txt.replace("`", "")
+        if name in required_doc_keys and expected_token not in clean:
+            errs.append(f"[{name}] missing actual SHA256SUMS count {expected_token!r}")
+        for m in ratio_re.finditer(clean):
+            a, b = int(m.group(1)), int(m.group(2))
+            if a == b and a != actual_count:
+                errs.append(
+                    f"[{name}] stale SHA-256 file count {a}/{b} (actual SHA256SUMS has {actual_count} entries)"
+                )
+    return errs
+
+
+def check_no_em_dashes(paths: list[Path], repo_root: Path = REPO_ROOT) -> list[str]:
+    """Verify zero em-dashes (U+2014) in README.md and all docs/*.md files."""
+    errs: list[str] = []
+    for p in paths:
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        if "\u2014" in txt:
+            try:
+                label = str(p.relative_to(repo_root))
+            except ValueError:
+                label = str(p)
+            errs.append(f"[{label}] contains em-dash character (U+2014)")
+    return errs
+
+
+def check_require_live_claims(
+    docs_texts: dict[str, str],
+    results_dir: Path,
+    model_registry_path: Path | None = None,
+    worker_lock_path: Path | None = None,
+) -> list[str]:
+    """If any doc claims `--require-live` passes, verify manifest exists & live audit passes."""
+    claim_re = re.compile(
+        r"--require-live.{0,80}(?:PASS|rc=0|directly in CI|passes)",
+        re.IGNORECASE | re.DOTALL,
+    )
+    claiming_docs = [name for name, txt in docs_texts.items() if claim_re.search(txt.replace("`", ""))]
+    if not claiming_docs:
+        return []
+
+    errs: list[str] = []
+    manifest_path = results_dir / "v3_execution_manifest.json"
+    if not manifest_path.is_file():
+        errs.append(
+            f"[require-live] docs {claiming_docs} claim --require-live passes, "
+            f"but {manifest_path} is missing"
+        )
+        return errs
+
+    from bench.audit_v3 import run_integrity_audit
+
+    kp_dir = results_dir / "profiles"
+    kp_paths = sorted(kp_dir.glob("kernel_profile_*.json")) if kp_dir.is_dir() else []
+    audit = run_integrity_audit(
+        results_dir=results_dir,
+        kernel_profile_paths=kp_paths or None,
+        model_registry_path=model_registry_path,
+        worker_lock_path=worker_lock_path,
+        require_live=True,
+    )
+    if not audit.get("passed"):
+        errs.append(
+            f"[require-live] docs {claiming_docs} claim --require-live passes, "
+            f"but audit_v3 failed with errors: {audit.get('errors')}"
+        )
+    if not audit.get("counts", {}).get("manifest_present"):
+        errs.append(
+            f"[require-live] docs {claiming_docs} claim --require-live passes, "
+            f"but manifest_present is False"
+        )
+    return errs
+
+
 def verify() -> int:
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
     em = {(r["experiment_id"], r["bucket"]): r for r in summary["economics_table"]}
@@ -176,8 +271,23 @@ def verify() -> int:
         for leaked in FORBIDDEN_BILLING_OR_PRIVATE_STRINGS:
             if leaked.lower() in low:
                 errors.append(f"[{name}] contains forbidden billing/rental/private string: {leaked!r}")
-        if name == "readme" and "\u2014" in txt:
-            errors.append("[readme] contains em-dash character")
+
+    # 1a. Zero em-dashes in README.md and ALL docs/*.md
+    em_dash_targets = [REPO_ROOT / "README.md", *sorted((REPO_ROOT / "docs").glob("*.md"))]
+    errors.extend(check_no_em_dashes(em_dash_targets, repo_root=REPO_ROOT))
+
+    # 1a-ii. SHA256SUMS file count consistency across docs
+    errors.extend(check_sha256sums_count(RESULTS_DIR / "SHA256SUMS", texts))
+
+    # 1a-iii. If any doc claims --require-live passes, enforce manifest presence + live audit pass
+    errors.extend(
+        check_require_live_claims(
+            texts,
+            results_dir=RESULTS_DIR,
+            model_registry_path=REPO_ROOT / "reports" / "model_registry.json",
+            worker_lock_path=REPO_ROOT / "requirements-worker-lock.txt",
+        )
+    )
 
     # 1b. Repo-wide leak scan across ALL tracked & non-ignored text files
     repo_files = _iter_repo_text_files()
@@ -300,6 +410,11 @@ def verify() -> int:
             "81.5%–82.1%",
             "7,714",
             "7,726",
+            "#55196",
+            "#75715",
+            "#50991",
+            "@LucasWilkinson",
+            "OMP_NUM_THREADS=1",
         ],
         "dossier": [
             f"{b200_fp8_a['cold_c64_goodput_tok_s']:.1f}",

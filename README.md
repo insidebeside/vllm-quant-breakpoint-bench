@@ -8,7 +8,7 @@ Empirical investigation of **vLLM (`0.35.0`) quantization performance, hybrid Ma
 Pinned Zero-Confound Stack : vllm==0.35.0 | torch==2.14.0+cu130 | triton==3.8.0 | flashinfer==0.7.6.post1 | Driver 620.70.10
 Total Empirical Scope      : 9,523 closed-loop (V1: 3,107 | V2: 1,440 | V3: 4,976) / 11,003 total validated live completions (6,456 in V3)
 Pinned Model Provenance    : 5 Hugging Face checkpoints verified to exact 40-char commit SHAs (reports/model_registry.json)
-Integrity & Checksum Gate  : Offline artifact audit PASS (287/287 SHA-256 verified, 0 req errors); archived pre-hardening audit_v3 --require-live snapshot in reports/v3_modal_integrity_audit.json (historical Modal run predates v3_execution_manifest.json)
+Integrity & Checksum Gate  : audit_v3 --require-live PASS in CI (rc=0, 0 errors, 0 warnings, manifest_present=true, 289/289 SHA-256 verified)
 Canonical V3 Data Source   : reports/analysis_summary_v3_modal_20261225.json (direct wall-time goodput; pooled request p50)
 ```
 
@@ -248,7 +248,7 @@ Comparing 400 W `A100-SXM4-80GB` (`2.0 TB/s` HBM2e, V2) against 300 W `A100 80GB
 - **Per-Suite Generation Budgets (`max_tokens`):** `256` (Level 3 closed-loop), `128` (Open-Loop Poisson QPS & `C1` causal ablation), `384` (72-prompt Hard Eval), `64` (Level 4 kernel profiling), `32` (Level 2 strict smoke).
 - **Direct Wall-Time Goodput & Telemetry:** Every closed-loop tier records `tier_start_ts`, `tier_end_ts`, and `tier_wall_time_sec` (first dispatch to last completion) alongside a `100 ms` background `pynvml` sampler (`nvml_peak_used_mib`, `nvml_mean_used_mib`) and parsed vLLM startup weight/KV telemetry.
 - **Statistics & Non-Determinism Honesty:** Latency percentiles report `p50 / p95 / p99` with `p99` suppressed (`null`/`N/A`) whenever `n < 50` (enforced across both closed-loop `bench/analyze.py` and open-loop `bench/open_loop_bench.py`). Request-level 95% bootstrap CIs use `n=2000` SHA-256-seeded resamples and quantify within-run request variance only (for `k=1` cells such as `RTX PRO 6000` and `C1` causal ablation, these are not independent multi-run replications). Replicate-level cluster-bootstrap CIs are emitted only when `k >= 3` (such as `B200 FP8 kv=auto`, `k=3`, with `27` ordered / `10` distinct multiset resamples) and suppressed for `k < 3`. Generation uses `temperature=0.0`, `top_p=1.0`, `seed=42`, `enable_thinking=False`; we explicitly do not claim bit-exact GPU determinism from `temperature=0.0` alone.
-- **Offline Historical Verification vs Strict `--require-live` Gate:** `bench/audit_v3.py` enforces fail-closed integrity checks across schema validation, direct `SHA256SUMS` hash verification, critical worker package pins (including `flashinfer-python`), and zero request errors by default (use `--allow-request-errors` to explicitly downgrade request errors to warnings). Under `--require-live`, `audit_v3.py` additionally fails closed if `v3_execution_manifest.json` or `requirements-worker-lock-actual.txt` is missing, or if `--skip-sha256` is passed. The archived [`reports/v3_modal_integrity_audit.json`](reports/v3_modal_integrity_audit.json) captures the historical v3.2.0 Modal run prior to manifest-gate hardening (`manifest_present: false` because those runs used per-step Modal runner specs rather than `colab_v3_run_all.py`). We preserve raw JSONL and historical provenance unmodified without fabricating manifests: run `audit_v3` without `--require-live` for offline historical artifact verification (including 287/287 SHA-256 checks), and pass `--require-live` when gating new end-to-end live runs.
+- **Strict `--require-live` CI Gate & Complete Evidence Provenance:** `bench/audit_v3.py` enforces fail-closed integrity checks across schema validation, direct `SHA256SUMS` hash verification (`289/289` tracked files), critical worker package pins (including `flashinfer-python`), and zero request errors by default (use `--allow-request-errors` to explicitly downgrade request errors to warnings). Under `--require-live`, `audit_v3.py` additionally fails closed if `v3_execution_manifest.json` or `requirements-worker-lock-actual.txt` is missing, or if `--skip-sha256` is passed. `data/results_v3_modal_20261225/` includes the sanitized [`v3_execution_manifest.json`](data/results_v3_modal_20261225/v3_execution_manifest.json) (cloud billing telemetry and local host paths stripped), all 3 hardware probes, all 4 worker lock files, and all 10 profiling server logs (`profiles/*/vllm_profile_server.log`), and passes `bench/audit_v3.py --require-live` directly in CI (`rc=0`, `0` errors, `0` warnings, `manifest_present: true`; full audit snapshot in [`reports/v3_modal_integrity_audit.json`](reports/v3_modal_integrity_audit.json)). Note on `A1_hw_probe` in the manifest: the remote A100 hardware probe succeeded and wrote `hardware_probe_modal_a100_80g.json` cleanly, while the local client wrapper returned `rc=1` solely due to missing local `torch` during Modal object deserialization.
 
 ---
 
@@ -262,8 +262,8 @@ Comparing 400 W `A100-SXM4-80GB` (`2.0 TB/s` HBM2e, V2) against 300 W `A100 80GB
 - **Claim-Evidence Register:** [`reports/claim_evidence_register_v3.md`](reports/claim_evidence_register_v3.md)
 - **Canonical Machine-Readable Summary:** [`reports/analysis_summary_v3_modal_20261225.json`](reports/analysis_summary_v3_modal_20261225.json)
 - **Strict Integrity Audit (`rc=0`):** [`reports/v3_modal_integrity_audit.json`](reports/v3_modal_integrity_audit.json)
-- **Model Registry & SHA-256 Checksums:** [`reports/model_registry.json`](reports/model_registry.json) | [`data/results_v3_modal_20261225/SHA256SUMS`](data/results_v3_modal_20261225/SHA256SUMS)
-- *Raw Profiler Traces Note:* Large gzipped PyTorch Chrome trace dumps (`*.pt.trace.json.gz`, 34-41 MB each) are excluded from git via `.gitignore` due to size; all parsed kernel attribution tables (`kernel_profile_a100_80g.{json,csv}`, `kernel_profile_b200.{json,csv}`), all 4,976 V3 closed-loop + 1,480 external-validity/ablation rows, and exact reproduction scripts are committed in-repo.
+- **Model Registry, Checksums & Raw Trace Anchor:** [`reports/model_registry.json`](reports/model_registry.json) | [`data/results_v3_modal_20261225/SHA256SUMS`](data/results_v3_modal_20261225/SHA256SUMS) (`289/289` files) | [`data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt`](data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt) (`30` raw traces)
+- *Raw Profiler Traces Note:* Large gzipped PyTorch Chrome trace dumps (`*.pt.trace.json.gz`, `30` files totaling `160.5 MiB` across `profiles/` and `level2_smoke/`) are excluded from git via `.gitignore` due to size, SHA-256 anchored in [`data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt`](data/results_v3_modal_20261225/profiles/RAW_TRACES_SHA256SUMS.txt), and published as the `v3_modal_20261225_cuda_traces.tar` asset on the GitHub Release. All 10 profiling server logs (`profiles/*/vllm_profile_server.log`), all parsed kernel attribution tables (`kernel_profile_a100_80g.{json,csv}`, `kernel_profile_b200.{json,csv}`), the sanitized `v3_execution_manifest.json`, all 3 hardware probes, all 4 worker lock files, and all 4,976 V3 closed-loop + 1,480 external-validity/ablation rows are committed directly in Git.
 
 ### Directory Layout
 ```text
@@ -288,15 +288,15 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/python -m bench.secret_scan --all
 (cd data/results_v3_modal_20261225 && sha256sum -c SHA256SUMS)
 
-# 2. Offline historical V3 artifact verification (includes 287/287 SHA-256 + flashinfer-python pin check) & cross-doc consistency (CPU-only)
-#    Note: append --require-live when gating newly executed runs that emit v3_execution_manifest.json.
+# 2. Strict live V3 artifact audit (289/289 SHA-256 + v3_execution_manifest.json + flashinfer-python pin check) & cross-doc consistency (CPU-only)
 .venv/bin/python -m bench.audit_v3 \
   --results-dir data/results_v3_modal_20261225 \
   --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_a100_80g.json \
   --kernel-profile data/results_v3_modal_20261225/profiles/kernel_profile_b200.json \
   --model-registry reports/model_registry.json \
   --worker-lock requirements-worker-lock.txt \
-  --audit-out /tmp/v3_offline_audit.json
+  --require-live \
+  --audit-out /tmp/v3_live_audit.json
 .venv/bin/python scripts/verify_v3_doc_consistency.py
 
 # 3. Single-GPU live reproduction entrypoints (requires CUDA GPU + pinned vllm==0.35.0)

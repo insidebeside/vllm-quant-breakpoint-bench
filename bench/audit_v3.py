@@ -19,13 +19,18 @@ import hashlib
 import json
 import math
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from bench.analyze import summarize_tiers
-from bench.schemas import CellStatusRecord, RequestMeasurement, utc_now_iso
-from bench.worker_cell import atomic_write_json
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from bench.analyze import summarize_tiers  # noqa: E402
+from bench.schemas import CellStatusRecord, RequestMeasurement, utc_now_iso  # noqa: E402
+from bench.worker_cell import atomic_write_json  # noqa: E402
 
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA256SUM_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+[* ]?(.+)$")
@@ -589,7 +594,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Downgrade non-zero request errors from hard audit errors to warnings.",
     )
-    p.add_argument("--audit-out", type=Path, default=Path("reports/v3_integrity_audit.json"))
+    p.add_argument("--audit-out", "--out", dest="audit_out", type=Path, default=Path("reports/v3_integrity_audit.json"))
     p.add_argument("--require-live", action="store_true")
     args = p.parse_args(argv)
 

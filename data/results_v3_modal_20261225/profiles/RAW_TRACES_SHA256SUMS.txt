@@ -1,0 +1,34 @@
+# SHA-256 Checksums for Raw PyTorch CUDA Chrome Traces (*.pt.trace.json.gz)
+# Excluded from Git due to binary size; published as `v3_modal_20261225_cuda_traces.tar` on the GitHub Release.
+# Total trace files: 30 (level2_smoke/ + profiles/)
+# Format: <sha256>  <size_bytes>  <relative_path_from_results_dir>
+c4fa411849b425ceecb803b66283d1883b17f781f7f05c105dc519f67d65c43d         769  level2_smoke/a100_sm80_sw_fp8_marlin_smoke/torch_traces/modal_37.async_llm.1798191560300435035.pt.trace.json.gz
+c9cfd595ddbab2081e0b43e6af9943d6c01c8acc67ba9646df16ad6fc98459dd     1257008  level2_smoke/a100_sm80_sw_fp8_marlin_smoke/torch_traces/rank0.1798191560568678944.pt.trace.json.gz
+81e49fd36d35182715bfdfa218dc23e9efc6554078129bc470c90dcdae367739         764  level2_smoke/b200_strict_fp8_w8a8_kv_auto/torch_traces/modal_64.async_llm.1798203987458533718.pt.trace.json.gz
+3d7241378b47da12135275d02784b2fff16a053c3803b62896e1c471499ddcce     1454779  level2_smoke/b200_strict_fp8_w8a8_kv_auto/torch_traces/rank0.1798203987599840284.pt.trace.json.gz
+23be7d5e183c0e9fdc2983911f47b45a0498d30491ba18d6942f0282de36de79         766  level2_smoke/b200_strict_fp8_w8a8_kv_fp8/torch_traces/modal_454.async_llm.1798204057760605356.pt.trace.json.gz
+f6036604c097d25368a9be77ccd415ffa7c11d362165b9960cbac95b004eccad     1503719  level2_smoke/b200_strict_fp8_w8a8_kv_fp8/torch_traces/rank0.1798204057908431872.pt.trace.json.gz
+e7dcdbf81d3d9bf9961070c853205a7868be6d0d27f1643397e2f830f3e2741b         787  level2_smoke/rtx_pro_6000_strict_fp8_w8a8_kv_auto/torch_traces/modal_67.async_llm.1798211534832002062.pt.trace.json.gz
+94a817a81de0cf6f19cc745086c5bf91d5a80aca57fbb5a109b7b8439bf45ac6     1601453  level2_smoke/rtx_pro_6000_strict_fp8_w8a8_kv_auto/torch_traces/rank0.1798211535012152481.pt.trace.json.gz
+9ed2e1096a201caf16e4f37a92ba8e65dbfbb95f7c05d0baaf147659df28250d         788  level2_smoke/rtx_pro_6000_strict_fp8_w8a8_kv_fp8/torch_traces/modal_419.async_llm.1798211620770385470.pt.trace.json.gz
+de853ac4a51ece34da44e2e2e831e905593696d130252e70b34fc2d074576417     1553954  level2_smoke/rtx_pro_6000_strict_fp8_w8a8_kv_fp8/torch_traces/rank0.1798211620959060773.pt.trace.json.gz
+66cfb9dcb90e711df4e51c4030226b32d04db53b1133525fa6850b808c862855         773  profiles/s2_b200_warm_8k_c64_ct48_kv_auto/torch_traces/modal_636.async_llm.1798209058678963637.pt.trace.json.gz
+0d00d40158a1e93360419253cbc5afa4421f320d2e3e89405a65478c940a5b25     3514396  profiles/s2_b200_warm_8k_c64_ct48_kv_auto/torch_traces/rank0.1798209059120965051.pt.trace.json.gz
+bac4620fed73a669d7dd2bc159ef52badf2aaa59d455803e62cb6c40e06ab0eb         769  profiles/s2_b200_warm_8k_c64_ct48_kv_fp8/torch_traces/modal_783.async_llm.1798209163266143058.pt.trace.json.gz
+0f2b91cff299c97b0963c0e70a1bb2639b92907e2e2059a8f1d18ab9de6b5538     6904992  profiles/s2_b200_warm_8k_c64_ct48_kv_fp8/torch_traces/rank0.1798209164126298722.pt.trace.json.gz
+ca10ebcb201af46472b2aec779d72437d080111974117f89ea5296f7b8a36d07         770  profiles/s2_b200_warm_8k_c64_fp8_kv_auto/torch_traces/modal_37.async_llm.1798208812961128815.pt.trace.json.gz
+d6ad1323893029425570d3ebba377aa962658eb92afe0bcd74647ab873b2dbac     3994417  profiles/s2_b200_warm_8k_c64_fp8_kv_auto/torch_traces/rank0.1798208813468013195.pt.trace.json.gz
+e54d88cc7616fd98d280daf6607ff8ca05774bfaddc70c953f588a407eeb8d6e         771  profiles/s2_b200_warm_8k_c64_fp8_kv_fp8/torch_traces/modal_476.async_llm.1798208905728248058.pt.trace.json.gz
+86372fdfe4c5a99955e28c9074329220135ef2ec8a0f104120dc62aeaf3eb9a5     6459338  profiles/s2_b200_warm_8k_c64_fp8_kv_fp8/torch_traces/rank0.1798208906476694616.pt.trace.json.gz
+69e613c9755687381226cb083f5a5304915ae0c04451eff02233d774559493c4         773  profiles/s2_warm_8k_c16_ct48_kv_auto/torch_traces/modal_37.async_llm.1798191888775009983.pt.trace.json.gz
+a33f7b222e06cf1a115f70cdb6db60c26486df676627bbc44caa9cbfdc2fb209    15252290  profiles/s2_warm_8k_c16_ct48_kv_auto/torch_traces/rank0.1798191891465140463.pt.trace.json.gz
+d67d989964c9cb67d9134c86204d07fbd97dea293aacbcc449bf821d1f811ebe         777  profiles/s2_warm_8k_c16_ct48_kv_fp8/torch_traces/modal_448.async_llm.1798192077540007141.pt.trace.json.gz
+19a525d9771b4f45ff6190707adb2110536e5b242730c3d01dca16925f7f88e7    41088710  profiles/s2_warm_8k_c16_ct48_kv_fp8/torch_traces/rank0.1798192083921799903.pt.trace.json.gz
+798acd2f8df7edb52b67d4e9ae12dd361e3c155c99e55415472d7179880152ca         780  profiles/s2_warm_8k_c64_ct48_kv_auto/torch_traces/modal_823.async_llm.1798192283811353865.pt.trace.json.gz
+675ae78b653af3a59cbcc9982d6bb19d97a36dbcfe6c7ff798bbd8ae5295ea58     6853424  profiles/s2_warm_8k_c64_ct48_kv_auto/torch_traces/rank0.1798192284888512034.pt.trace.json.gz
+debe4c423d626bc2dc21f805aabd954afac9ef13d787adaa1494ab6fdffba30b         776  profiles/s2_warm_8k_c64_ct48_kv_fp8/torch_traces/modal_964.async_llm.1798192406457693964.pt.trace.json.gz
+f17b1aa214558948599a2d73be9ffb11811025319b0ffdc70f6fa7f2eb1a8481    34813805  profiles/s2_warm_8k_c64_ct48_kv_fp8/torch_traces/rank0.1798192411620702508.pt.trace.json.gz
+2e88b0cfc08ed5a5d53001ed39cdd6afd87a3f8ce66d4b583c4e7c54f61c52ba         773  profiles/s2_warm_8k_c64_fp8marlin_kv_auto/torch_traces/modal_38.async_llm.1798192904767085125.pt.trace.json.gz
+3bec98491490e9a4bd471d6b6529047003e44e4dd9860d3b3a14976db469d9ad     6896212  profiles/s2_warm_8k_c64_fp8marlin_kv_auto/torch_traces/rank0.1798192905910368277.pt.trace.json.gz
+b27fb4d8837c4d366ba9e5ad0bf70b5087bf6923485493a9ebe40384983ba1d9         774  profiles/s2_warm_8k_c64_fp8marlin_kv_fp8/torch_traces/modal_455.async_llm.1798193074991806428.pt.trace.json.gz
+2ef037c5049e3eca417d9fb470d8ee2fc90db0034c96e4e512c13b63e34d859b    35157000  profiles/s2_warm_8k_c64_fp8marlin_kv_fp8/torch_traces/rank0.1798193080518219828.pt.trace.json.gz

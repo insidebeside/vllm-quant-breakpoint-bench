@@ -30,6 +30,5 @@ data/results/resource_accounting.jsonl
 data/**/*budget_ledger*.json
 data/**/orchestrator.log
 data/**/tmux_*.log
-data/**/v3_execution_manifest.json
 data/**/checkpoint_state.json
 data/**/step_logs/

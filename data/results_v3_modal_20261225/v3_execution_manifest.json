@@ -1,0 +1,98 @@
+{
+  "generated_at_utc": "2026-12-25T15:26:54.377638+00:00",
+  "run_subdir": "v3_modal_20261225",
+  "platform": "Modal Serverless GPU",
+  "track_b_selected_gpu": "B200",
+  "track_c2_rtx_accepted": true,
+  "sanitized_for_public_release": true,
+  "redacted_fields": [
+    "cloud_billing_telemetry",
+    "local_host_paths"
+  ],
+  "completed_steps": [
+    "A1_sm80_marlin_smoke",
+    "A1_sm80_strict_reject",
+    "A2_prof_ct48_c16_c64",
+    "A2_prof_fp8marlin_c64",
+    "A3_p1_v3_a100_qwen38_bf16_kv_auto_r1",
+    "A3_p1_v3_a100_qwen38_bf16_kv_fp8_r1",
+    "A3_p1_v3_a100_qwen38_ct48_kv_auto_r1",
+    "A3_p1_v3_a100_qwen38_ct48_kv_fp8_r1",
+    "A3_p1_v3_a100_qwen38_fp8_kv_auto_r1",
+    "A3_p1_v3_a100_qwen38_fp8_kv_fp8_r1",
+    "A3_p2_v3_a100_qwen38_ct48_kv_auto_r2",
+    "A3_p2_v3_a100_qwen38_ct48_kv_fp8_r2",
+    "A4_v3_a100_ext_bf16_kv_auto",
+    "A4_v3_a100_ext_ct48_kv_auto",
+    "A4_v3_a100_ext_ct48_kv_fp8",
+    "A4_v3_a100_ext_fp8_kv_auto",
+    "A4_v3_a100_ext_fp8_kv_fp8",
+    "B1_b200_probe_and_strict_smoke",
+    "B2_p1_v3_b200_qwen38_bf16_kv_auto_r1",
+    "B2_p1_v3_b200_qwen38_ct48_kv_auto_r1",
+    "B2_p1_v3_b200_qwen38_ct48_kv_fp8_r1",
+    "B2_p1_v3_b200_qwen38_fp8_kv_auto_r1",
+    "B2_p1_v3_b200_qwen38_fp8_kv_fp8_r1",
+    "B2_p2_v3_b200_qwen38_fp8_kv_auto_r2",
+    "B2_p2_v3_b200_qwen38_fp8_kv_auto_r3",
+    "B2_p2_v3_b200_qwen38_fp8_kv_fp8_r2",
+    "B3_v3_b200_gemma4_31b_fp8_kv_auto",
+    "B3_v3_b200_gemma4_31b_fp8_kv_fp8",
+    "B4_ext_b200_fp8_kv_auto",
+    "B4_ext_b200_fp8_kv_fp8",
+    "B4_prof_b200_c64_all",
+    "C1_a100_prefix_alignment_ablation",
+    "C2_rtx_pro_6000_probe_and_smoke",
+    "C2_v3_rtx_pro_6000_qwen38_fp8_kv_auto_r1",
+    "P0_cpu_prefetch_hf_models"
+  ],
+  "skipped_steps": {
+    "A3_p2_v3_a100_qwen38_fp8_kv_auto_r2": {
+      "skipped_at_utc": "2026-12-25T13:03:00.287757+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_fp8_kv_fp8_r2": {
+      "skipped_at_utc": "2026-12-25T13:03:00.291856+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_bf16_kv_auto_r2": {
+      "skipped_at_utc": "2026-12-25T13:03:00.295358+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_ct48_kv_auto_r3": {
+      "skipped_at_utc": "2026-12-25T13:03:00.298917+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_ct48_kv_fp8_r3": {
+      "skipped_at_utc": "2026-12-25T13:03:00.302418+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_fp8_kv_auto_r3": {
+      "skipped_at_utc": "2026-12-25T13:03:00.305890+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_fp8_kv_fp8_r3": {
+      "skipped_at_utc": "2026-12-25T13:03:00.309479+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "A3_p2_v3_a100_qwen38_bf16_kv_auto_r3": {
+      "skipped_at_utc": "2026-12-25T13:03:00.313020+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_A)"
+    },
+    "B2_p2_v3_b200_qwen38_fp8_kv_fp8_r3": {
+      "skipped_at_utc": "2026-12-25T14:57:03.958213+00:00",
+      "reason": "track_allocation_limit_reached(TRACK_B)"
+    },
+    "C2_v3_rtx_pro_6000_qwen38_fp8_kv_fp8_r1": {
+      "skipped_at_utc": "2026-12-25T15:26:54.375132+00:00",
+      "reason": "campaign_allocation_limit_reached"
+    }
+  },
+  "failed_steps": {
+    "A1_hw_probe": {
+      "failed_at_utc": "2026-12-25T09:30:45.610247+00:00",
+      "rc": 1,
+      "error_summary": "modal/_serialization.py DeserializationError: 'torch' module not available in local environment; remote A100 probe artifacts written cleanly to volume"
+    }
+  }
+}
