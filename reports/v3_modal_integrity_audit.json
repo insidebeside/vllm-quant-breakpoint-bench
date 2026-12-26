@@ -1,7 +1,8 @@
 {
-  "audited_at_utc": "2026-12-25T20:23:02.111095+00:00",
+  "audited_at_utc": "2026-12-26T01:54:24.780153+00:00",
   "results_dir": "data/results_v3_modal_20261225",
   "require_live": true,
+  "allow_request_errors": false,
   "passed": true,
   "errors": [],
   "warnings": [],
@@ -35,7 +36,7 @@
       "COMPLETED": 19
     },
     "checkpoint_files": 14,
-    "manifest_present": false
+    "manifest_present": true
   },
   "warm_rag_disjointness": {
     "v3_a100_qwen38_bf16_kv_auto:8k": {
@@ -481,9 +482,31 @@
   ],
   "worker_lock_check": {
     "checked": true,
+    "actual_lock_present": true,
+    "expected_lock_present": true,
+    "critical_packages_checked": [
+      "vllm",
+      "torch",
+      "triton",
+      "flashinfer-python",
+      "transformers",
+      "compressed-tensors",
+      "nvidia-ml-py"
+    ],
     "expected_count": 200,
     "actual_count": 206,
     "critical_mismatches": {}
+  },
+  "sha256_check": {
+    "checked": true,
+    "skipped": false,
+    "present": true,
+    "path": "data/results_v3_modal_20261225/SHA256SUMS",
+    "entries_total": 289,
+    "entries_verified": 289,
+    "missing_files": [],
+    "mismatched_files": [],
+    "malformed_lines": []
   },
   "validation_rates": {
     "n_validated": 4976,
